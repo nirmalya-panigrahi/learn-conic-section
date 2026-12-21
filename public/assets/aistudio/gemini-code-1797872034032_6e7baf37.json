@@ -1,0 +1,569 @@
+{
+  "app_content_spec": {
+    "target_level": "INMO / IMO synthetic and projective geometry",
+    "version": "2.1-imo-expanded",
+    "structure": "curve_centric_with_cross_links",
+    "global_controls": [
+      "pole_polar_reciprocity_toggle",
+      "cross_ratio_readout",
+      "circle_projection_morph",
+      "degenerate_limit_slider",
+      "fregier_point_inspector"
+    ],
+    "sections": [
+      {
+        "id": "circles",
+        "title": "Circles",
+        "olympiad_role": "Baseline projective conic (passing through circular points at infinity I, J)",
+        "items": [
+          {
+            "id": "circle_power_radical",
+            "name": "Power of a Point, Radical Axis, and Coaxal Pencils",
+            "statement": "Concentric and coaxal circles form a pencil through I and J; the radical axis is the locus of equal power.",
+            "key_invariants": [
+              "PA * PB = PC * PD = d^2 - r^2",
+              "three radical axes concur at the radical center (or are parallel)"
+            ],
+            "degenerate_limits": [
+              "Poncelet limiting points (zero-radius circles)",
+              "tangent coaxal pencil"
+            ],
+            "visual_controls": [
+              "two_circle_radius_and_center_drag",
+              "orthogonal_circle_snap"
+            ],
+            "olympiad_use": [
+              "radical axis concurrency, tangency chains, and coaxiality proofs"
+            ]
+          },
+          {
+            "id": "circle_inversion_apollonius",
+            "name": "Circle Inversion and Apollonian Circles",
+            "statement": "Inversion preserves generalized circles (circles and lines) and angles, sending coaxal pencils of the first kind to concentric circles.",
+            "key_invariants": [
+              "cross-ratio preservation under inversion",
+              "conformal angle preservation (with orientation reversal)"
+            ],
+            "degenerate_limits": [
+              "center of inversion lies on a circle (maps to a line)",
+              "inversion circle radius tends to infinity (reflection)"
+            ],
+            "visual_controls": [
+              "inversion_center_and_radius_drag",
+              "apollonian_circle_pair_toggle"
+            ],
+            "olympiad_use": [
+              "flattening tangent-circle configurations, Ptolemy/Casey reductions, IMO-style angle chases"
+            ]
+          },
+          {
+            "id": "circle_steiner_porism",
+            "name": "Steiner's Porism (Tangent Circle Chains)",
+            "statement": "If a chain of n circles fits between two non-concentric circles with closure, it closes for any starting circle in the chain.",
+            "key_invariants": [
+              "inversion to concentric annuli fixes the chain count n",
+              "tangency graph invariance"
+            ],
+            "degenerate_limits": [
+              "concentric circles (trivial rotational symmetry)",
+              "tangent inner/outer circles (Steiner's parabolic chain)"
+            ],
+            "visual_controls": [
+              "chain_length_n_slider",
+              "start_circle_scrubber",
+              "annulus_inversion_preview"
+            ],
+            "olympiad_use": [
+              "existence and counting arguments in nested tangency problems"
+            ]
+          },
+          {
+            "id": "circle_pole_polar_brocard",
+            "name": "Brocard's Theorem and Self-Polar Triangles",
+            "statement": "For a cyclic quadrilateral, the diagonal triangle is self-polar with respect to the circumcircle.",
+            "key_invariants": [
+              "orthocenter of diagonal triangle is the circumcenter O",
+              "pole of each side is the opposite vertex"
+            ],
+            "degenerate_limits": [
+              "parallel opposite sides (diagonal vertex on line at infinity)"
+            ],
+            "visual_controls": [
+              "cyclic_quad_4_point_drag",
+              "center_orthocenter_link_toggle"
+            ],
+            "olympiad_use": [
+              "perpendicularity and concurrency via polarity"
+            ]
+          },
+          {
+            "id": "circle_pascal_brianchon",
+            "name": "Pascal and Brianchon on Circles",
+            "statement": "Opposite sides of an inscribed hexagon meet on a line; main diagonals of a circumscribed hexagon concur.",
+            "key_invariants": [
+              "60 Pascal lines from 6 cyclic points",
+              "3-, 4-, and 5-point tangent degenerations"
+            ],
+            "degenerate_limits": [
+              "5-point limit turns side AA into tangent",
+              "4-point limit yields tangent-chord collinearities"
+            ],
+            "visual_controls": [
+              "hexagon_permutation_switcher",
+              "tangent_collapse_toggles"
+            ],
+            "olympiad_use": [
+              "cyclic collinearity and tangency concurrency"
+            ]
+          },
+          {
+            "id": "circle_simson_steiner",
+            "name": "Simson Line, Steiner Line, and Nine-Point Circle",
+            "statement": "Feet of perpendiculars from P on the circumcircle are collinear; reflecting the Simson line across triangle sides gives the Steiner line through H.",
+            "key_invariants": [
+              "angle between two Simson lines equals half the arc between their points",
+              "Steiner line passes through orthocenter H"
+            ],
+            "degenerate_limits": [
+              "P coincides with a vertex (Simson line becomes altitude)"
+            ],
+            "visual_controls": [
+              "circumcircle_point_P_drag",
+              "reflection_overlay_toggle"
+            ],
+            "olympiad_use": [
+              "collinearity and orthocenter chasing in cyclic triangles"
+            ]
+          },
+          {
+            "id": "circle_butterfly_miquel",
+            "name": "Butterfly Theorem, Miquel Point, and Cross-Ratio",
+            "statement": "Four points on a circle have a fixed cross-ratio from any fifth point on the circle; chords through a midpoint or pole induce involutions.",
+            "key_invariants": [
+              "constant cross-ratio (A, B; C, D) on the circle",
+              "spiral similarity centered at Miquel point"
+            ],
+            "degenerate_limits": [
+              "projective butterfly via pole-polar on any chord"
+            ],
+            "visual_controls": [
+              "chord_pivot_drag",
+              "cross_ratio_pin_readout",
+              "miquel_spiral_similarity_overlay"
+            ],
+            "olympiad_use": [
+              "equal segment proofs, harmonic bundles, complete-quadrilateral circles"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "parabola",
+        "title": "Parabola",
+        "olympiad_role": "Single-focus conic tangent to the line at infinity",
+        "items": [
+          {
+            "id": "parabola_focus_directrix_reflection",
+            "name": "Optical Reflection and Subnormal/Subtangent Invariants",
+            "statement": "Rays parallel to the axis reflect through the focus; the reflection of F across any tangent lies on the directrix.",
+            "key_invariants": [
+              "focus reflection lies on directrix",
+              "constant subnormal = 2a"
+            ],
+            "degenerate_limits": [
+              "point moves to vertex (tangent perpendicular to axis)"
+            ],
+            "visual_controls": [
+              "point_P_drag",
+              "tangent_reflection_marker"
+            ],
+            "olympiad_use": [
+              "converting parabola tangents into angle bisectors and perpendicular projections"
+            ]
+          },
+          {
+            "id": "parabola_fregier_focal_chord",
+            "name": "Frégier's Theorem and Focal Chord Polarity",
+            "statement": "Tangents at the endpoints of a focal chord meet on the directrix at right angles to the focal radius; chords subtending a right angle at P pass through a fixed point on the normal.",
+            "key_invariants": [
+              "focal chord pole lies on directrix",
+              "fixed Frégier point for right-angle chords at P"
+            ],
+            "degenerate_limits": [
+              "latus rectum endpoints"
+            ],
+            "visual_controls": [
+              "focal_chord_tilt_slider",
+              "fregier_chord_pair_drag"
+            ],
+            "olympiad_use": [
+              "right-angle chord families and harmonic division on focal chords"
+            ]
+          },
+          {
+            "id": "parabola_faure_lambert",
+            "name": "Circumcircles of Tangent Triangles (Lambert and Faure)",
+            "statement": "The circumcircle of any triangle formed by three tangents to a parabola passes through the focus F; its orthocenter lies on the directrix.",
+            "key_invariants": [
+              "F lies on circumcircle(ABC)",
+              "H lies on directrix"
+            ],
+            "degenerate_limits": [
+              "two tangents perpendicular (hypotenuse passes through F)"
+            ],
+            "visual_controls": [
+              "three_tangent_handles",
+              "directrix_orthocenter_trace"
+            ],
+            "olympiad_use": [
+              "focus-as-Miquel-point reductions for complete quadrilaterals"
+            ]
+          },
+          {
+            "id": "parabola_monge_directrix",
+            "name": "Orthogonal Tangents and Directrix Locus",
+            "statement": "Perpendicular tangents intersect on the directrix, and their chord of contact passes through the focus.",
+            "key_invariants": [
+              "chord of contact through F",
+              "right-angle corner pinned to directrix"
+            ],
+            "degenerate_limits": [
+              "one tangent approaches vertex"
+            ],
+            "visual_controls": [
+              "directrix_corner_scrubber",
+              "chord_of_contact_highlight"
+            ],
+            "olympiad_use": [
+              "focal chord and perpendicular-tangent incidence proofs"
+            ]
+          },
+          {
+            "id": "parabola_archimedes_midpoints",
+            "name": "Archimedes Triangle and Parallel-Chord Midpoints",
+            "statement": "Midpoints of parallel chords lie on a line parallel to the axis; the tangent at its intersection is parallel to the chords.",
+            "key_invariants": [
+              "area(parabolic segment) = (4/3) * area(inscribed triangle)",
+              "pole of chord lies on diameter through midpoint"
+            ],
+            "degenerate_limits": [
+              "chords collapse to a single tangent"
+            ],
+            "visual_controls": [
+              "chord_slope_slider",
+              "area_ratio_meter"
+            ],
+            "olympiad_use": [
+              "midpoint collinearity and tangent-parallelism chases"
+            ]
+          },
+          {
+            "id": "parabola_simson_envelope",
+            "name": "Simson-Line Envelope and Pedal Curve",
+            "statement": "Feet of perpendiculars from F to tangents lie on the vertex tangent; the envelope of Simson lines of a cyclic triangle is a deltoid/parabola family.",
+            "key_invariants": [
+              "collinear feet on vertex tangent",
+              "directrix as locus of focus reflections"
+            ],
+            "degenerate_limits": [
+              "tangent at vertex"
+            ],
+            "visual_controls": [
+              "tangent_sweep_slider",
+              "foot_and_reflection_traces"
+            ],
+            "olympiad_use": [
+              "reconstructing focus and directrix from three tangents"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ellipse",
+        "title": "Ellipse",
+        "olympiad_role": "Bounded central conic (affine image of a circle)",
+        "items": [
+          {
+            "id": "ellipse_isogonal_focal",
+            "name": "Focal Reflection and Isogonal Property",
+            "statement": "The tangent at P makes equal angles with PF1 and PF2; reflections of F1 across tangents lie on the director circle of F2 with radius 2a.",
+            "key_invariants": [
+              "PF1 + PF2 = 2a",
+              "pedal feet of foci on tangents lie on auxiliary circle"
+            ],
+            "degenerate_limits": [
+              "e -> 0 (circle)",
+              "e -> 1 (segment F1F2)"
+            ],
+            "visual_controls": [
+              "point_P_drag",
+              "auxiliary_circle_and_reflection_toggle"
+            ],
+            "olympiad_use": [
+              "isogonal conjugate lemmas and equal-angle proofs with tangents"
+            ]
+          },
+          {
+            "id": "ellipse_billiards_caustics",
+            "name": "Elliptic Billiards and Caustic Envelopes",
+            "statement": "Billiard segments inside an ellipse stay tangent to a confocal ellipse (if they miss the focal segment) or bounce through F1 and F2 alternately (if they cross F1F2).",
+            "key_invariants": [
+              "caustic envelope is a confocal conic",
+              "reflection law preserves tangent envelope"
+            ],
+            "degenerate_limits": [
+              "circular billiard (concentric caustic)",
+              "focal segment bounce"
+            ],
+            "visual_controls": [
+              "bounce_count_slider",
+              "initial_ray_angle_drag",
+              "caustic_overlay_toggle"
+            ],
+            "olympiad_use": [
+              "extremal length, periodic orbit parity, and reflection invariants"
+            ]
+          },
+          {
+            "id": "ellipse_joachimsthal_normals",
+            "name": "Joachimsthal's Theorem and Four-Normal Conic",
+            "statement": "For a point P and ellipse E, the harmonic cross-ratio of secants and the feet of the 4 normals from P satisfy fixed algebraic/geometric constraints (Apollonian hyperbola).",
+            "key_invariants": [
+              "4 normal feet lie on a rectangular hyperbola through P and center O",
+              "concurrent normals yield tangent-chord identities"
+            ],
+            "degenerate_limits": [
+              "P on evolute (two normals coalesce)"
+            ],
+            "visual_controls": [
+              "point_P_drag",
+              "apollonian_normal_hyperbola_toggle",
+              "evolute_curve_toggle"
+            ],
+            "olympiad_use": [
+              "counting normals, extremal distances, and tangency-normal duality"
+            ]
+          },
+          {
+            "id": "ellipse_poncelet_graves",
+            "name": "Poncelet's Porism and Graves's Theorem",
+            "statement": "Inscribed-circumscribed n-gons close for all starting vertices if they close for one; tangent segments from an outer confocal ellipse have constant excess over the inner arc.",
+            "key_invariants": [
+              "Cayley closure condition",
+              "(PA + PB) - arc(AB) = constant"
+            ],
+            "degenerate_limits": [
+              "n = 3 triangle porism",
+              "concentric circle case"
+            ],
+            "visual_controls": [
+              "start_vertex_scrubber",
+              "string_length_delta_meter"
+            ],
+            "olympiad_use": [
+              "moving-polygon existence and perimeter invariance"
+            ]
+          },
+          {
+            "id": "ellipse_director_circle",
+            "name": "Monge (Director) Circle",
+            "statement": "Perpendicular tangents intersect on x^2 + y^2 = a^2 + b^2.",
+            "key_invariants": [
+              "constant radial distance sqrt(a^2 + b^2)"
+            ],
+            "degenerate_limits": [
+              "circle case: radius sqrt(2) * r"
+            ],
+            "visual_controls": [
+              "right_angle_corner_drag",
+              "director_circle_overlay"
+            ],
+            "olympiad_use": [
+              "orthogonal tangency loci"
+            ]
+          },
+          {
+            "id": "ellipse_conjugate_diameters",
+            "name": "Apollonius and Conjugate Diameters",
+            "statement": "Conjugate diameters bisect chords parallel to each other; the bounding tangent parallelogram has constant area 4ab.",
+            "key_invariants": [
+              "a'^2 + b'^2 = a^2 + b^2",
+              "area(bounding parallelogram) = 4ab"
+            ],
+            "degenerate_limits": [
+              "major and minor axes"
+            ],
+            "visual_controls": [
+              "diameter_angle_slider",
+              "area_and_sum_squares_readout"
+            ],
+            "olympiad_use": [
+              "affine transformations from circles to ellipses"
+            ]
+          },
+          {
+            "id": "ellipse_steiner_marden",
+            "name": "Steiner Inellipse, Circumellipse, and Marden's Theorem",
+            "statement": "The Steiner inellipse touches triangle sides at their midpoints and is centered at G; its foci are the roots of the derivative of the triangle's complex cubic polynomial.",
+            "key_invariants": [
+              "centroid G is center of Steiner inellipse and circumellipse",
+              "Gauss-Lucas / Marden focal correspondence"
+            ],
+            "degenerate_limits": [
+              "equilateral triangle (incircle and circumcircle)"
+            ],
+            "visual_controls": [
+              "draggable_triangle_vertices",
+              "marden_foci_marker"
+            ],
+            "olympiad_use": [
+              "complex-number roots inside triangles, maximal-area inscribed ellipses"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hyperbola",
+        "title": "Hyperbola",
+        "olympiad_role": "Unbounded central conic meeting line at infinity at two real points (asymptote directions)",
+        "items": [
+          {
+            "id": "hyperbola_rectangular_orthocenter",
+            "name": "Rectangular Hyperbola and the Orthocenter",
+            "statement": "For any triangle inscribed in a rectangular hyperbola (e = sqrt(2)), its orthocenter H lies on the hyperbola and its center lies on the nine-point circle.",
+            "key_invariants": [
+              "perpendicular asymptotes",
+              "H lies on curve for every inscribed triangle"
+            ],
+            "degenerate_limits": [
+              "right triangle (H equals right vertex)",
+              "degenerate intersecting perpendicular lines"
+            ],
+            "visual_controls": [
+              "inscribed_triangle_handles",
+              "nine_point_circle_center_link"
+            ],
+            "olympiad_use": [
+              "Feuerbach, Kiepert, and Jerabek hyperbolas; orthocenter chasing"
+            ]
+          },
+          {
+            "id": "hyperbola_apollonius_normals",
+            "name": "Apollonius Hyperbola and Normal Intersections",
+            "statement": "The 4 normals from a point P to a hyperbola meet the curve at points lying on a rectangular hyperbola through P and the center; conjugate hyperbolas share asymptotes.",
+            "key_invariants": [
+              "shared asymptote pair across conjugate branches",
+              "normal-foot incidence on rectangular hyperbola"
+            ],
+            "degenerate_limits": [
+              "P on asymptote (infinite-branch tangency)"
+            ],
+            "visual_controls": [
+              "point_P_drag",
+              "conjugate_hyperbola_toggle",
+              "normal_feet_highlighter"
+            ],
+            "olympiad_use": [
+              "counting concurrent normals and analyzing asymptotic intersections"
+            ]
+          },
+          {
+            "id": "hyperbola_asymptote_intercepts",
+            "name": "Asymptote Intercepts and Constant-Area Triangle",
+            "statement": "Any tangent forms a triangle of constant area ab with the asymptotes; the tangency point bisects the intercepted tangent segment.",
+            "key_invariants": [
+              "area(tangent-asymptote triangle) = ab",
+              "equal outer chord segments between curve and asymptotes"
+            ],
+            "degenerate_limits": [
+              "tangency point moving to infinity along branch"
+            ],
+            "visual_controls": [
+              "tangent_point_drag",
+              "equal_segment_badges",
+              "area_meter"
+            ],
+            "olympiad_use": [
+              "equal-segment collinearity and area invariance"
+            ]
+          },
+          {
+            "id": "hyperbola_fregier_chord",
+            "name": "Frégier's Theorem and Branch-Crossing Involutions",
+            "statement": "Chords of a hyperbola subtending a right angle at a fixed point P pass through a fixed Frégier point on the normal at P.",
+            "key_invariants": [
+              "fixed Frégier point along normal at P",
+              "involution across branches"
+            ],
+            "degenerate_limits": [
+              "right-angle chords aligned with asymptotes"
+            ],
+            "visual_controls": [
+              "pivot_P_drag",
+              "fregier_line_trace"
+            ],
+            "olympiad_use": [
+              "right-angle chord concurrency and polarity proofs"
+            ]
+          },
+          {
+            "id": "hyperbola_confocal_ivory",
+            "name": "Confocal Orthogonality and Ivory's Theorem",
+            "statement": "Hyperbolas sharing foci with ellipses intersect them at 90 degrees; curvilinear rectangles have equal Euclidean diagonals.",
+            "key_invariants": [
+              "90-degree intersection angle",
+              "equal opposing diagonals in confocal cells"
+            ],
+            "degenerate_limits": [
+              "degenerate rays outside foci"
+            ],
+            "visual_controls": [
+              "confocal_overlay_sliders",
+              "diagonal_length_comparator"
+            ],
+            "olympiad_use": [
+              "orthogonal trajectories and metric diagonal equalities"
+            ]
+          },
+          {
+            "id": "hyperbola_director_circle",
+            "name": "Director Circle (a > b vs. a <= b)",
+            "statement": "Orthogonal tangents intersect on x^2 + y^2 = a^2 - b^2 when a > b; for a <= b, no real pair of orthogonal tangents exists.",
+            "key_invariants": [
+              "real circle radius sqrt(a^2 - b^2)"
+            ],
+            "degenerate_limits": [
+              "a = b (director circle collapses to center)"
+            ],
+            "visual_controls": [
+              "a_b_ratio_slider",
+              "real_vs_empty_locus_indicator"
+            ],
+            "olympiad_use": [
+              "boundary cases and existence proofs for orthogonal tangents"
+            ]
+          },
+          {
+            "id": "hyperbola_focal_isogonal",
+            "name": "Focal Reflection and Auxiliary Circle",
+            "statement": "The tangent at P bisects angle F1PF2 internally; feet of perpendiculars from foci to any tangent lie on x^2 + y^2 = a^2.",
+            "key_invariants": [
+              "|PF1 - PF2| = 2a",
+              "auxiliary circle pedal locus"
+            ],
+            "degenerate_limits": [
+              "P approaching asymptote"
+            ],
+            "visual_controls": [
+              "point_P_drag",
+              "internal_bisector_and_pedal_toggle"
+            ],
+            "olympiad_use": [
+              "converting hyperbolic tangents into internal angle bisectors"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

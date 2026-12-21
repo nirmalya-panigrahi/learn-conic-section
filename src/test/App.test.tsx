@@ -1,0 +1,163 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
+import App from '../App';
+import { ALL_CONCEPTS } from '../data/content';
+import { getVisualizerComponent } from '../components/visualizers/VisualizerRegistry';
+
+describe('Conic Studio v2.2 (50 concepts + moving-plane hero + math typesetting)', () => {
+  beforeEach(() => {
+    window.history.replaceState(null, '', '#hero');
+  });
+
+  it('registers a working visualizer for every single one of the 50 concepts', () => {
+    expect(ALL_CONCEPTS).toHaveLength(50);
+    for (const entry of ALL_CONCEPTS) {
+      const Comp = getVisualizerComponent(entry.concept.id);
+      expect(Comp, `Missing visualizer for ${entry.concept.id}`).not.toBeNull();
+    }
+  });
+
+  it('renders the moving-plane cone hero with live 2D cross-section inset and enters learning view', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /Conic sections, in one plane\./i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /double cone sliced by a moving plane/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/As seen in the plane/i)).toBeInTheDocument();
+
+    const tiltSlider = screen.getByLabelText(/Plane tilt/i);
+    expect(tiltSlider).toHaveValue('30');
+
+    const main = screen.getByRole('main');
+    // Preset buttons jump directly to Circle, Parabola, Hyperbola and update 2D inset
+    await user.click(within(main).getByRole('button', { name: 'Parabola' }));
+    expect(
+      screen.getByRole('img', { name: /2D cross-section showing a parabola/i })
+    ).toBeInTheDocument();
+
+    await user.click(within(main).getByRole('button', { name: 'Hyperbola' }));
+    expect(
+      screen.getByRole('img', { name: /2D cross-section showing a hyperbola/i })
+    ).toBeInTheDocument();
+
+    fireEvent.change(tiltSlider, { target: { value: '0' } });
+    expect(
+      screen.getByRole('img', { name: /2D cross-section showing a circle/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Start learning/i }));
+    expect(
+      screen.getByRole('heading', { name: /Power of a Point, Radical Axis, and Coaxal Pencils/i })
+    ).toBeInTheDocument();
+
+    // Clicking the brand wordmark returns to the hero page
+    await user.click(screen.getByRole('button', { name: 'Conic Studio' }));
+    expect(
+      screen.getByRole('heading', { name: /Conic sections, in one plane\./i })
+    ).toBeInTheDocument();
+  });
+
+  it('renders theorem formulas with proper HTML math typesetting (italic vars, sup/sub)', async () => {
+    window.history.replaceState(null, '', '#circles/circle_power_radical');
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Key invariants/i }));
+    const invariantsList = screen.getByRole('list');
+    const formulaItem = within(invariantsList).getByText((_, el) => {
+      return el?.tagName === 'LI' && /PA\s*·\s*PB\s*=\s*PC\s*·\s*PD/.test(el.textContent ?? '');
+    });
+    expect(formulaItem.querySelectorAll('sup').length).toBeGreaterThanOrEqual(2);
+    expect(formulaItem.querySelectorAll('i.math-var').length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('places the concept name and description first before the visualization and controls', async () => {
+    window.history.replaceState(null, '', '#projective/conic_unified_focus_directrix');
+    const user = userEvent.setup();
+    render(<App />);
+
+    const heading = screen.getByRole('heading', {
+      name: /Focus-Directrix-Eccentricity Unification/i,
+    });
+    const description = screen.getByText(/Every non-degenerate conic is the locus/i);
+    const svg = screen.getByRole('img');
+
+    expect(
+      heading.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      description.compareDocumentPosition(svg) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+
+    const invariantsBtn = screen.getByRole('button', { name: /Key invariants/i });
+    await user.click(invariantsBtn);
+    const invariantsList = screen.getByRole('list');
+    const matchingItem = within(invariantsList).getByText((_, el) => {
+      return el?.tagName === 'LI' && /1\/FP \+ 1\/FQ = 2\/l/i.test(el.textContent ?? '');
+    });
+    expect(matchingItem).toBeInTheDocument();
+  });
+
+  it('switches sections from the top bar and steps through concepts with Next/Previous and Arrow keys', async () => {
+    window.history.replaceState(null, '', '#circles/circle_power_radical');
+    const user = userEvent.setup();
+    render(<App />);
+
+    const nav = screen.getByRole('navigation', { name: 'Conic sections' });
+    await user.click(within(nav).getByRole('button', { name: 'Parabola' }));
+    expect(
+      screen.getByRole('heading', { name: /Optical Reflection and Subnormal/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Next$/i }));
+    expect(
+      screen.getByRole('heading', { name: /Focal Chord Polarity and Fregier's Theorem/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Previous$/i }));
+    expect(
+      screen.getByRole('heading', { name: /Optical Reflection and Subnormal/i })
+    ).toBeInTheDocument();
+
+    await user.keyboard('{ArrowRight}');
+    expect(
+      screen.getByRole('heading', { name: /Focal Chord Polarity and Fregier's Theorem/i })
+    ).toBeInTheDocument();
+  });
+
+  it('searches concepts in the Contents drawer and shows an empty state for unmatched queries', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Contents/i }));
+    const dialog = screen.getByRole('dialog', { name: /Concept index/i });
+    const searchInput = within(dialog).getByLabelText(/Filter concepts/i);
+
+    await user.type(searchInput, 'unmatched-term-xyz');
+    expect(within(dialog).getByText(/No matching concepts/i)).toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole('button', { name: /Clear search/i }));
+    await user.type(searchInput, 'Desargues');
+    await user.click(within(dialog).getByRole('button', { name: /Desargues Involution Theorem/i }));
+
+    expect(
+      screen.getByRole('heading', { name: /Desargues Involution Theorem/i })
+    ).toBeInTheDocument();
+  });
+
+  it('smoke-renders every single visualizer cleanly across all 50 concepts', () => {
+    for (const entry of ALL_CONCEPTS) {
+      const Visualizer = getVisualizerComponent(entry.concept.id)!;
+      const { unmount } = render(
+        <Visualizer showGrid={true} showPolePolar={false} resetToken={0} />
+      );
+      expect(screen.getByRole('img')).toBeInTheDocument();
+      unmount();
+    }
+  });
+});

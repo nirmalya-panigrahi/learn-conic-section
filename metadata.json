@@ -1,0 +1,6 @@
+{
+  "name": "Conic Studio",
+  "description": "A calm, interactive geometry notebook for exploring circles, parabolas, ellipses, and hyperbolas one concept at a time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
