@@ -8,7 +8,7 @@ export default defineConfig(() => {
   return {
     // Relative base ensures static assets resolve under both root previews
     // and GitHub Pages repository subpaths (e.g. /conic-studio/).
-    base: process.env.VITE_BASE_PATH || './',
+    base: '/learn-conic-section',
     plugins: [
       react(),
       tailwindcss(),
