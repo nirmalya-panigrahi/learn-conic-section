@@ -194,6 +194,10 @@ export default function App() {
                 controls={stageMeta.controls}
                 onPrev={goPrev}
                 onNext={goNext}
+                onSelectConcept={(id) => {
+                  selectById(id);
+                  setStageMeta(EMPTY_META);
+                }}
                 globalIndex={currentIndex}
                 totalCount={totalCount}
               />

@@ -1,4 +1,5 @@
 import rawV22Spec from './conics_course_spec_v2.2.json';
+import { EXTRA_OLYMPIAD_CONCEPTS } from './extraOlympiadConcepts';
 import type {
   AppContentSpec,
   ConceptItem,
@@ -7,7 +8,7 @@ import type {
   FlattenedConcept,
 } from '../types/conics';
 
-const CURATED_50_CONFIG: ReadonlyArray<{
+const CURATED_COMPENDIUM_CONFIG: ReadonlyArray<{
   id: ConicSectionId;
   title: string;
   olympiad_role: string;
@@ -19,14 +20,18 @@ const CURATED_50_CONFIG: ReadonlyArray<{
     olympiad_role: 'Baseline projective conic through the circular points at infinity I, J',
     itemIds: [
       'circle_power_radical',
+      'circle_limiting_points',
       'circle_inversion_apollonius',
       'circle_steiner_porism',
       'circle_pole_polar_brocard',
       'circle_pascal_brianchon',
       'circle_simson_steiner',
       'circle_butterfly_miquel',
+      'circle_spiral_similarity_miquel',
       'circle_monge_dalembert',
+      'circle_casey_ptolemy',
       'circle_feuerbach_inversion',
+      'circle_mixtilinear_incircle',
     ],
   },
   {
@@ -50,6 +55,7 @@ const CURATED_50_CONFIG: ReadonlyArray<{
     olympiad_role: 'Bounded central conic (affine image of a circle)',
     itemIds: [
       'ellipse_isogonal_focal',
+      'ellipse_poncelet_tangent_pair',
       'ellipse_billiards_caustics',
       'ellipse_joachimsthal_normals',
       'ellipse_poncelet_graves',
@@ -83,19 +89,33 @@ const CURATED_50_CONFIG: ReadonlyArray<{
     olympiad_role: 'Unified focus–directrix theory, projective invariants, pencils, and triangle conics',
     itemIds: [
       'conic_unified_focus_directrix',
+      'proj_dandelin_spheres',
+      'conic_parametrization_toolkit',
+      'conic_general_equation_classification',
       'conic_T_S1_polar_toolkit',
       'conic_joukowski_complex',
+      'cc_focal_reflection_circle_unified',
       'cc_concyclic_criteria_osculating',
       'cc_circle_tangency_loci',
       'proj_pole_polar_general',
+      'proj_polar_reciprocation_focus',
       'proj_harmonic_complete_quadrilateral',
       'proj_cross_ratio_chasles_steiner',
+      'proj_projective_normalization',
+      'proj_newton_power_conic',
       'proj_pascal_brianchon_general',
       'proj_carnot_ceva_menelaus',
       'proj_desargues_involution',
       'proj_conic_pencils_nine_point_newton',
+      'proj_double_contact_pencil',
+      'proj_laguerre_circular_points',
+      'proj_moving_points',
       'tri_inconic_foci_isogonal',
       'tri_circumconic_isogonal_conjugation',
+      'tri_isotomic_conjugation',
+      'proj_barycentric_conics',
+      'tri_named_circumconics',
+      'tri_named_inconics',
     ],
   },
 ];
@@ -162,8 +182,9 @@ export function parseContentSpec(input: unknown): AppContentSpec | null {
 }
 
 /**
- * Curates the full v2.2 spec into the comprehensive 50-concept Olympiad edition
- * spanning Circles (9), Parabola (8), Ellipse (10), Hyperbola (9), and Projective (14).
+ * Merges the full v2.2 spec with the extra modern Olympiad theorems into the
+ * complete 69-concept compendium spanning Circles (13), Parabola (8),
+ * Ellipse (11), Hyperbola (9), and Projective (28).
  */
 export function buildCuratedSpec(fullSpec: AppContentSpec | null): AppContentSpec | null {
   if (!fullSpec) return null;
@@ -173,8 +194,11 @@ export function buildCuratedSpec(fullSpec: AppContentSpec | null): AppContentSpe
       byId.set(item.id, item);
     }
   }
+  for (const extra of EXTRA_OLYMPIAD_CONCEPTS) {
+    byId.set(extra.item.id, extra.item);
+  }
 
-  const sections: ConicSection[] = CURATED_50_CONFIG.map((cfg) => ({
+  const sections: ConicSection[] = CURATED_COMPENDIUM_CONFIG.map((cfg) => ({
     id: cfg.id,
     title: cfg.title,
     olympiad_role: cfg.olympiad_role,
@@ -227,3 +251,6 @@ export function filterConcepts(concepts: FlattenedConcept[], query: string): Fla
 export const FULL_CONIC_SPEC = parseContentSpec(rawV22Spec);
 export const CONIC_SPEC = buildCuratedSpec(FULL_CONIC_SPEC);
 export const ALL_CONCEPTS: FlattenedConcept[] = CONIC_SPEC ? flattenConcepts(CONIC_SPEC) : [];
+export const CONCEPT_BY_ID: Map<string, FlattenedConcept> = new Map(
+  ALL_CONCEPTS.map((entry) => [entry.concept.id, entry])
+);

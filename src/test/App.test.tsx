@@ -10,8 +10,8 @@ describe('Conic Studio v2.2 (50 concepts + moving-plane hero + math typesetting)
     window.history.replaceState(null, '', '#hero');
   });
 
-  it('registers a working visualizer for every single one of the 50 concepts', () => {
-    expect(ALL_CONCEPTS).toHaveLength(50);
+  it('registers a working visualizer for every single one of the 69 concepts', () => {
+    expect(ALL_CONCEPTS).toHaveLength(69);
     for (const entry of ALL_CONCEPTS) {
       const Comp = getVisualizerComponent(entry.concept.id);
       expect(Comp, `Missing visualizer for ${entry.concept.id}`).not.toBeNull();
@@ -150,7 +150,22 @@ describe('Conic Studio v2.2 (50 concepts + moving-plane hero + math typesetting)
     ).toBeInTheDocument();
   });
 
-  it('smoke-renders every single visualizer cleanly across all 50 concepts', () => {
+  it('navigates directly to prerequisite concepts via clickable links', async () => {
+    window.history.replaceState(null, '', '#ellipse/ellipse_poncelet_tangent_pair');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /Poncelet's Tangent-Pair Theorem/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Focal Reflection and Isogonal Property/i }));
+    expect(
+      screen.getByRole('heading', { name: /Focal Reflection and Isogonal Property/i })
+    ).toBeInTheDocument();
+  });
+
+  it('smoke-renders every single visualizer cleanly across all 69 concepts', () => {
     for (const entry of ALL_CONCEPTS) {
       const Visualizer = getVisualizerComponent(entry.concept.id)!;
       const { unmount } = render(

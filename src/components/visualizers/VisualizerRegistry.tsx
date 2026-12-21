@@ -28,6 +28,19 @@ import {
   RectHyperbolaCalcVisualizer,
 } from './ExtraCurveVisualizers';
 import {
+  BarycentricConicsVisualizer,
+  CaseyPtolemyVisualizer,
+  DandelinSpheresVisualizer,
+  DoubleContactPencilVisualizer,
+  IsotomicConjugationVisualizer,
+  LaguerreCircularPointsVisualizer,
+  LimitingPointsVisualizer,
+  MixtilinearIncircleVisualizer,
+  MovingPointsVisualizer,
+  PonceletTangentPairVisualizer,
+  SpiralSimilarityMiquelVisualizer,
+} from './ExtraOlympiadVisualizers';
+import {
   CircleTangencyLociVisualizer,
   ConcyclicConicsVisualizer,
   HarmonicQuadVisualizer,
@@ -64,18 +77,32 @@ import {
   ParabolaPedalVisualizer,
   ParabolaReflectionVisualizer,
 } from './ParabolaVisualizers';
+import {
+  FocalReflectionUnifiedVisualizer,
+  GeneralConicClassificationVisualizer,
+  NamedCircumconicsVisualizer,
+  NamedInconicsVisualizer,
+  NewtonPowerConicVisualizer,
+  ParametrizationToolkitVisualizer,
+  PolarReciprocationFocusVisualizer,
+  ProjectiveNormalizationVisualizer,
+} from './V22OmittedVisualizers';
 
 export const VISUALIZER_MAP: Record<string, React.ComponentType<VisualizerProps>> = {
-  // Circles (9)
+  // Circles (13)
   circle_power_radical: PowerRadicalVisualizer,
+  circle_limiting_points: LimitingPointsVisualizer,
   circle_inversion_apollonius: InversionApolloniusVisualizer,
   circle_steiner_porism: SteinerPorismVisualizer,
   circle_pole_polar_brocard: BrocardVisualizer,
   circle_pascal_brianchon: PascalVisualizer,
   circle_simson_steiner: SimsonSteinerVisualizer,
   circle_butterfly_miquel: ButterflyCrossRatioVisualizer,
+  circle_spiral_similarity_miquel: SpiralSimilarityMiquelVisualizer,
   circle_monge_dalembert: MongeDalembertVisualizer,
+  circle_casey_ptolemy: CaseyPtolemyVisualizer,
   circle_feuerbach_inversion: FeuerbachVisualizer,
+  circle_mixtilinear_incircle: MixtilinearIncircleVisualizer,
 
   // Parabola (8)
   parabola_focus_directrix_reflection: ParabolaReflectionVisualizer,
@@ -87,8 +114,9 @@ export const VISUALIZER_MAP: Record<string, React.ComponentType<VisualizerProps>
   parabola_three_tangents_ratio: ParabolaThreeTangentsVisualizer,
   parabola_tangent_pair_focal: ParabolaTangentPairVisualizer,
 
-  // Ellipse (10)
+  // Ellipse (11)
   ellipse_isogonal_focal: EllipseReflectionVisualizer,
+  ellipse_poncelet_tangent_pair: PonceletTangentPairVisualizer,
   ellipse_billiards_caustics: EllipseBilliardsVisualizer,
   ellipse_joachimsthal_normals: EllipseJoachimsthalVisualizer,
   ellipse_poncelet_graves: EllipsePonceletVisualizer,
@@ -110,21 +138,35 @@ export const VISUALIZER_MAP: Record<string, React.ComponentType<VisualizerProps>
   hyperbola_rectangular_characterizations: RectHyperbolaCalcVisualizer,
   ext_pell_vieta_rational_points: VietaJumpingVisualizer,
 
-  // Projective & Unified (14)
+  // Projective & Unified (28)
   conic_unified_focus_directrix: UnifiedFocusDirectrixVisualizer,
+  proj_dandelin_spheres: DandelinSpheresVisualizer,
+  conic_parametrization_toolkit: ParametrizationToolkitVisualizer,
+  conic_general_equation_classification: GeneralConicClassificationVisualizer,
   conic_T_S1_polar_toolkit: PolarToolkitVisualizer,
   conic_joukowski_complex: JoukowskiComplexVisualizer,
+  cc_focal_reflection_circle_unified: FocalReflectionUnifiedVisualizer,
   cc_concyclic_criteria_osculating: ConcyclicConicsVisualizer,
   cc_circle_tangency_loci: CircleTangencyLociVisualizer,
   proj_pole_polar_general: GeneralPolePolarVisualizer,
+  proj_polar_reciprocation_focus: PolarReciprocationFocusVisualizer,
   proj_harmonic_complete_quadrilateral: HarmonicQuadVisualizer,
   proj_cross_ratio_chasles_steiner: ChaslesSteinerVisualizer,
+  proj_projective_normalization: ProjectiveNormalizationVisualizer,
+  proj_newton_power_conic: NewtonPowerConicVisualizer,
   proj_pascal_brianchon_general: GeneralPascalVisualizer,
   proj_carnot_ceva_menelaus: CarnotInconicVisualizer,
   proj_desargues_involution: DesarguesInvolutionVisualizer,
   proj_conic_pencils_nine_point_newton: ConicPencilsVisualizer,
+  proj_double_contact_pencil: DoubleContactPencilVisualizer,
+  proj_laguerre_circular_points: LaguerreCircularPointsVisualizer,
+  proj_moving_points: MovingPointsVisualizer,
   tri_inconic_foci_isogonal: InconicIsogonalVisualizer,
   tri_circumconic_isogonal_conjugation: CircumconicLineVisualizer,
+  tri_isotomic_conjugation: IsotomicConjugationVisualizer,
+  proj_barycentric_conics: BarycentricConicsVisualizer,
+  tri_named_circumconics: NamedCircumconicsVisualizer,
+  tri_named_inconics: NamedInconicsVisualizer,
 };
 
 export function getVisualizerComponent(conceptId: string): React.ComponentType<VisualizerProps> | null {

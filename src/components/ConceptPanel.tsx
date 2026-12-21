@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import { CONCEPT_BY_ID } from '../data/content';
 import type { ConceptItem, VisualizerControlDef } from '../types/conics';
 import { ConceptControls } from './ConceptControls';
 import { MathText } from './MathText';
@@ -9,6 +10,7 @@ interface ConceptPanelProps {
   controls: VisualizerControlDef[];
   onPrev: () => void;
   onNext: () => void;
+  onSelectConcept?: (conceptId: string) => void;
   globalIndex: number;
   totalCount: number;
 }
@@ -57,9 +59,14 @@ export function ConceptPanel({
   controls,
   onPrev,
   onNext,
+  onSelectConcept,
   globalIndex,
   totalCount,
 }: ConceptPanelProps) {
+  const prerequisites = (concept.prerequisites ?? [])
+    .map((id) => CONCEPT_BY_ID.get(id))
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+
   return (
     <div className="flex flex-col space-y-5">
       <ConceptControls controls={controls} />
@@ -72,6 +79,25 @@ export function ConceptPanel({
         <AccordionSection title="Olympiad use" items={concept.olympiad_use} />
         <AccordionSection title="Problem archetypes" items={concept.problem_archetypes} />
       </div>
+
+      {prerequisites.length > 0 && onSelectConcept && (
+        <div className="space-y-1.5 px-0.5 text-xs text-slate-500">
+          <p className="font-medium text-slate-600">Prerequisites</p>
+          <ul className="space-y-1">
+            {prerequisites.map((entry) => (
+              <li key={entry.concept.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelectConcept(entry.concept.id)}
+                  className="cursor-pointer text-left text-blue-700 transition-colors hover:text-blue-800 hover:underline underline-offset-2"
+                >
+                  <MathText>{entry.concept.name}</MathText>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="flex items-center justify-between gap-3 pt-1">
         <button

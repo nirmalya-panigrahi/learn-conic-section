@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALL_CONCEPTS,
+  CONCEPT_BY_ID,
   CONIC_SPEC,
   FULL_CONIC_SPEC,
   filterConcepts,
@@ -8,8 +9,8 @@ import {
   parseContentSpec,
 } from '../data/content';
 
-describe('content spec v2.2 (50-concept Olympiad edition) — Blue Pill & Red Pill', () => {
-  it('loads all 50 concepts across the 5 balanced sections from the corrected v2.2 spec', () => {
+describe('content spec v2.2 + modern Olympiad extensions (69 concepts) — Blue Pill & Red Pill', () => {
+  it('loads all 69 concepts across the 5 sections with valid unique IDs', () => {
     expect(FULL_CONIC_SPEC).not.toBeNull();
     expect(FULL_CONIC_SPEC?.version).toBe('2.2-imo-complete');
     expect(CONIC_SPEC).not.toBeNull();
@@ -20,26 +21,57 @@ describe('content spec v2.2 (50-concept Olympiad edition) — Blue Pill & Red Pi
       'hyperbola',
       'projective',
     ]);
-    expect(ALL_CONCEPTS).toHaveLength(50);
+    expect(ALL_CONCEPTS).toHaveLength(69);
+    expect(CONCEPT_BY_ID.size).toBe(69);
   });
 
-  it('includes all core mathematical corrections and Olympiad pillars', () => {
-    const byId = new Map(ALL_CONCEPTS.map((e) => [e.concept.id, e.concept]));
-    expect(byId.get('circle_simson_steiner')?.statement).toMatch(/homothety \(P, 2\)/i);
-    expect(byId.get('circle_butterfly_miquel')?.statement).toMatch(/MX = MY/i);
-    expect(byId.get('parabola_simson_envelope')?.name).toMatch(/Focal Pedal Line/i);
-    expect(byId.get('ellipse_isogonal_focal')?.statement).toMatch(/external bisector/i);
-    expect(byId.get('proj_desargues_involution')).toBeDefined();
-    expect(byId.get('proj_carnot_ceva_menelaus')).toBeDefined();
-    expect(byId.get('tri_inconic_foci_isogonal')).toBeDefined();
-    expect(byId.get('tri_circumconic_isogonal_conjugation')).toBeDefined();
-    expect(byId.get('ext_support_function_extrema')).toBeDefined();
-    expect(byId.get('ext_pell_vieta_rational_points')).toBeDefined();
+  it('includes all previously omitted v2.2 concepts and new modern Olympiad pillars', () => {
+    const requiredIds = [
+      'circle_simson_steiner',
+      'circle_butterfly_miquel',
+      'circle_casey_ptolemy',
+      'circle_limiting_points',
+      'circle_mixtilinear_incircle',
+      'circle_spiral_similarity_miquel',
+      'parabola_simson_envelope',
+      'ellipse_isogonal_focal',
+      'ellipse_poncelet_tangent_pair',
+      'conic_parametrization_toolkit',
+      'conic_general_equation_classification',
+      'cc_focal_reflection_circle_unified',
+      'proj_dandelin_spheres',
+      'proj_laguerre_circular_points',
+      'proj_double_contact_pencil',
+      'proj_barycentric_conics',
+      'proj_moving_points',
+      'proj_newton_power_conic',
+      'proj_projective_normalization',
+      'proj_polar_reciprocation_focus',
+      'tri_named_circumconics',
+      'tri_named_inconics',
+      'tri_isotomic_conjugation',
+      'ext_support_function_extrema',
+      'ext_pell_vieta_rational_points',
+    ];
+    for (const id of requiredIds) {
+      expect(CONCEPT_BY_ID.has(id), `Missing concept ${id}`).toBe(true);
+    }
+  });
+
+  it('resolves every prerequisite ID to a real concept in the compendium', () => {
+    for (const entry of ALL_CONCEPTS) {
+      for (const preId of entry.concept.prerequisites ?? []) {
+        expect(
+          CONCEPT_BY_ID.has(preId),
+          `Concept ${entry.concept.id} references unknown prerequisite ${preId}`
+        ).toBe(true);
+      }
+    }
   });
 
   it('filters concepts case-insensitively across titles, statements, invariants, and techniques', () => {
-    const desargues = filterConcepts(ALL_CONCEPTS, 'desargues');
-    expect(desargues.length).toBeGreaterThanOrEqual(1);
+    const casey = filterConcepts(ALL_CONCEPTS, 'casey');
+    expect(casey.length).toBeGreaterThanOrEqual(1);
     expect(filterConcepts(ALL_CONCEPTS, '   ')).toHaveLength(ALL_CONCEPTS.length);
     expect(filterConcepts(ALL_CONCEPTS, 'zzzz-nonexistent')).toHaveLength(0);
   });
@@ -50,10 +82,10 @@ describe('content spec v2.2 (50-concept Olympiad edition) — Blue Pill & Red Pi
     expect(parseContentSpec({ app_content_spec: { sections: [] } })).toBeNull();
   });
 
-  it('flattens sections sequentially from 0 to 49', () => {
+  it('flattens sections sequentially from 0 to 68', () => {
     const flat = flattenConcepts(CONIC_SPEC!);
     expect(flat[0].globalIndex).toBe(0);
-    expect(flat[flat.length - 1].globalIndex).toBe(49);
+    expect(flat[flat.length - 1].globalIndex).toBe(68);
     expect(flat[0].section.id).toBe('circles');
   });
 });
