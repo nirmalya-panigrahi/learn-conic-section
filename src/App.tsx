@@ -113,7 +113,6 @@ export default function App() {
         <main>
           <HeroExplodedView
             sections={CONIC_SPEC.sections}
-            totalConcepts={totalCount}
             onSelectSection={(id) => {
               selectSection(id);
               setStageMeta(EMPTY_META);
@@ -122,7 +121,6 @@ export default function App() {
               startExploring();
               setStageMeta(EMPTY_META);
             }}
-            onOpenContents={() => setDrawerOpen(true)}
           />
         </main>
       ) : (

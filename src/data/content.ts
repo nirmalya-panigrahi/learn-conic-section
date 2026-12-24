@@ -1,5 +1,6 @@
 import rawV22Spec from './conics_course_spec_v2.2.json';
 import { EXTRA_OLYMPIAD_CONCEPTS } from './extraOlympiadConcepts';
+import { EXPANDED_NOTES } from './notes';
 import type {
   AppContentSpec,
   ConceptItem,
@@ -204,7 +205,11 @@ export function buildCuratedSpec(fullSpec: AppContentSpec | null): AppContentSpe
     olympiad_role: cfg.olympiad_role,
     items: cfg.itemIds
       .map((id) => byId.get(id))
-      .filter((item): item is ConceptItem => Boolean(item)),
+      .filter((item): item is ConceptItem => Boolean(item))
+      .map((item) => {
+        const expanded = EXPANDED_NOTES[item.id];
+        return expanded ? { ...item, ...expanded } : item;
+      }),
   })).filter((section) => section.items.length > 0);
 
   if (sections.length === 0) return null;

@@ -42,9 +42,9 @@ function AccordionSection({
         />
       </button>
       {open && (
-        <ul className="space-y-2 pb-4 text-sm leading-relaxed text-slate-600">
+        <ul className="list-disc space-y-3 pb-4 pl-5 text-[13.5px] leading-[1.65] text-slate-600 marker:text-slate-300">
           {items.map((item, idx) => (
-            <li key={idx} className="pl-3">
+            <li key={idx} className="pl-1">
               <MathText>{item}</MathText>
             </li>
           ))}

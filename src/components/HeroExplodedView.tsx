@@ -20,10 +20,8 @@ import { MathText } from './MathText';
 
 interface HeroExplodedViewProps {
   sections: ConicSection[];
-  totalConcepts: number;
   onSelectSection: (sectionId: ConicSectionId) => void;
   onStartExploring: () => void;
-  onOpenContents: () => void;
 }
 
 const SLICE_META: ReadonlyArray<{
@@ -82,10 +80,8 @@ const CONE_SCALE = 158;
 
 export function HeroExplodedView({
   sections,
-  totalConcepts,
   onSelectSection,
   onStartExploring,
-  onOpenContents,
 }: HeroExplodedViewProps) {
   const [tiltDeg, setTiltDeg] = useState(30);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -264,15 +260,7 @@ export function HeroExplodedView({
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left: Calm editorial headline, primary actions, and plane tilt control */}
         <div className="lg:col-span-5">
-          <p className="text-xs text-slate-500">
-            <span>{totalConcepts} concepts</span>
-            <span className="mx-2 text-slate-300" aria-hidden="true">
-              ·
-            </span>
-            <span>Interactive geometry notebook</span>
-          </p>
-
-          <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
             Conic sections, in one plane.
           </h1>
 
@@ -288,14 +276,6 @@ export function HeroExplodedView({
             >
               <span>Start learning</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenContents}
-              className="min-h-[44px] cursor-pointer px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 hover:underline underline-offset-4"
-            >
-              Browse all {totalConcepts} concepts
             </button>
           </div>
 

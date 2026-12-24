@@ -88,4 +88,40 @@ describe('content spec v2.2 + modern Olympiad extensions (69 concepts) — Blue 
     expect(flat[flat.length - 1].globalIndex).toBe(68);
     expect(flat[0].section.id).toBe('circles');
   });
+
+  it('provides thorough, clean expanded explanations for all 6 sections of every concept', () => {
+    const fields = [
+      'key_invariants',
+      'proof_techniques',
+      'common_pitfalls',
+      'degenerate_limits',
+      'olympiad_use',
+      'problem_archetypes',
+    ] as const;
+
+    let totalBullets = 0;
+    let totalChars = 0;
+
+    for (const { concept } of ALL_CONCEPTS) {
+      for (const field of fields) {
+        const items = concept[field];
+        expect(
+          Array.isArray(items) && items.length >= 1,
+          `${concept.id}.${field} must have at least one expanded note`
+        ).toBe(true);
+        for (const text of items ?? []) {
+          expect(
+            text.length,
+            `${concept.id}.${field} contains an overly terse bullet: "${text}"`
+          ).toBeGreaterThanOrEqual(60);
+          expect(text).not.toMatch(/Wait:|TODO|\.\.\.|\\frac|\\angle|\\cdot/);
+          totalBullets += 1;
+          totalChars += text.length;
+        }
+      }
+    }
+
+    // Sanity check: average bullet should read like a full multi-sentence explanation
+    expect(totalChars / totalBullets).toBeGreaterThan(150);
+  });
 });
