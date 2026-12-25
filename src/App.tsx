@@ -5,13 +5,18 @@
 
 import { useCallback, useState } from 'react';
 import { ALL_CONCEPTS, CONIC_SPEC } from './data/content';
+import { FULL_PROOFS } from './data/fullProofs';
+import { getProblemsForConcept } from './data/problems';
 import { useConceptNavigation } from './hooks/useConceptNavigation';
+import { useStudyProgress } from './hooks/useStudyProgress';
 import { ConceptPanel } from './components/ConceptPanel';
 import { ConceptStage } from './components/ConceptStage';
 import { ContentsDrawer } from './components/ContentsDrawer';
 import { Header } from './components/Header';
 import { HeroExplodedView } from './components/HeroExplodedView';
+import { LearningPathView } from './components/LearningPathView';
 import { MathText } from './components/MathText';
+import { ProblemsView } from './components/ProblemsView';
 import { getVisualizerComponent } from './components/visualizers/VisualizerRegistry';
 import type { ReadoutMetric, VisualizerControlDef } from './types/conics';
 
@@ -39,14 +44,18 @@ export default function App() {
     current,
     currentIndex,
     totalCount,
-    showHero,
+    activeView,
     goHome,
+    openPath,
+    openProblems,
     startExploring,
     goNext,
     goPrev,
     selectById,
     selectSection,
   } = useConceptNavigation(ALL_CONCEPTS);
+
+  const progress = useStudyProgress();
 
   const handleStateChange = useCallback((payload: StageMeta) => {
     setStageMeta(payload);
@@ -65,6 +74,8 @@ export default function App() {
 
   const Visualizer = getVisualizerComponent(current.concept.id);
   const hasPolePolarOption = current.concept.id === 'circle_power_radical';
+  const conceptFullProof = FULL_PROOFS[current.concept.id];
+  const conceptProblems = getProblemsForConcept(current.concept.id);
 
   const handleReset = () => {
     setResetToken((prev) => prev + 1);
@@ -75,41 +86,19 @@ export default function App() {
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
       <Header
         sections={CONIC_SPEC.sections}
-        activeSectionId={showHero ? null : current.section.id}
+        activeView={activeView}
+        activeSectionId={activeView === 'concept' ? current.section.id : null}
         onGoHome={goHome}
         onSelectSection={(id) => {
           selectSection(id);
           setStageMeta(EMPTY_META);
         }}
+        onOpenPath={openPath}
+        onOpenProblems={openProblems}
         onOpenContents={() => setDrawerOpen(true)}
       />
 
-      {/* Mobile section switcher */}
-      <nav
-        aria-label="Conic sections mobile"
-        className="flex gap-5 overflow-x-auto border-b border-slate-200 bg-white px-4 py-2.5 md:hidden"
-      >
-        {CONIC_SPEC.sections.map((section) => {
-          const isActive = !showHero && section.id === current.section.id;
-          return (
-            <button
-              key={section.id}
-              type="button"
-              onClick={() => {
-                selectSection(section.id);
-                setStageMeta(EMPTY_META);
-              }}
-              className={`min-h-[32px] whitespace-nowrap shrink-0 cursor-pointer text-sm ${
-                isActive ? 'font-medium text-blue-700' : 'text-slate-500'
-              }`}
-            >
-              {section.title}
-            </button>
-          );
-        })}
-      </nav>
-
-      {showHero ? (
+      {activeView === 'hero' && (
         <main>
           <HeroExplodedView
             sections={CONIC_SPEC.sections}
@@ -123,7 +112,36 @@ export default function App() {
             }}
           />
         </main>
-      ) : (
+      )}
+
+      {activeView === 'path' && (
+        <LearningPathView
+          studiedConcepts={progress.studiedConcepts}
+          checkedCriteria={progress.checkedCriteria}
+          isConceptStudied={progress.isConceptStudied}
+          isCriterionChecked={progress.isCriterionChecked}
+          onToggleConceptStudied={progress.toggleConceptStudied}
+          onToggleCriterionChecked={progress.toggleCriterionChecked}
+          onSelectConcept={(id) => {
+            selectById(id);
+            setStageMeta(EMPTY_META);
+          }}
+        />
+      )}
+
+      {activeView === 'problems' && (
+        <ProblemsView
+          solvedProblems={progress.solvedProblems}
+          isProblemSolved={progress.isProblemSolved}
+          onToggleProblemSolved={progress.toggleProblemSolved}
+          onSelectConcept={(id) => {
+            selectById(id);
+            setStageMeta(EMPTY_META);
+          }}
+        />
+      )}
+
+      {activeView === 'concept' && (
         <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-9">
           {/* Name and description lead first on every concept screen */}
           <header className="mb-7 max-w-3xl">
@@ -190,6 +208,12 @@ export default function App() {
               <ConceptPanel
                 concept={current.concept}
                 controls={stageMeta.controls}
+                fullProof={conceptFullProof}
+                problems={conceptProblems}
+                studied={progress.isConceptStudied(current.concept.id)}
+                onToggleStudied={progress.toggleConceptStudied}
+                isProblemSolved={progress.isProblemSolved}
+                onToggleProblemSolved={progress.toggleProblemSolved}
                 onPrev={goPrev}
                 onNext={goNext}
                 onSelectConcept={(id) => {
@@ -209,7 +233,7 @@ export default function App() {
         onClose={() => setDrawerOpen(false)}
         sections={CONIC_SPEC.sections}
         allConcepts={ALL_CONCEPTS}
-        activeConceptId={showHero ? '' : current.concept.id}
+        activeConceptId={activeView === 'concept' ? current.concept.id : ''}
         onSelectConcept={(id) => {
           selectById(id);
           setStageMeta(EMPTY_META);

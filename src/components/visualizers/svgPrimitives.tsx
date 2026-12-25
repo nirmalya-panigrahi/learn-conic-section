@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { Circle, Line, Vec2 } from '../../lib/geometry';
+import { sampleConicBranches, type ImplicitConic } from '../../lib/implicitConic';
 import {
   clipLineToWorld,
   DEFAULT_VIEW,
@@ -381,5 +382,62 @@ export function RightAngleMark({
       stroke={color}
       strokeWidth={1.3}
     />
+  );
+}
+
+export function SvgConic({
+  conic,
+  stroke = PALETTE.primary,
+  strokeWidth = 2,
+  dash,
+  opacity = 1,
+  view = DEFAULT_VIEW,
+  steps = 160,
+}: {
+  conic: ImplicitConic | null;
+  stroke?: string;
+  strokeWidth?: number;
+  dash?: string;
+  opacity?: number;
+  view?: ViewBoxBounds;
+  steps?: number;
+}) {
+  if (!conic) return null;
+  const branches = sampleConicBranches(
+    conic,
+    {
+      minX: -view.worldHalfX,
+      maxX: view.worldHalfX,
+      minY: -view.worldHalfY,
+      maxY: view.worldHalfY,
+    },
+    steps
+  );
+  if (branches.length === 0) return null;
+  return (
+    <g>
+      {branches.map((branch, idx) => {
+        if (branch.points.length < 2) return null;
+        const d = branch.points
+          .map((pt, i) => {
+            const s = worldToScreen(pt, view);
+            return `${i === 0 ? 'M' : 'L'} ${s.x.toFixed(2)} ${s.y.toFixed(2)}`;
+          })
+          .join(' ');
+        return (
+          <path
+            key={idx}
+            d={branch.closed ? `${d} Z` : d}
+            fill="none"
+            stroke={stroke}
+            strokeWidth={strokeWidth}
+            strokeDasharray={dash}
+            opacity={opacity}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        );
+      })}
+    </g>
   );
 }

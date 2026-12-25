@@ -124,4 +124,61 @@ describe('content spec v2.2 + modern Olympiad extensions (69 concepts) — Blue 
     // Sanity check: average bullet should read like a full multi-sentence explanation
     expect(totalChars / totalBullets).toBeGreaterThan(150);
   });
+
+  it('fixes the parabola (4a, 0) latus rectum note from twice to once', () => {
+    const concept = CONCEPT_BY_ID.get('parabola_fregier_focal_chord')?.concept;
+    expect(concept).toBeDefined();
+    const joined = [
+      ...(concept?.key_invariants ?? []),
+      ...(concept?.proof_techniques ?? []),
+      ...(concept?.common_pitfalls ?? []),
+      ...(concept?.degenerate_limits ?? []),
+      ...(concept?.olympiad_use ?? []),
+      ...(concept?.problem_archetypes ?? []),
+    ].join(' ');
+    expect(joined).toContain('once the latus rectum');
+    expect(joined).not.toMatch(/twice the latus rectum/i);
+  });
+
+  it('validates all full proofs, practice problems, and complete 69-concept learning path coverage', async () => {
+    const { FULL_PROOFS } = await import('../data/fullProofs');
+    const { PRACTICE_PROBLEMS } = await import('../data/problems');
+    const { LEARNING_PATH_STAGES } = await import('../data/learningPath');
+
+    const proofEntries = Object.entries(FULL_PROOFS);
+    expect(proofEntries.length).toBeGreaterThanOrEqual(16);
+    for (const [conceptId, proof] of proofEntries) {
+      expect(CONCEPT_BY_ID.has(conceptId), `Unknown proof conceptId: ${conceptId}`).toBe(true);
+      expect(proof.steps.length).toBeGreaterThanOrEqual(3);
+      for (const step of proof.steps) {
+        expect(step.body).not.toMatch(/Wait:|TODO|more cleanly|more directly|\\\w+/i);
+      }
+      expect(proof.qed.length).toBeGreaterThan(10);
+    }
+
+    expect(PRACTICE_PROBLEMS.length).toBeGreaterThanOrEqual(20);
+    const problemIds = new Set<string>();
+    for (const problem of PRACTICE_PROBLEMS) {
+      expect(problemIds.has(problem.id), `Duplicate problem id: ${problem.id}`).toBe(false);
+      problemIds.add(problem.id);
+      expect(CONCEPT_BY_ID.has(problem.conceptId), `Unknown problem conceptId: ${problem.conceptId}`).toBe(true);
+      expect(problem.hints).toHaveLength(3);
+      expect(problem.solution.length).toBeGreaterThan(80);
+      expect(problem.solution).not.toMatch(/Wait:|TODO|\\\w+/);
+    }
+
+    // Every single one of the 69 concepts appears in the learning path exactly once
+    const seen = new Map<string, number>();
+    for (const stage of LEARNING_PATH_STAGES) {
+      expect(stage.readyCriteria.length).toBeGreaterThanOrEqual(3);
+      for (const id of stage.conceptIds) {
+        expect(CONCEPT_BY_ID.has(id), `Learning path references unknown concept ${id}`).toBe(true);
+        seen.set(id, (seen.get(id) ?? 0) + 1);
+      }
+    }
+    expect(seen.size).toBe(ALL_CONCEPTS.length);
+    for (const [id, count] of seen.entries()) {
+      expect(count, `Concept ${id} appears ${count} times in learning path`).toBe(1);
+    }
+  });
 });

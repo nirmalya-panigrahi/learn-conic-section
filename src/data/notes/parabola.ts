@@ -46,7 +46,7 @@ export const PARABOLA_NOTES: Record<string, ExpandedConceptNotes> = {
     ],
     degenerate_limits: [
       'Latus rectum endpoints (t1 = 1, t2 = -1): the focal chord is vertical (x = a), tangents meet on the axis at T(-a, 0), and FP = FQ = 2a satisfies 1/(2a) + 1/(2a) = 1/a.',
-      'At the vertex P(0, 0): the Fregier point is (4a, 0), which is twice the latus rectum from the vertex (distance 4a).',
+      'At the vertex P(0, 0): the Fregier point is (4a, 0), which is once the latus rectum from the vertex (distance 4a, equal to the full latus rectum length 4a).',
     ],
     olympiad_use: [
       'Any time a parabola problem mentions a focal chord, write t1*t2 = -1 immediately — it unlocks perpendicular tangents on the directrix, FT perp PQ, and the circle on diameter PQ being tangent to the directrix!',

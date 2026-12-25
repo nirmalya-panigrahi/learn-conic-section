@@ -1,46 +1,63 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ConicSectionId, FlattenedConcept } from '../types/conics';
 
-function parseHash(hash: string, concepts: FlattenedConcept[]): { showHero: boolean; index: number } {
+export type AppView = 'hero' | 'concept' | 'path' | 'problems';
+
+interface NavState {
+  view: AppView;
+  index: number;
+}
+
+function parseHash(hash: string, concepts: FlattenedConcept[]): NavState {
   const cleaned = hash.replace(/^#/, '').trim();
   if (!cleaned || cleaned === 'hero' || cleaned === 'top') {
-    return { showHero: true, index: 0 };
+    return { view: 'hero', index: 0 };
+  }
+  if (cleaned === 'path') {
+    return { view: 'path', index: 0 };
+  }
+  if (cleaned === 'problems') {
+    return { view: 'problems', index: 0 };
   }
   const parts = cleaned.split('/');
   const id = parts.length > 1 ? parts[1] : parts[0];
   const found = concepts.findIndex((item) => item.concept.id === id);
   if (found >= 0) {
-    return { showHero: false, index: found };
+    return { view: 'concept', index: found };
   }
   const sectionFound = concepts.findIndex((item) => item.section.id === parts[0]);
   if (sectionFound >= 0) {
-    return { showHero: false, index: sectionFound };
+    return { view: 'concept', index: sectionFound };
   }
-  return { showHero: true, index: 0 };
+  return { view: 'hero', index: 0 };
 }
 
 export function useConceptNavigation(concepts: FlattenedConcept[]) {
-  const [navState, setNavState] = useState<{ showHero: boolean; index: number }>(() => {
-    if (typeof window === 'undefined') return { showHero: true, index: 0 };
+  const [navState, setNavState] = useState<NavState>(() => {
+    if (typeof window === 'undefined') return { view: 'hero', index: 0 };
     return parseHash(window.location.hash, concepts);
   });
 
   const safeIndex =
     concepts.length === 0 ? 0 : Math.min(Math.max(navState.index, 0), concepts.length - 1);
   const current = concepts[safeIndex] ?? null;
-  const showHero = navState.showHero;
+  const activeView = navState.view;
+  const showHero = activeView === 'hero';
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const nextHash = showHero
-      ? '#hero'
-      : current
-        ? `#${current.section.id}/${current.concept.id}`
-        : '#hero';
+    let nextHash = '#hero';
+    if (activeView === 'path') {
+      nextHash = '#path';
+    } else if (activeView === 'problems') {
+      nextHash = '#problems';
+    } else if (activeView === 'concept' && current) {
+      nextHash = `#${current.section.id}/${current.concept.id}`;
+    }
     if (window.location.hash !== nextHash) {
       window.history.replaceState(null, '', nextHash);
     }
-  }, [current, showHero]);
+  }, [activeView, current]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -52,23 +69,31 @@ export function useConceptNavigation(concepts: FlattenedConcept[]) {
   }, [concepts]);
 
   const goHome = useCallback(() => {
-    setNavState((prev) => ({ ...prev, showHero: true }));
+    setNavState((prev) => ({ ...prev, view: 'hero' }));
+  }, []);
+
+  const openPath = useCallback(() => {
+    setNavState((prev) => ({ ...prev, view: 'path' }));
+  }, []);
+
+  const openProblems = useCallback(() => {
+    setNavState((prev) => ({ ...prev, view: 'problems' }));
   }, []);
 
   const startExploring = useCallback(() => {
-    setNavState({ showHero: false, index: 0 });
+    setNavState({ view: 'concept', index: 0 });
   }, []);
 
   const goNext = useCallback(() => {
     setNavState((prev) => ({
-      showHero: false,
+      view: 'concept',
       index: concepts.length === 0 ? 0 : (prev.index + 1) % concepts.length,
     }));
   }, [concepts.length]);
 
   const goPrev = useCallback(() => {
     setNavState((prev) => ({
-      showHero: false,
+      view: 'concept',
       index: concepts.length === 0 ? 0 : (prev.index - 1 + concepts.length) % concepts.length,
     }));
   }, [concepts.length]);
@@ -77,7 +102,7 @@ export function useConceptNavigation(concepts: FlattenedConcept[]) {
     (conceptId: string) => {
       const idx = concepts.findIndex((item) => item.concept.id === conceptId);
       if (idx >= 0) {
-        setNavState({ showHero: false, index: idx });
+        setNavState({ view: 'concept', index: idx });
       }
     },
     [concepts]
@@ -87,14 +112,14 @@ export function useConceptNavigation(concepts: FlattenedConcept[]) {
     (sectionId: ConicSectionId) => {
       const idx = concepts.findIndex((item) => item.section.id === sectionId);
       if (idx >= 0) {
-        setNavState({ showHero: false, index: idx });
+        setNavState({ view: 'concept', index: idx });
       }
     },
     [concepts]
   );
 
   useEffect(() => {
-    if (typeof window === 'undefined' || showHero) return;
+    if (typeof window === 'undefined' || activeView !== 'concept') return;
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (
@@ -114,14 +139,17 @@ export function useConceptNavigation(concepts: FlattenedConcept[]) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goNext, goPrev, showHero]);
+  }, [activeView, goNext, goPrev]);
 
   return {
     current,
     currentIndex: safeIndex,
     totalCount: concepts.length,
+    activeView,
     showHero,
     goHome,
+    openPath,
+    openProblems,
     startExploring,
     goNext,
     goPrev,

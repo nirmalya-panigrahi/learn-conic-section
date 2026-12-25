@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   circleFromThreePoints,
+  clamp,
   dist,
   footOfPerpendicular,
   formatNum,
@@ -12,15 +13,26 @@ import {
   type Line,
   type Vec2,
 } from '../../lib/geometry';
+import {
+  barycentricCircumconicToCartesian,
+  conicCenter,
+  fermatPoints,
+  isogonalConjugateLineToConic,
+  ninePointCircle,
+  symmedianPoint,
+  triangleIncenter,
+} from '../../lib/implicitConic';
 import { samplePolyline, worldToScreen } from '../../lib/viewport';
 import { useSvgDrag } from '../../hooks/useSvgDrag';
 import type { VisualizerProps } from '../../types/conics';
 import {
   DraftingSvg,
+  DraggableHandle,
   PALETTE,
   PointDot,
   RightAngleMark,
   SvgCircle,
+  SvgConic,
   SvgLine,
   SvgPolygon,
   SvgSegment,
@@ -498,58 +510,90 @@ export function PolarReciprocationFocusVisualizer({ showGrid, resetToken, onStat
 }
 
 // 6. Named Circumconics: Steiner, Jerabek, Kiepert, Feuerbach
+type NamedCircumconicKind = 'steiner' | 'jerabek' | 'kiepert' | 'feuerbach';
+
+const NAMED_CIRCUM_DEFAULT = {
+  A: { x: -1.1, y: 2.3 },
+  B: { x: -2.6, y: -1.4 },
+  C: { x: 2.7, y: -1.4 },
+};
+
 export function NamedCircumconicsVisualizer({ showGrid, resetToken, onStateChange }: VisualizerProps) {
-  const [kind, setKind] = useState<'steiner' | 'jerabek' | 'feuerbach'>('jerabek');
-  const { svgRef } = useSvgDrag(() => undefined);
+  const [kind, setKind] = useState<NamedCircumconicKind>('kiepert');
+  const [verts, setVerts] = useState(NAMED_CIRCUM_DEFAULT);
 
   useEffect(() => {
-    setKind('jerabek');
+    setKind('kiepert');
+    setVerts(NAMED_CIRCUM_DEFAULT);
   }, [resetToken]);
 
-  const data = useMemo(() => {
-    const A: Vec2 = { x: -1.1, y: 2.2 };
-    const B: Vec2 = { x: -2.4, y: -1.4 };
-    const C: Vec2 = { x: 2.6, y: -1.4 };
-    const cc = circleFromThreePoints(A, B, C)!;
-    const O: Vec2 = { x: cc.cx, y: cc.cy };
-    const H = orthocenter(A, B, C)!;
-    const G: Vec2 = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
-    const a = dist(B, C);
-    const b = dist(C, A);
-    const c = dist(A, B);
-    const I: Vec2 = {
-      x: (a * A.x + b * B.x + c * C.x) / (a + b + c),
-      y: (a * A.y + b * B.y + c * C.y) / (a + b + c),
-    };
-
-    const pts: Vec2[] = [];
-    if (kind === 'steiner') {
-      // Steiner circumellipse: parametric through A, B, C centered at G
-      const u = { x: A.x - G.x, y: A.y - G.y };
-      const v = { x: (B.x - C.x) / Math.sqrt(3), y: (B.y - C.y) / Math.sqrt(3) };
-      for (let i = 0; i < 120; i++) {
-        const t = (i / 120) * Math.PI * 2;
-        pts.push({
-          x: G.x + u.x * Math.cos(t) + v.x * Math.sin(t),
-          y: G.y + u.y * Math.cos(t) + v.y * Math.sin(t),
-        });
-      }
-    } else {
-      const target = kind === 'jerabek' ? H : I;
-      for (let s = -4.5; s <= 4.5; s += 0.04) {
-        const Q: Vec2 = { x: O.x + s * (target.x - O.x), y: O.y + s * (target.y - O.y) };
-        const img = isogonalConjugatePoint(Q, A, B, C);
-        if (img && Math.abs(img.x) < 5.5 && Math.abs(img.y) < 4.5) pts.push(img);
-      }
+  const handleDrag = useCallback((id: string, p: Vec2) => {
+    const clamped = { x: clamp(p.x, -4.3, 4.3), y: clamp(p.y, -3.1, 3.1) };
+    if (id === 'A' || id === 'B' || id === 'C') {
+      setVerts((prev) => ({ ...prev, [id]: clamped }));
     }
-    return { A, B, C, O, H, G, I, pts, cc };
-  }, [kind]);
+  }, []);
+
+  const { svgRef, startDrag, onPointerMove, endDrag } = useSvgDrag(handleDrag);
+
+  const { A, B, C } = verts;
+
+  const data = useMemo(() => {
+    const cc = circleFromThreePoints(A, B, C);
+    const npc = ninePointCircle(A, B, C);
+    const O: Vec2 | null = cc ? { x: cc.cx, y: cc.cy } : null;
+    const H = orthocenter(A, B, C);
+    const G: Vec2 = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+    const I = triangleIncenter(A, B, C);
+    const K = symmedianPoint(A, B, C);
+    const fermat = fermatPoints(A, B, C);
+
+    let conic = null;
+    if (kind === 'steiner') {
+      conic = barycentricCircumconicToCartesian(1, 1, 1, A, B, C);
+    } else if (kind === 'jerabek' && O && H) {
+      conic = isogonalConjugateLineToConic(O, H, A, B, C);
+    } else if (kind === 'kiepert' && O) {
+      conic = isogonalConjugateLineToConic(O, K, A, B, C);
+    } else if (kind === 'feuerbach' && O) {
+      conic = isogonalConjugateLineToConic(O, I, A, B, C);
+    }
+
+    const center = conic ? conicCenter(conic) : null;
+    const onNpcError =
+      npc && center ? Math.abs(dist(center, { x: npc.cx, y: npc.cy }) - npc.r) : null;
+
+    return { O, H, G, I, K, fermat, cc, npc, conic, center, onNpcError };
+  }, [A, B, C, kind]);
 
   useEffect(() => {
+    const eqMap: Record<NamedCircumconicKind, string> = {
+      steiner: 'yz + zx + xy = 0 (center G)',
+      jerabek: 'g(OH) ∋ A, B, C, H, O, K',
+      kiepert: 'g(OK) ∋ A, B, C, G, H, F+, F-',
+      feuerbach: 'g(OI) ∋ A, B, C, H, I, Ge, Na',
+    };
+    const hintMap: Record<NamedCircumconicKind, string> = {
+      steiner: 'Drag A, B, C — the minimum-area circumellipse is centered at the centroid G',
+      jerabek: 'Isogonal conjugate of the Euler line OH — rectangular hyperbola centered on the nine-point circle',
+      kiepert: 'Isogonal conjugate of the Brocard axis OK — passes through A, B, C, G, H, and both Fermat points F+, F-',
+      feuerbach: 'Isogonal conjugate of line OI — its center on the nine-point circle is the Feuerbach point Fe',
+    };
     onStateChange?.({
-      hint: 'Switch between Steiner circumellipse, Jerabek (Euler line conjugate), and Feuerbach (OI conjugate)',
-      equation: kind === 'steiner' ? 'yz + zx + xy = 0' : kind === 'jerabek' ? 'g(OH) ∋ A, B, C, H' : 'g(OI) ∋ A, B, C, H, I',
-      readouts: [{ label: 'Circumconic', value: kind }],
+      hint: hintMap[kind],
+      equation: eqMap[kind],
+      readouts: [
+        { label: 'Circumconic', value: kind.charAt(0).toUpperCase() + kind.slice(1) },
+        {
+          label: kind === 'steiner' ? 'Center = G' : 'Center on 9-pt circle',
+          value:
+            kind === 'steiner'
+              ? 'exact'
+              : data.onNpcError === null
+                ? '—'
+                : `Δ = ${formatNum(data.onNpcError, 4)}`,
+        },
+      ],
       controls: [
         {
           type: 'choice',
@@ -559,32 +603,71 @@ export function NamedCircumconicsVisualizer({ showGrid, resetToken, onStateChang
           options: [
             { value: 'steiner', label: 'Steiner' },
             { value: 'jerabek', label: 'Jerabek' },
+            { value: 'kiepert', label: 'Kiepert' },
             { value: 'feuerbach', label: 'Feuerbach' },
           ],
-          onChange: (v) => setKind(v as typeof kind),
+          onChange: (v) => setKind(v as NamedCircumconicKind),
         },
       ],
     });
-  }, [kind, onStateChange]);
+  }, [data.onNpcError, kind, onStateChange]);
 
   return (
-    <DraftingSvg svgRef={svgRef} showGrid={showGrid} ariaLabel="Named triangle circumconics">
-      <SvgCircle circle={data.cc} stroke={PALETTE.grid} strokeWidth={1.2} />
-      <SvgPolygon points={[data.A, data.B, data.C]} stroke={PALETTE.ink} strokeWidth={1.7} />
-      {kind === 'steiner' ? (
-        <SampledCurve points={data.pts} closed stroke={PALETTE.primary} />
-      ) : (
-        data.pts.map((p, i) => {
-          const s = worldToScreen(p);
-          return <circle key={i} cx={s.x} cy={s.y} r={1.8} fill={PALETTE.primary} />;
-        })
+    <DraftingSvg
+      svgRef={svgRef}
+      showGrid={showGrid}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      ariaLabel="Named triangle circumconics: Steiner, Jerabek, Kiepert, and Feuerbach"
+    >
+      <SvgCircle circle={data.cc!} stroke={PALETTE.grid} strokeWidth={1.2} />
+      {kind !== 'steiner' && data.npc && (
+        <SvgCircle circle={data.npc} stroke={PALETTE.secondary} strokeWidth={1.3} dash="5 4" />
       )}
-      <PointDot at={data.A} label="A" />
-      <PointDot at={data.B} label="B" />
-      <PointDot at={data.C} label="C" />
-      <PointDot at={data.H} label="H" color={PALETTE.accent} />
-      <PointDot at={data.G} label="G" color={PALETTE.secondary} />
-      {kind === 'feuerbach' && <PointDot at={data.I} label="I" color={PALETTE.amber} />}
+      <SvgPolygon points={[A, B, C]} stroke={PALETTE.ink} strokeWidth={1.7} />
+
+      <SvgConic conic={data.conic} stroke={PALETTE.primary} strokeWidth={2.3} />
+
+      {/* Conjugate line (subtle dashed reference) */}
+      {kind === 'jerabek' && data.O && data.H && (
+        <SvgLine line={lineFromPoints(data.O, data.H)} stroke={PALETTE.muted} strokeWidth={1.1} dash="3 3" />
+      )}
+      {kind === 'kiepert' && data.O && (
+        <SvgLine line={lineFromPoints(data.O, data.K)} stroke={PALETTE.muted} strokeWidth={1.1} dash="3 3" />
+      )}
+      {kind === 'feuerbach' && data.O && (
+        <SvgLine line={lineFromPoints(data.O, data.I)} stroke={PALETTE.muted} strokeWidth={1.1} dash="3 3" />
+      )}
+
+      {data.center && (
+        <PointDot
+          at={data.center}
+          label={kind === 'feuerbach' ? 'Fe' : 'Center'}
+          color={PALETTE.secondary}
+          r={4.8}
+        />
+      )}
+      {kind !== 'steiner' && <PointDot at={data.H} label="H" color={PALETTE.accent} />}
+      {(kind === 'steiner' || kind === 'kiepert') && (
+        <PointDot at={data.G} label="G" color={PALETTE.secondary} />
+      )}
+      {kind === 'jerabek' && (
+        <>
+          <PointDot at={data.O} label="O" color={PALETTE.muted} r={4} />
+          <PointDot at={data.K} label="K" color={PALETTE.amber} r={4} />
+        </>
+      )}
+      {kind === 'kiepert' && (
+        <>
+          <PointDot at={data.fermat.outer} label="F+" color={PALETTE.amber} r={4.5} />
+          <PointDot at={data.fermat.inner} label="F-" color={PALETTE.amber} r={4.5} />
+        </>
+      )}
+      {kind === 'feuerbach' && <PointDot at={data.I} label="I" color={PALETTE.amber} r={4.5} />}
+
+      <DraggableHandle at={A} label="A" color={PALETTE.ink} onPointerDown={startDrag('A')} />
+      <DraggableHandle at={B} label="B" color={PALETTE.ink} onPointerDown={startDrag('B')} />
+      <DraggableHandle at={C} label="C" color={PALETTE.ink} onPointerDown={startDrag('C')} />
     </DraftingSvg>
   );
 }

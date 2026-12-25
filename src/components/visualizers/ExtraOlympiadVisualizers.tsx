@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   angleBetweenDeg,
   circleFromThreePoints,
@@ -16,6 +16,7 @@ import { useSvgDrag } from '../../hooks/useSvgDrag';
 import type { VisualizerProps } from '../../types/conics';
 import {
   DraftingSvg,
+  DraggableHandle,
   PALETTE,
   PointDot,
   SvgCircle,
@@ -53,23 +54,37 @@ function SampledPath({
   );
 }
 
+const CASEY_DEFAULT_ANGLES = [2.45, 0.72, -0.58, -2.18];
+
 // 1. Casey's Theorem (Generalized Ptolemy)
 export function CaseyPtolemyVisualizer({ showGrid, resetToken, onStateChange }: VisualizerProps) {
   const [scaleR, setScaleR] = useState(1);
-  const { svgRef } = useSvgDrag(() => undefined);
+  const [angles, setAngles] = useState<number[]>(CASEY_DEFAULT_ANGLES);
 
   useEffect(() => {
     setScaleR(1);
+    setAngles(CASEY_DEFAULT_ANGLES);
   }, [resetToken]);
+
+  const handleDrag = useCallback((id: string, p: Vec2) => {
+    const idx = Number(id);
+    if (!Number.isInteger(idx) || idx < 0 || idx > 3) return;
+    const th = Math.atan2(p.y, p.x);
+    setAngles((prev) => prev.map((val, i) => (i === idx ? th : val)));
+  }, []);
+
+  const { svgRef, startDrag, onPointerMove, endDrag } = useSvgDrag(handleDrag);
 
   const data = useMemo(() => {
     const R = 2.05;
     const Omega: Circle = { cx: 0, cy: 0, r: R };
-    const angles = [2.45, 0.72, -0.58, -2.18];
     const baseRadii = [0.42, 0.34, 0.48, 0.3];
-    const circles: Circle[] = angles.map((th, i) => {
-      const r = baseRadii[i] * scaleR;
-      const d = R - r; // internally tangent to Omega
+    // Sort cyclic order by angle descending (CCW) so t12*t34 + t23*t41 = t13*t24 holds cleanly
+    const ordered = angles
+      .map((th, i) => ({ th, r: baseRadii[i] * scaleR, orig: i }))
+      .sort((a, b) => b.th - a.th);
+    const circles: Circle[] = ordered.map(({ th, r }) => {
+      const d = R - r;
       return { cx: d * Math.cos(th), cy: d * Math.sin(th), r };
     });
     const t = (i: number, j: number) => {
@@ -80,13 +95,18 @@ export function CaseyPtolemyVisualizer({ showGrid, resetToken, onStateChange }: 
     const lhs = t(0, 1) * t(2, 3) + t(1, 2) * t(3, 0);
     const rhs = t(0, 2) * t(1, 3);
     const centers = circles.map((c) => ({ x: c.cx, y: c.cy }));
-    return { Omega, circles, centers, lhs, rhs };
-  }, [scaleR]);
+    const rawHandles = angles.map((th, i) => {
+      const r = baseRadii[i] * scaleR;
+      const d = R - r;
+      return { x: d * Math.cos(th), y: d * Math.sin(th) };
+    });
+    return { Omega, circles, centers, rawHandles, lhs, rhs };
+  }, [angles, scaleR]);
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Slide radii toward 0 to watch Casey reduce continuously to classical Ptolemy on ABCD',
-      equation: 't12·t34 + t23·t41 = t13·t24',
+      hint: 'Drag the four tangent circles around Ω or shrink their radii to 0 to watch Casey reduce to Ptolemy',
+      equation: 't₁₂·t₃₄ + t₂₃·t₄₁ = t₁₃·t₂₄',
       readouts: [
         { label: 'LHS', value: formatNum(data.lhs, 3) },
         { label: 'RHS', value: formatNum(data.rhs, 3) },
@@ -98,7 +118,13 @@ export function CaseyPtolemyVisualizer({ showGrid, resetToken, onStateChange }: 
   }, [scaleR, data.lhs, data.rhs, onStateChange]);
 
   return (
-    <DraftingSvg svgRef={svgRef} showGrid={showGrid} ariaLabel="Casey theorem generalized Ptolemy four tangent circles">
+    <DraftingSvg
+      svgRef={svgRef}
+      showGrid={showGrid}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      ariaLabel="Casey theorem generalized Ptolemy four tangent circles"
+    >
       <SvgCircle circle={data.Omega} stroke={PALETTE.primary} strokeWidth={2.2} />
       {data.circles.map((c, i) => (
         <SvgCircle
@@ -112,8 +138,8 @@ export function CaseyPtolemyVisualizer({ showGrid, resetToken, onStateChange }: 
       <SvgPolygon points={data.centers} stroke={PALETTE.accent} strokeWidth={1.3} dash="4 3" />
       <SvgSegment p={data.centers[0]} q={data.centers[2]} stroke={PALETTE.ink} strokeWidth={1.2} dash="3 3" />
       <SvgSegment p={data.centers[1]} q={data.centers[3]} stroke={PALETTE.ink} strokeWidth={1.2} dash="3 3" />
-      {data.centers.map((pt, i) => (
-        <PointDot key={i} at={pt} label={`O${i + 1}`} color={PALETTE.secondary} r={3.5} />
+      {data.rawHandles.map((pt, i) => (
+        <DraggableHandle key={i} at={pt} label={`O${i + 1}`} color={PALETTE.secondary} onPointerDown={startDrag(String(i))} />
       ))}
     </DraftingSvg>
   );

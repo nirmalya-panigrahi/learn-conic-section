@@ -175,4 +175,88 @@ describe('Conic Studio v2.2 (50 concepts + moving-plane hero + math typesetting)
       unmount();
     }
   });
+
+  it('offers Kiepert circumconic, renders an actual pencil conic in Desargues, and supports Orthocentric mode in Conic Pencils', async () => {
+    const user = userEvent.setup();
+
+    window.history.replaceState(null, '', '#projective/tri_named_circumconics');
+    const view1 = render(<App />);
+    const kiepertBtn = screen.getByRole('button', { name: 'Kiepert' });
+    expect(kiepertBtn).toBeInTheDocument();
+    await user.click(kiepertBtn);
+    expect(screen.getByRole('img')).toBeInTheDocument();
+    view1.unmount();
+
+    window.history.replaceState(null, '', '#projective/proj_desargues_involution');
+    const view2 = render(<App />);
+    const invTerm = screen.getByText((_, el) => el?.tagName === 'DT' && /Involution residual/i.test(el.textContent ?? ''));
+    expect(invTerm).toBeInTheDocument();
+    expect(screen.getByText('0.0000')).toBeInTheDocument();
+    expect(screen.getByRole('img').querySelectorAll('path').length).toBeGreaterThanOrEqual(1);
+    view2.unmount();
+
+    window.history.replaceState(null, '', '#projective/proj_conic_pencils_nine_point_newton');
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Orthocentric/i }));
+    expect(screen.getByRole('img')).toBeInTheDocument();
+  });
+
+  it('opens Full proof and inline Practice problems with graded progressive hints and solution reveal', async () => {
+    window.localStorage.clear();
+    window.history.replaceState(null, '', '#circles/circle_power_radical');
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /^Full proof$/i }));
+    expect(
+      screen.getByText(/Power of a Point and Perpendicularity of the Radical Axis/i)
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Practice problems/i }));
+    expect(screen.getByText(/Orthocenter as a Radical Center/i)).toBeInTheDocument();
+
+    const hintButtons = screen.getAllByRole('button', { name: /Hint 1 of 3/i });
+    await user.click(hintButtons[0]);
+    expect(screen.getByText(/Hint 1\./i)).toBeInTheDocument();
+
+    const showSolutionBtns = screen.getAllByRole('button', { name: /^Show solution$/i });
+    await user.click(showSolutionBtns[0]);
+    expect(screen.getByText(/^Solution$/i)).toBeInTheDocument();
+
+    const markSolvedBtns = screen.getAllByRole('button', { name: /^Mark solved$/i });
+    await user.click(markSolvedBtns[0]);
+    expect(screen.getByRole('button', { name: /^Solved$/i })).toBeInTheDocument();
+  });
+
+  it('navigates cleanly to Learning Path and Problems views with filtering and empty state', async () => {
+    window.localStorage.clear();
+    window.history.replaceState(null, '', '#hero');
+    const user = userEvent.setup();
+    render(<App />);
+
+    const header = screen.getByRole('banner');
+    await user.click(within(header).getByRole('button', { name: /^Path$/i }));
+    expect(screen.getByRole('heading', { name: /Learning path/i })).toBeInTheDocument();
+    expect(screen.getByText(/Stage 1/i)).toBeInTheDocument();
+    expect(screen.getByText(/Stage 5/i)).toBeInTheDocument();
+
+    await user.click(within(header).getByRole('button', { name: /^Problems$/i }));
+    expect(screen.getByRole('heading', { name: /Practice problems/i })).toBeInTheDocument();
+
+    // Filter to Parabola section and verify matching problem appears
+    await user.click(
+      within(screen.getByRole('main')).getByRole('button', { name: 'Parabola' })
+    );
+    expect(
+      screen.getByText(/Circle on a Focal Chord Touches the Directrix/i)
+    ).toBeInTheDocument();
+
+    // Jump straight from a problem to its concept
+    await user.click(
+      screen.getAllByRole('button', { name: /Focal Chord Polarity and Fregier's Theorem/i })[0]
+    );
+    expect(
+      screen.getByRole('heading', { name: /Focal Chord Polarity and Fregier's Theorem/i })
+    ).toBeInTheDocument();
+  });
 });

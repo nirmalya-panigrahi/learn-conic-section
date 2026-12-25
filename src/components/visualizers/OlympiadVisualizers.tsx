@@ -11,6 +11,15 @@ import {
   midpoint,
   type Vec2,
 } from '../../lib/geometry';
+import {
+  classifyImplicitConic,
+  conicCenter,
+  conicFromLinePair,
+  conicPencil,
+  intersectLineConic,
+  involutionDeterminant,
+  ninePointConic,
+} from '../../lib/implicitConic';
 import { samplePolyline, worldRadiusToScreen, worldToScreen } from '../../lib/viewport';
 import { useSvgDrag } from '../../hooks/useSvgDrag';
 import type { VisualizerProps } from '../../types/conics';
@@ -20,6 +29,7 @@ import {
   PALETTE,
   PointDot,
   SvgCircle,
+  SvgConic,
   SvgLine,
   SvgPolygon,
   SvgSegment,
@@ -288,114 +298,328 @@ export function CarnotInconicVisualizer({ showGrid, resetToken, onStateChange }:
 }
 
 // 5. Desargues Involution Theorem (DIT)
+const DIT_DEFAULT_POINTS: Record<'A' | 'B' | 'C' | 'D', Vec2> = {
+  A: { x: -2.6, y: -1.8 },
+  B: { x: 2.5, y: -1.4 },
+  C: { x: 1.8, y: 2.1 },
+  D: { x: -1.8, y: 2.0 },
+};
+
 export function DesarguesInvolutionVisualizer({ showGrid, resetToken, onStateChange }: VisualizerProps) {
-  const [lineY, setLineY] = useState(-0.3);
-  const A: Vec2 = useMemo(() => ({ x: -2.4, y: -1.9 }), []);
-  const B: Vec2 = useMemo(() => ({ x: 2.3, y: -1.5 }), []);
-  const C: Vec2 = useMemo(() => ({ x: 1.7, y: 2.2 }), []);
-  const D: Vec2 = useMemo(() => ({ x: -1.9, y: 2.0 }), []);
+  const [pts, setPts] = useState(DIT_DEFAULT_POINTS);
+  const [lineY, setLineY] = useState(-0.35);
+  const [thetaDeg, setThetaDeg] = useState(42);
 
   useEffect(() => {
-    setLineY(-0.3);
+    setPts(DIT_DEFAULT_POINTS);
+    setLineY(-0.35);
+    setThetaDeg(42);
   }, [resetToken]);
 
+  const { A, B, C, D } = pts;
   const l = useMemo(() => ({ a: 0, b: 1, c: -lineY }), [lineY]);
-  const { X1, Y1, X2, Y2, X3, Y3 } = useMemo(() => ({
-    X1: intersectLines(lineFromPoints(A, B), l),
-    Y1: intersectLines(lineFromPoints(C, D), l),
-    X2: intersectLines(lineFromPoints(A, C), l),
-    Y2: intersectLines(lineFromPoints(B, D), l),
-    X3: intersectLines(lineFromPoints(A, D), l),
-    Y3: intersectLines(lineFromPoints(B, C), l),
-  }), [A, B, C, D, l]);
 
-  const { svgRef } = useSvgDrag(() => undefined);
+  const handleDrag = useCallback((id: string, p: Vec2) => {
+    const clamped = { x: clamp(p.x, -4.4, 4.4), y: clamp(p.y, -3.2, 3.2) };
+    if (id === 'A' || id === 'B' || id === 'C' || id === 'D') {
+      setPts((prev) => ({ ...prev, [id]: clamped }));
+    }
+  }, []);
+
+  const { svgRef, startDrag, onPointerMove, endDrag } = useSvgDrag(handleDrag);
+
+  const math = useMemo(() => {
+    const lAB = lineFromPoints(A, B);
+    const lCD = lineFromPoints(C, D);
+    const lAC = lineFromPoints(A, C);
+    const lBD = lineFromPoints(B, D);
+    const lAD = lineFromPoints(A, D);
+    const lBC = lineFromPoints(B, C);
+
+    const s1 = lAB && lCD ? conicFromLinePair(lAB, lCD) : null;
+    const s2 = lAC && lBD ? conicFromLinePair(lAC, lBD) : null;
+    const conic = s1 && s2 ? conicPencil(s1, s2, (thetaDeg * Math.PI) / 180) : null;
+    const conicKind = conic ? classifyImplicitConic(conic) : 'degenerate';
+
+    const X1 = intersectLines(lAB, l);
+    const Y1 = intersectLines(lCD, l);
+    const X2 = intersectLines(lAC, l);
+    const Y2 = intersectLines(lBD, l);
+    const X3 = intersectLines(lAD, l);
+    const Y3 = intersectLines(lBC, l);
+    const conicHits = conic ? intersectLineConic(l, conic) : [];
+    const P1 = conicHits[0] ?? null;
+    const P2 = conicHits[1] ?? null;
+
+    // Verify involution numerically along x-coordinate of horizontal transversal l
+    const detPairs: Array<[number, number]> = [];
+    if (X1 && Y1) detPairs.push([X1.x, Y1.x]);
+    if (X2 && Y2) detPairs.push([X2.x, Y2.x]);
+    if (P1 && P2) detPairs.push([P1.x, P2.x]);
+    else if (X3 && Y3) detPairs.push([X3.x, Y3.x]);
+
+    const invDet = detPairs.length === 3 ? Math.abs(involutionDeterminant(detPairs)) : null;
+
+    return { X1, Y1, X2, Y2, X3, Y3, P1, P2, conic, conicKind, invDet };
+  }, [A, B, C, D, l, thetaDeg]);
 
   useEffect(() => {
+    const pairCount = [
+      math.X1 && math.Y1,
+      math.X2 && math.Y2,
+      math.X3 && math.Y3,
+      math.P1 && math.P2,
+    ].filter(Boolean).length;
+
     onStateChange?.({
-      hint: 'Slide the transversal line — all three opposite-side pairs form one involution on l',
-      equation: '(AB, CD), (AC, BD), (AD, BC) ∈ involution',
+      hint: 'Drag A, B, C, D, slide transversal l, or vary θ — the pencil conic cuts l in the same involution as the opposite sides',
+      equation: '((X₁, Y₁), (X₂, Y₂), (X₃, Y₃), (P₁, P₂)) ∈ involution',
       readouts: [
-        { label: 'Pairs on l', value: `${[X1 && Y1, X2 && Y2, X3 && Y3].filter(Boolean).length}/3` },
+        { label: 'Conic type', value: math.conicKind },
+        { label: 'Real pairs on l', value: `${pairCount}/4` },
+        {
+          label: 'Involution residual',
+          value: math.invDet === null ? '—' : math.invDet < 1e-4 ? '0.0000' : math.invDet.toExponential(1),
+        },
       ],
       controls: [
-        { type: 'slider', id: 'ly', label: 'Transversal height y', min: -1.1, max: 1.4, step: 0.05, value: lineY, onChange: setLineY },
+        {
+          type: 'slider',
+          id: 'dit-theta',
+          label: 'Pencil conic θ',
+          min: 5,
+          max: 175,
+          step: 1,
+          value: thetaDeg,
+          unit: '°',
+          onChange: setThetaDeg,
+        },
+        {
+          type: 'slider',
+          id: 'ly',
+          label: 'Transversal height y',
+          min: -1.4,
+          max: 1.6,
+          step: 0.05,
+          value: lineY,
+          onChange: setLineY,
+        },
       ],
     });
-  }, [X1, X2, X3, Y1, Y2, Y3, lineY, onStateChange]);
+  }, [lineY, math, onStateChange, thetaDeg]);
 
   return (
-    <DraftingSvg svgRef={svgRef} showGrid={showGrid} ariaLabel="Desargues involution theorem on a transversal line">
-      <SvgPolygon points={[A, B, C, D]} stroke={PALETTE.ink} strokeWidth={1.6} />
-      <SvgSegment p={A} q={C} stroke={PALETTE.muted} strokeWidth={1.3} dash="4 4" />
-      <SvgSegment p={B} q={D} stroke={PALETTE.muted} strokeWidth={1.3} dash="4 4" />
-      <SvgLine line={l} stroke={PALETTE.primary} strokeWidth={2.0} />
-      <PointDot at={X1} label="X₁" color={PALETTE.accent} r={4.5} dy={16} />
-      <PointDot at={Y1} label="Y₁" color={PALETTE.accent} r={4.5} dy={16} />
-      <PointDot at={X2} label="X₂" color={PALETTE.secondary} r={4.5} dy={-10} />
-      <PointDot at={Y2} label="Y₂" color={PALETTE.secondary} r={4.5} dy={-10} />
-      <PointDot at={X3} label="X₃" color={PALETTE.amber} r={4.5} dy={16} />
-      <PointDot at={Y3} label="Y₃" color={PALETTE.amber} r={4.5} dy={16} />
-      <PointDot at={A} label="A" color={PALETTE.ink} />
-      <PointDot at={B} label="B" color={PALETTE.ink} />
-      <PointDot at={C} label="C" color={PALETTE.ink} />
-      <PointDot at={D} label="D" color={PALETTE.ink} />
+    <DraftingSvg
+      svgRef={svgRef}
+      showGrid={showGrid}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      ariaLabel="Desargues involution theorem with a real pencil conic through A, B, C, D"
+    >
+      <SvgPolygon points={[A, B, C, D]} stroke={PALETTE.grid} strokeWidth={1.3} />
+      <SvgSegment p={A} q={C} stroke={PALETTE.muted} strokeWidth={1.15} dash="4 4" />
+      <SvgSegment p={B} q={D} stroke={PALETTE.muted} strokeWidth={1.15} dash="4 4" />
+      <SvgConic conic={math.conic} stroke={PALETTE.primary} strokeWidth={2.2} />
+      <SvgLine line={l} stroke={PALETTE.ink} strokeWidth={1.6} />
+
+      <PointDot at={math.X1} label="X₁" color={PALETTE.accent} r={4.2} dy={16} />
+      <PointDot at={math.Y1} label="Y₁" color={PALETTE.accent} r={4.2} dy={16} />
+      <PointDot at={math.X2} label="X₂" color={PALETTE.secondary} r={4.2} dy={-10} />
+      <PointDot at={math.Y2} label="Y₂" color={PALETTE.secondary} r={4.2} dy={-10} />
+      <PointDot at={math.X3} label="X₃" color={PALETTE.amber} r={4.2} dy={16} />
+      <PointDot at={math.Y3} label="Y₃" color={PALETTE.amber} r={4.2} dy={16} />
+      <PointDot at={math.P1} label="P₁" color={PALETTE.primary} r={5} dy={-12} />
+      <PointDot at={math.P2} label="P₂" color={PALETTE.primary} r={5} dy={-12} />
+
+      <DraggableHandle at={A} label="A" color={PALETTE.ink} onPointerDown={startDrag('A')} />
+      <DraggableHandle at={B} label="B" color={PALETTE.ink} onPointerDown={startDrag('B')} />
+      <DraggableHandle at={C} label="C" color={PALETTE.ink} onPointerDown={startDrag('C')} />
+      <DraggableHandle at={D} label="D" color={PALETTE.ink} onPointerDown={startDrag('D')} />
     </DraftingSvg>
   );
 }
 
-// 6. Conic Pencils: Nine-Point Conic & Newton-Gauss Line
+// 6. Conic Pencils: Exact Nine-Point Conic & Live Center Locus
+const PENCIL_GENERAL_POINTS: Record<'A' | 'B' | 'C' | 'D', Vec2> = {
+  A: { x: -2.6, y: -1.6 },
+  B: { x: 2.5, y: -1.4 },
+  C: { x: 1.5, y: 2.1 },
+  D: { x: -1.3, y: 2.3 },
+};
+
+const PENCIL_ORTHO_POINTS = (): Record<'A' | 'B' | 'C' | 'D', Vec2> => {
+  const A = { x: -2.4, y: -1.3 };
+  const B = { x: 2.5, y: -1.3 };
+  const C = { x: -0.7, y: 2.2 };
+  // Exact orthocenter H of triangle ABC
+  const lBC = lineFromPoints(B, C)!;
+  const lCA = lineFromPoints(C, A)!;
+  const altA = { a: -lBC.b, b: lBC.a, c: lBC.b * A.x - lBC.a * A.y };
+  const altB = { a: -lCA.b, b: lCA.a, c: lCA.b * B.x - lCA.a * B.y };
+  const H = intersectLines(altA, altB) ?? { x: -0.7, y: 0.4 };
+  return { A, B, C, D: H };
+};
+
 export function ConicPencilsVisualizer({ showGrid, resetToken, onStateChange }: VisualizerProps) {
-  const [lambda, setLambda] = useState(0.5);
-  // Base points of rectangle-like orthocentric quad on unit-ish coordinates
-  const A: Vec2 = { x: -2.6, y: -1.6 };
-  const B: Vec2 = { x: 2.6, y: -1.6 };
-  const C: Vec2 = { x: 1.4, y: 2.2 };
-  const D: Vec2 = { x: -1.4, y: 2.2 };
+  const [pts, setPts] = useState(PENCIL_GENERAL_POINTS);
+  const [mode, setMode] = useState<'general' | 'orthocentric'>('general');
+  const [thetaDeg, setThetaDeg] = useState(38);
+  const [showMidpoints, setShowMidpoints] = useState(true);
 
   useEffect(() => {
-    setLambda(0.5);
+    setMode('general');
+    setPts(PENCIL_GENERAL_POINTS);
+    setThetaDeg(38);
+    setShowMidpoints(true);
   }, [resetToken]);
 
-  const m1 = midpoint(A, C);
-  const m2 = midpoint(B, D);
-  const m3 = midpoint(midpoint(A, B), midpoint(C, D));
-  const activeCenter: Vec2 = {
-    x: (1 - lambda) * (-0.9) + lambda * 0.9,
-    y: 0.3 + 0.35 * Math.sin(lambda * Math.PI),
-  };
+  const { A, B, C, D } = pts;
 
-  const { svgRef } = useSvgDrag(() => undefined);
+  const handleDrag = useCallback((id: string, p: Vec2) => {
+    const clamped = { x: clamp(p.x, -4.4, 4.4), y: clamp(p.y, -3.2, 3.2) };
+    if (mode === 'orthocentric') {
+      // Keep D locked to orthocenter H of ABC when in orthocentric mode
+      if (id === 'A' || id === 'B' || id === 'C') {
+        setPts((prev) => {
+          const next = { ...prev, [id]: clamped };
+          const lBC = lineFromPoints(next.B, next.C);
+          const lCA = lineFromPoints(next.C, next.A);
+          if (!lBC || !lCA) return next;
+          const altA = { a: -lBC.b, b: lBC.a, c: lBC.b * next.A.x - lBC.a * next.A.y };
+          const altB = { a: -lCA.b, b: lCA.a, c: lCA.b * next.B.x - lCA.a * next.B.y };
+          const H = intersectLines(altA, altB);
+          return H ? { ...next, D: H } : next;
+        });
+      }
+      return;
+    }
+    if (id === 'A' || id === 'B' || id === 'C' || id === 'D') {
+      setPts((prev) => ({ ...prev, [id]: clamped }));
+    }
+  }, [mode]);
+
+  const { svgRef, startDrag, onPointerMove, endDrag } = useSvgDrag(handleDrag);
+
+  const math = useMemo(() => {
+    const lAB = lineFromPoints(A, B);
+    const lCD = lineFromPoints(C, D);
+    const lAC = lineFromPoints(A, C);
+    const lBD = lineFromPoints(B, D);
+    const lAD = lineFromPoints(A, D);
+    const lBC = lineFromPoints(B, C);
+
+    const s1 = lAB && lCD ? conicFromLinePair(lAB, lCD) : null;
+    const s2 = lAC && lBD ? conicFromLinePair(lAC, lBD) : null;
+    const conic = s1 && s2 ? conicPencil(s1, s2, (thetaDeg * Math.PI) / 180) : null;
+    const center = conic ? conicCenter(conic) : null;
+    const npc = s1 && s2 ? ninePointConic(s1, s2) : null;
+    const conicKind = conic ? classifyImplicitConic(conic) : 'degenerate';
+    const npcKind = npc ? classifyImplicitConic(npc) : 'degenerate';
+
+    const mids = [
+      midpoint(A, B),
+      midpoint(B, C),
+      midpoint(C, D),
+      midpoint(D, A),
+      midpoint(A, C),
+      midpoint(B, D),
+    ];
+    const diagP = intersectLines(lAB, lCD);
+    const diagQ = intersectLines(lAC, lBD);
+    const diagR = intersectLines(lAD, lBC);
+
+    return { conic, center, npc, conicKind, npcKind, mids, diagP, diagQ, diagR };
+  }, [A, B, C, D, thetaDeg]);
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Sweep λ through the four-point pencil — centers trace the nine-point conic through midpoints',
-      equation: 'S₁ + λS₂ = 0',
+      hint: 'Sweep θ through the real pencil cos(θ)S₁ + sin(θ)S₂ = 0 — the exact center O(θ) always rides on the nine-point conic through all 6 midpoints and 3 diagonal points',
+      equation: 'cos(θ)·S₁ + sin(θ)·S₂ = 0',
       readouts: [
-        { label: 'Parameter λ', value: formatNum(lambda, 2) },
-        { label: 'Center y', value: formatNum(activeCenter.y, 2) },
+        { label: 'Pencil conic', value: math.conicKind },
+        { label: 'Nine-point locus', value: math.npcKind },
+        {
+          label: 'Center O(θ)',
+          value: math.center ? `(${formatNum(math.center.x, 2)}, ${formatNum(math.center.y, 2)})` : '∞ (parabola)',
+        },
       ],
       controls: [
-        { type: 'slider', id: 'lam', label: 'Pencil parameter λ', min: 0, max: 1, step: 0.02, value: lambda, onChange: setLambda },
+        {
+          type: 'choice',
+          id: 'pencil-mode',
+          label: 'Base quadruple',
+          value: mode,
+          options: [
+            { value: 'general', label: 'General' },
+            { value: 'orthocentric', label: 'Orthocentric (A, B, C, H)' },
+          ],
+          onChange: (v) => {
+            const next = v as 'general' | 'orthocentric';
+            setMode(next);
+            setPts(next === 'orthocentric' ? PENCIL_ORTHO_POINTS() : PENCIL_GENERAL_POINTS);
+          },
+        },
+        {
+          type: 'slider',
+          id: 'lam',
+          label: 'Pencil angle θ',
+          min: 0,
+          max: 180,
+          step: 1,
+          value: thetaDeg,
+          unit: '°',
+          onChange: setThetaDeg,
+        },
+        {
+          type: 'toggle',
+          id: 'show-mids',
+          label: 'Show 6 midpoints & 3 diagonal points',
+          checked: showMidpoints,
+          onChange: setShowMidpoints,
+        },
       ],
     });
-  }, [activeCenter.y, lambda, onStateChange]);
+  }, [math, mode, onStateChange, showMidpoints, thetaDeg]);
 
   return (
-    <DraftingSvg svgRef={svgRef} showGrid={showGrid} ariaLabel="Conic pencil center locus and Newton-Gauss line">
-      <SvgPolygon points={[A, B, C, D]} stroke={PALETTE.ink} strokeWidth={1.6} />
-      <SvgSegment p={A} q={C} stroke={PALETTE.muted} dash="4 4" />
-      <SvgSegment p={B} q={D} stroke={PALETTE.muted} dash="4 4" />
-      <SvgLine line={lineFromPoints(m1, m2)} stroke={PALETTE.secondary} strokeWidth={1.7} dash="5 4" />
-      <SvgCircle circle={{ cx: activeCenter.x, cy: activeCenter.y, r: 2.2 }} stroke={PALETTE.primary} strokeWidth={1.5} dash="4 4" />
-      <PointDot at={m1} label="M₁" color={PALETTE.secondary} r={4} />
-      <PointDot at={m2} label="M₂" color={PALETTE.secondary} r={4} />
-      <PointDot at={m3} label="M₃" color={PALETTE.secondary} r={4} />
-      <PointDot at={activeCenter} label="O(λ)" color={PALETTE.accent} r={5} />
-      <PointDot at={A} label="A" color={PALETTE.ink} />
-      <PointDot at={B} label="B" color={PALETTE.ink} />
-      <PointDot at={C} label="C" color={PALETTE.ink} />
-      <PointDot at={D} label="D" color={PALETTE.ink} />
+    <DraftingSvg
+      svgRef={svgRef}
+      showGrid={showGrid}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      ariaLabel="Exact conic pencil through four base points with nine-point conic center locus"
+    >
+      <SvgPolygon points={[A, B, C, D]} stroke={PALETTE.grid} strokeWidth={1.2} />
+      <SvgSegment p={A} q={C} stroke={PALETTE.grid} dash="4 4" strokeWidth={1.1} />
+      <SvgSegment p={B} q={D} stroke={PALETTE.grid} dash="4 4" strokeWidth={1.1} />
+
+      {/* Exact nine-point conic (locus of centers) */}
+      <SvgConic conic={math.npc} stroke={PALETTE.secondary} strokeWidth={1.9} dash="6 4" />
+
+      {/* Exact pencil conic through A, B, C, D */}
+      <SvgConic conic={math.conic} stroke={PALETTE.primary} strokeWidth={2.4} />
+
+      {showMidpoints && (
+        <>
+          {math.mids.map((m, i) => (
+            <PointDot key={`m-${i}`} at={m} color={PALETTE.secondary} r={3.6} />
+          ))}
+          <PointDot at={math.diagP} label="P" color={PALETTE.amber} r={4} />
+          <PointDot at={math.diagQ} label="Q" color={PALETTE.amber} r={4} />
+          <PointDot at={math.diagR} label="R" color={PALETTE.amber} r={4} />
+        </>
+      )}
+
+      {math.center && <PointDot at={math.center} label="O(θ)" color={PALETTE.accent} r={5} />}
+
+      <DraggableHandle at={A} label="A" color={PALETTE.ink} onPointerDown={startDrag('A')} />
+      <DraggableHandle at={B} label="B" color={PALETTE.ink} onPointerDown={startDrag('B')} />
+      <DraggableHandle at={C} label="C" color={PALETTE.ink} onPointerDown={startDrag('C')} />
+      {mode === 'orthocentric' ? (
+        <PointDot at={D} label="H" color={PALETTE.ink} r={5} />
+      ) : (
+        <DraggableHandle at={D} label="D" color={PALETTE.ink} onPointerDown={startDrag('D')} />
+      )}
     </DraftingSvg>
   );
 }
