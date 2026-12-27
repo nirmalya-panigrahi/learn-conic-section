@@ -192,7 +192,11 @@ describe('Conic Studio v2.2 (50 concepts + moving-plane hero + math typesetting)
     const invTerm = screen.getByText((_, el) => el?.tagName === 'DT' && /Involution residual/i.test(el.textContent ?? ''));
     expect(invTerm).toBeInTheDocument();
     expect(screen.getByText('0.0000')).toBeInTheDocument();
-    expect(screen.getByRole('img').querySelectorAll('path').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('4/4')).toBeInTheDocument();
+    const desarguesSvg = screen.getByRole('img');
+    expect(desarguesSvg.querySelectorAll('path').length).toBeGreaterThanOrEqual(1);
+    expect(within(desarguesSvg).getByText('P₁')).toBeInTheDocument();
+    expect(within(desarguesSvg).getByText('P₂')).toBeInTheDocument();
     view2.unmount();
 
     window.history.replaceState(null, '', '#projective/proj_conic_pencils_nine_point_newton');

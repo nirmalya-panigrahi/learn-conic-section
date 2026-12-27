@@ -362,7 +362,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
     ],
     olympiad_use: [
       'One of the single most popular IMO / ISL / USAMO configurations of the past two decades. The trio of lemmas — (1) I = mid(UV), (2) AT isogonal to AD_A, (3) sqrt(bc)-inversion maps omega_A to the A-excircle — solves dozens of hard G5–G7 problems.',
-      'Under sqrt(bc)-inversion, the A-excircle contact point D_A on BC maps to T_A on (ABC), so AT_A is the reflection of AD_A across AI. Because AD_A, BD_B, CD_C concur at the Nagel point, their isogonal conjugates AT_A, BT_B, CT_C concur at the isogonal conjugate of the Nagel point — namely X_55, the internal center of similitude (insimilicenter) of the incircle and circumcircle.',
+      'Under sqrt(bc)-inversion, the A-excircle contact point D_A on BC maps to T_A on (ABC), so AT_A is the reflection of AD_A across AI. Because AD_A, BD_B, CD_C concur at the Nagel point, their isogonal conjugates AT_A, BT_B, CT_C concur at the isogonal conjugate of the Nagel point — namely X_56, the external center of similitude (exsimilicenter) of the incircle and circumcircle.',
     ],
     problem_archetypes: [
       'Show that the chord of contact UV passes through I, or prove angles involving T, I, and the arc midpoints M_B, M_C.',

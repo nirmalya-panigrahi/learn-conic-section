@@ -308,12 +308,12 @@ const DIT_DEFAULT_POINTS: Record<'A' | 'B' | 'C' | 'D', Vec2> = {
 export function DesarguesInvolutionVisualizer({ showGrid, resetToken, onStateChange }: VisualizerProps) {
   const [pts, setPts] = useState(DIT_DEFAULT_POINTS);
   const [lineY, setLineY] = useState(-0.35);
-  const [thetaDeg, setThetaDeg] = useState(42);
+  const [thetaDeg, setThetaDeg] = useState(160);
 
   useEffect(() => {
     setPts(DIT_DEFAULT_POINTS);
     setLineY(-0.35);
-    setThetaDeg(42);
+    setThetaDeg(160);
   }, [resetToken]);
 
   const { A, B, C, D } = pts;

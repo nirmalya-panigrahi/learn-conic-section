@@ -24,11 +24,11 @@
           {
             "id": "conic_unified_focus_directrix",
             "name": "Focus-Directrix-Eccentricity Unification, Latus Rectum, and Dandelin Spheres",
-            "statement": "Every non-degenerate conic is the locus PF = e * d(P, directrix); the directrix is the polar of the focus. For any chord PQ through F, the tangents at P and Q meet on the directrix at a point T with FT perpendicular to PQ, and 1/FP + 1/FQ = 2/l, where l is the semi-latus rectum.",
+            "statement": "Every non-degenerate conic is the locus PF = e * d(P, directrix); the directrix is the polar of the focus. For any chord PQ through F, the tangents at P and Q meet on the directrix at a point T with FT perpendicular to PQ. In signed polar radii, 1/r1 + 1/r2 = 2/l (so 1/FP + 1/FQ = 2/l whenever F lies on segment PQ, and |1/FP - 1/FQ| = 2/l for a hyperbola chord crossing both branches).",
             "key_invariants": [
               "e = c/a for ellipse and hyperbola, e = 1 for parabola",
               "polar equation r = l/(1 + e*cos(theta)), l = b^2/a for central conics, l = 2a for y^2 = 4ax",
-              "1/FP + 1/FQ = 2/l for every focal chord",
+              "1/FP + 1/FQ = 2/l for every focal chord with F between P and Q (signed 1/r1 + 1/r2 = 2/l across branches)",
               "directrix is the polar of the focus"
             ],
             "degenerate_limits": [

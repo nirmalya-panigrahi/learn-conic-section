@@ -13,17 +13,26 @@ const UNICODE_REPLACEMENTS: ReadonlyArray<[RegExp, string]> = [
   [/<=/g, ' ≤ '],
   [/>=/g, ' ≥ '],
   [/!=/g, ' ≠ '],
+  [/\s+~=\s+/g, ' ≅ '],
+  [/\s+\|\|\s+/g, ' ∥ '],
+  [/\s+cap\s+/g, ' ∩ '],
+  [/\s+cup\s+/g, ' ∪ '],
+  [/\s+perp\s+/g, ' ⊥ '],
   [/\+-/g, '±'],
-  [/\bpi\b/g, 'π'],
-  [/\btheta\b/g, 'θ'],
-  [/\bphi\b/g, 'φ'],
-  [/\balpha\b/g, 'α'],
-  [/\bbeta\b/g, 'β'],
-  [/\bgamma\b/g, 'γ'],
-  [/\blambda\b/g, 'λ'],
-  [/\bmu\b/g, 'μ'],
-  [/\brho\b/g, 'ρ'],
-  [/\bomega\b/g, 'ω'],
+  [/(?<![A-Za-z])pi(?![A-Za-z])/g, 'π'],
+  [/(?<![A-Za-z])theta(?![A-Za-z])/g, 'θ'],
+  [/(?<![A-Za-z])phi(?![A-Za-z])/g, 'φ'],
+  [/(?<![A-Za-z])alpha(?![A-Za-z])/g, 'α'],
+  [/(?<![A-Za-z])beta(?![A-Za-z])/g, 'β'],
+  [/(?<![A-Za-z])gamma(?![A-Za-z])/g, 'γ'],
+  [/(?<![A-Za-z])delta(?![A-Za-z])/g, 'δ'],
+  [/(?<![A-Za-z])Delta(?![A-Za-z])/g, 'Δ'],
+  [/(?<![A-Za-z])epsilon(?![A-Za-z])/g, 'ε'],
+  [/(?<![A-Za-z])lambda(?![A-Za-z])/g, 'λ'],
+  [/(?<![A-Za-z])mu(?![A-Za-z])/g, 'μ'],
+  [/(?<![A-Za-z])rho(?![A-Za-z])/g, 'ρ'],
+  [/(?<![A-Za-z])omega(?![A-Za-z])/g, 'ω'],
+  [/(?<![A-Za-z])Omega(?![A-Za-z])/g, 'Ω'],
   [/\binfinity\b/g, '∞'],
   [/\bsqrt\(/g, '√('],
   [/\bsum\(/g, '∑('],
@@ -36,8 +45,11 @@ const UNICODE_REPLACEMENTS: ReadonlyArray<[RegExp, string]> = [
   [/(\s)-(\s)/g, '$1−$2'],
   // Multiplication: ASCII * between numbers/variables/parens -> centered dot
   [/\s*\*\s*/g, ' · '],
-  // Prime notation on single capital or lowercase math letters: A', P', a'
-  [/\b([A-Za-z])'/g, '$1′'],
+  // Prime notation on math letters, Greek symbols, or digits (e.g. A'B', PA', a'^2, omega0')
+  // while preserving English possessives and contractions (e.g. Pascal's, I'm, A's)
+  [/([A-Z])'(?![a-z])/g, '$1′'],
+  [/(?<![A-Za-z])([a-zωΩθφαβγδΔελμρ])'(?![a-z])/g, '$1′'],
+  [/([0-9])'(?![A-Za-z])/g, '$1′'],
   // Clean doubled spaces created by operator replacements
   [/ {2,}/g, ' '],
 ];
@@ -196,6 +208,10 @@ function normalizeExponent(exp: string): string {
   return exp.replace(/^-/, '−').replace(/\*/g, '·');
 }
 
+function normalizeSubscript(sub: string): string {
+  return sub.replace(/-/g, '−').replace(/\*/g, '·');
+}
+
 /**
  * Parses a prose or mixed theorem string containing math expressions into
  * structured tokens for rendering with true HTML <sup>, <sub>, italic
@@ -209,16 +225,20 @@ export function tokenizeMathText(raw: string): MathToken[] {
   // Ordered matching groups:
   // 1) ^(expr) exponent
   // 2) ^simple exponent
-  // 3) _digits explicit subscript
-  // 4,5,6,7) Compound subscripted segment (e.g., F1F2, O1O2, P1P2, A1B2)
-  // 8,9,10) Point + subscripted focus/center (e.g., PF1, PF2, OF1, MF2)
-  // 11,12) Single variable + numeric subscript (e.g., F1, t2, x0, theta1, r1, a1)
-  // 13) Single variable + prime immediately before ^ or _ (e.g., a^2, x^2, S^2, a′^2)
-  // 14) Primed chord or primed single variable (e.g., A′B′, P′, a′)
-  // 15) Uppercase chord/point pairs (e.g., PA, PB, BC, ABC, PF, PQ, MX, MY)
-  // 16) Standalone math operators
+  // 3) _{expr} braced subscript (e.g., C_{k-1})
+  // 4) _digits explicit numeric subscript (e.g., X_56, C_1)
+  // 5) _([a-z]{1,2}) lowercase subscript before uppercase/non-letter (e.g., omega_a, M_aM_b, theta_ij)
+  // 6) _([A-Z]) uppercase subscript (e.g., T_A, D_A, M_BT, x_P)
+  // 7,8,9,10) Compound subscripted segment (e.g., F1F2, O1O2, P1P2, A1B2)
+  // 11,12,13) Point + subscripted focus/center (e.g., PF1, PF2, OF1, MF2)
+  // 14,15) Single variable + numeric subscript (e.g., F1, t2, x0, theta1, r1, a1)
+  // 16) Variable or Greek symbol immediately before ^ or _ (e.g., a^2, ω_a, M_a, AH_a)
+  // 17) Primed chord or primed single variable (e.g., A′B′, P′, a′, ω0′)
+  // 18) Uppercase chord/point pairs not followed by _ (e.g., PA, PB, BC, ABC, PF, PQ, MX, MY)
+  // 19) Standalone Greek symbol
+  // 20) Standalone math operators
   const regex =
-    /\^\(([^)]+)\)|\^([−-]?\d+(?:\/\d+)?|[a-zA-Z])|_(\d+)|\b([A-Z])(\d+)([A-Z])(\d+)\b|\b([A-Z])([A-Z])(\d+)(?![A-Za-z])|\b(θ|φ|α|β|γ|λ|μ|ρ|ω|[A-Za-z])(\d+)(?![A-Za-z])|\b([A-Za-z]′?)(?=[_^])|\b([A-Z]′[A-Z]′?|[A-Za-z]′)|\b([A-Z]{2,4})\b|([=·±≤≥≠⇔⇒→↔√∞∑∏∠△⊙∈∀−])/g;
+    /\^\(([^)]+)\)|\^([−-]?\d+(?:\/\d+)?|[a-zA-Z])|_\{([^}]+)\}|_(\d+)|_([a-z]{1,2})(?=[A-Z_]|[^A-Za-z]|$)|_([A-Z])(?=[A-Z_]|[^A-Za-z]|$)|\b([A-Z])(\d+)([A-Z])(\d+)\b|\b([A-Z])([A-Z])(\d+)(?![A-Za-z])|\b([θφαβγδΔελμρωΩ]|[A-Za-z])(\d+)(?![A-Za-z])|([A-Z]{1,2}|[a-zθφαβγδΔελμρωΩ]′?)(?=[_^])|\b([A-Z]′[A-Z]′?|[A-Za-zωΩθφαβγδΔελμρ]′)|\b([A-Z]{2,4})\b|([θφαβγδΔελμρωΩ])|([=·±≤≥≠⇔⇒→↔√∞∑∏∠△⊙∈∀−∩∪⊥≅∥])/g;
 
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -233,35 +253,43 @@ export function tokenizeMathText(raw: string): MathToken[] {
     } else if (match[2] !== undefined) {
       tokens.push({ kind: 'sup', value: normalizeExponent(match[2]) });
     } else if (match[3] !== undefined) {
-      tokens.push({ kind: 'sub', value: match[3] });
-    } else if (
-      match[4] !== undefined &&
-      match[5] !== undefined &&
-      match[6] !== undefined &&
-      match[7] !== undefined
-    ) {
-      tokens.push({ kind: 'var', value: match[4] });
+      tokens.push({ kind: 'sub', value: normalizeSubscript(match[3]) });
+    } else if (match[4] !== undefined) {
+      tokens.push({ kind: 'sub', value: match[4] });
+    } else if (match[5] !== undefined) {
       tokens.push({ kind: 'sub', value: match[5] });
-      tokens.push({ kind: 'var', value: match[6] });
-      tokens.push({ kind: 'sub', value: match[7] });
-    } else if (match[8] !== undefined && match[9] !== undefined && match[10] !== undefined) {
-      tokens.push({ kind: 'var', value: match[8] + match[9] });
+    } else if (match[6] !== undefined) {
+      tokens.push({ kind: 'sub', value: match[6] });
+    } else if (
+      match[7] !== undefined &&
+      match[8] !== undefined &&
+      match[9] !== undefined &&
+      match[10] !== undefined
+    ) {
+      tokens.push({ kind: 'var', value: match[7] });
+      tokens.push({ kind: 'sub', value: match[8] });
+      tokens.push({ kind: 'var', value: match[9] });
       tokens.push({ kind: 'sub', value: match[10] });
-    } else if (match[11] !== undefined && match[12] !== undefined) {
-      tokens.push({ kind: 'var', value: match[11] });
-      tokens.push({ kind: 'sub', value: match[12] });
-    } else if (match[13] !== undefined) {
-      tokens.push({ kind: 'var', value: match[13] });
-    } else if (match[14] !== undefined) {
+    } else if (match[11] !== undefined && match[12] !== undefined && match[13] !== undefined) {
+      tokens.push({ kind: 'var', value: match[11] + match[12] });
+      tokens.push({ kind: 'sub', value: match[13] });
+    } else if (match[14] !== undefined && match[15] !== undefined) {
       tokens.push({ kind: 'var', value: match[14] });
-    } else if (match[15] !== undefined) {
-      if (UPRIGHT_ACRONYMS.has(match[15])) {
-        tokens.push({ kind: 'text', value: match[15] });
-      } else {
-        tokens.push({ kind: 'var', value: match[15] });
-      }
+      tokens.push({ kind: 'sub', value: match[15] });
     } else if (match[16] !== undefined) {
-      tokens.push({ kind: 'op', value: match[16] });
+      tokens.push({ kind: 'var', value: match[16] });
+    } else if (match[17] !== undefined) {
+      tokens.push({ kind: 'var', value: match[17] });
+    } else if (match[18] !== undefined) {
+      if (UPRIGHT_ACRONYMS.has(match[18])) {
+        tokens.push({ kind: 'text', value: match[18] });
+      } else {
+        tokens.push({ kind: 'var', value: match[18] });
+      }
+    } else if (match[19] !== undefined) {
+      tokens.push({ kind: 'var', value: match[19] });
+    } else if (match[20] !== undefined) {
+      tokens.push({ kind: 'op', value: match[20] });
     }
 
     lastIndex = regex.lastIndex;
@@ -282,21 +310,16 @@ export function tokenizeEquation(raw: string): MathToken[] {
   if (!raw) return [];
   // In pure equation mode, convert compact binary subtraction like "d^2-r^2" to "d^2−r^2"
   const normalized = normalizeMathSymbols(raw).replace(
-    /([\dA-Za-z′θφαβγλμρω)\]])-([\dA-Za-zθφαβγλμρω(])/g,
+    /([\dA-Za-z′θφαβγδΔελμρωΩ)\]])-([\dA-Za-zθφαβγδΔελμρωΩ(])/g,
     '$1−$2'
   );
   const tokens: MathToken[] = [];
 
-  const regex =
-    /\^\(([^)]+)\)|\^([−-]?\d+(?:\/\d+)?|[a-zA-Z])|_(\d+)|(θ|φ|α|β|γ|λ|μ|ρ|ω|[A-Za-z])(\d+)|([A-Za-z]′?)|([=·±≤≥≠⇔⇒→↔√∞∑∏∠△⊙∈∀−+])/g;
+  const eqRegex =
+    /\^\(([^)]+)\)|\^([−-]?\d+(?:\/\d+)?|[a-zA-Z])|_\{([^}]+)\}|_(\d+)|_([a-z]{1,2})(?=[A-Z_]|[^A-Za-z]|$)|_([A-Z])(?=[A-Z_]|[^A-Za-z]|$)|([θφαβγδΔελμρωΩ]|[A-Za-z])(\d+)|([A-Za-z]+′?)|([θφαβγδΔελμρωΩ])|([=·±≤≥≠⇔⇒→↔√∞∑∏∠△⊙∈∀−+∩∪⊥≅∥])/g;
 
   let lastIndex = 0;
   let match: RegExpExecArray | null;
-
-  // First pass: capture multi-letter words safely so "cos", "sin", "area", "const" stay upright
-  const eqRegex =
-    /\^\(([^)]+)\)|\^([−-]?\d+(?:\/\d+)?|[a-zA-Z])|_(\d+)|(θ|φ|α|β|γ|λ|μ|ρ|ω|[A-Za-z])(\d+)|([A-Za-z]+′?)|([θφαβγλμρω])|([=·±≤≥≠⇔⇒→↔√∞∑∏∠△⊙∈∀−+])/g;
-  void regex;
 
   while ((match = eqRegex.exec(normalized)) !== null) {
     if (match.index > lastIndex) {
@@ -307,12 +330,18 @@ export function tokenizeEquation(raw: string): MathToken[] {
     } else if (match[2] !== undefined) {
       tokens.push({ kind: 'sup', value: normalizeExponent(match[2]) });
     } else if (match[3] !== undefined) {
-      tokens.push({ kind: 'sub', value: match[3] });
-    } else if (match[4] !== undefined && match[5] !== undefined) {
-      tokens.push({ kind: 'var', value: match[4] });
+      tokens.push({ kind: 'sub', value: normalizeSubscript(match[3]) });
+    } else if (match[4] !== undefined) {
+      tokens.push({ kind: 'sub', value: match[4] });
+    } else if (match[5] !== undefined) {
       tokens.push({ kind: 'sub', value: match[5] });
     } else if (match[6] !== undefined) {
-      const word = match[6];
+      tokens.push({ kind: 'sub', value: match[6] });
+    } else if (match[7] !== undefined && match[8] !== undefined) {
+      tokens.push({ kind: 'var', value: match[7] });
+      tokens.push({ kind: 'sub', value: match[8] });
+    } else if (match[9] !== undefined) {
+      const word = match[9];
       const base = word.replace(/′$/, '');
       if (KNOWN_UPRIGHT_WORDS.has(base) || UPRIGHT_ACRONYMS.has(base)) {
         tokens.push({ kind: 'text', value: word });
@@ -321,10 +350,10 @@ export function tokenizeEquation(raw: string): MathToken[] {
       } else {
         tokens.push({ kind: 'text', value: word });
       }
-    } else if (match[7] !== undefined) {
-      tokens.push({ kind: 'var', value: match[7] });
-    } else if (match[8] !== undefined) {
-      tokens.push({ kind: 'op', value: match[8] });
+    } else if (match[10] !== undefined) {
+      tokens.push({ kind: 'var', value: match[10] });
+    } else if (match[11] !== undefined) {
+      tokens.push({ kind: 'op', value: match[11] });
     }
     lastIndex = eqRegex.lastIndex;
   }

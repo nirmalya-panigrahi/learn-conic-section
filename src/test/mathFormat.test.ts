@@ -76,6 +76,41 @@ describe('mathFormat (Red Pill edge cases)', () => {
     expect(tokens.some((t) => t.kind === 'text' && t.value === 'cos')).toBe(true);
     expect(tokens.some((t) => t.kind === 'var' && t.value === 'θ')).toBe(true);
   });
+
+  it('formats Greek letter subscripts, brace subscripts, set/perp operators, and primes without corrupting English words', () => {
+    const samples = [
+      'omega_a',
+      'M_aM_b',
+      'T_A',
+      'theta_ij',
+      'C_{k-1}',
+      'X_56',
+      'AB cap CD',
+      'OP perp QR',
+      "omega0'",
+      "Pascal's pivot spin",
+    ];
+    for (const s of samples) {
+      const tokens = tokenizeMathText(s);
+      const rendered = tokens.map((t) => t.value).join('');
+      expect(rendered, `Unexpected raw underscore in "${s}" -> "${rendered}"`).not.toContain('_');
+    }
+
+    const omegaTokens = tokenizeMathText('omega_a');
+    expect(omegaTokens.some((t) => t.kind === 'var' && t.value === 'ω')).toBe(true);
+    expect(omegaTokens.some((t) => t.kind === 'sub' && t.value === 'a')).toBe(true);
+
+    const midTokens = tokenizeMathText('M_aM_b');
+    expect(midTokens.filter((t) => t.kind === 'sub').map((t) => t.value)).toEqual(['a', 'b']);
+
+    const braceTokens = tokenizeMathText('C_{k-1}');
+    expect(braceTokens.some((t) => t.kind === 'sub' && t.value === 'k−1')).toBe(true);
+
+    expect(normalizeMathSymbols('AB cap CD, OP perp QR, a ~= b, x || y')).toBe(
+      'AB ∩ CD, OP ⊥ QR, a ≅ b, x ∥ y'
+    );
+    expect(normalizeMathSymbols("Pascal's pivot spin")).toBe("Pascal's pivot spin");
+  });
 });
 
 describe('coneSlice 3D geometry', () => {

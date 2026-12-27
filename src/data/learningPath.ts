@@ -30,7 +30,7 @@ export const LEARNING_PATH_STAGES: ReadonlyArray<LearningStage> = [
     ],
     readyCriteria: [
       'Can prove three lines concur using the radical center of three chosen circles.',
-      'Can derive 1/FP + 1/FQ = 2/l from r = l / (1 + e cos theta) from memory.',
+      'Can derive 1/r1 + 1/r2 = 2/l from r = l / (1 + e cos theta) and explain why a two-branch hyperbola chord gives |1/FP - 1/FQ| = 2/l.',
       'Can write T = 0, T = S1, and S*S1 = T^2 for any second-degree equation without calculus.',
       'Can classify A*x^2 + B*xy + C*y^2 + D*x + E*y + F = 0 including checking det(M) != 0 first.',
     ],

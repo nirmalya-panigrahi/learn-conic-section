@@ -160,4 +160,34 @@ describe('implicitConic exact math engine', () => {
       }
     }
   });
+
+  it('intersects the default Desargues transversal at two visible real points on load', () => {
+    const dA: Vec2 = { x: -2.6, y: -1.8 };
+    const dB: Vec2 = { x: 2.5, y: -1.4 };
+    const dC: Vec2 = { x: 1.8, y: 2.1 };
+    const dD: Vec2 = { x: -1.8, y: 2.0 };
+    const ds1 = conicFromLinePair(lineFromPoints(dA, dB)!, lineFromPoints(dC, dD)!);
+    const ds2 = conicFromLinePair(lineFromPoints(dA, dC)!, lineFromPoints(dB, dD)!);
+
+    const conic = conicPencil(ds1, ds2, (160 * Math.PI) / 180);
+    expect(classifyImplicitConic(conic)).toBe('ellipse');
+
+    const line = { a: 0, b: 1, c: 0.35 }; // y = -0.35
+    const hits = intersectLineConic(line, conic);
+    expect(hits).toHaveLength(2);
+    for (const h of hits) {
+      expect(Math.abs(h.x)).toBeLessThan(4.4);
+    }
+
+    const p1 = intersectLines(lineFromPoints(dA, dB)!, line)!;
+    const p2 = intersectLines(lineFromPoints(dC, dD)!, line)!;
+    const q1 = intersectLines(lineFromPoints(dA, dC)!, line)!;
+    const q2 = intersectLines(lineFromPoints(dB, dD)!, line)!;
+    const det = involutionDeterminant([
+      [p1.x, p2.x],
+      [q1.x, q2.x],
+      [hits[0].x, hits[1].x],
+    ]);
+    expect(Math.abs(det)).toBeLessThan(1e-8);
+  });
 });

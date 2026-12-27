@@ -111,7 +111,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '2. Simplify d_ij^2 - (r_i +- r_j)^2',
-        body: 'Notice the common tangent formula is t_ij^2 = d_ij^2 - (epsilon_i - epsilon_j)^2 (external when epsilon_i, epsilon_j have the same sign, internal when opposite!). Expand: ((R + epsilon_i) - (R + epsilon_j))^2 = (epsilon_i - epsilon_j)^2 cancels identically, leaving t_ij^2 = 2(R + epsilon_i)(R + epsilon_j)(1 - cos(theta_ij)) = 4(R + epsilon_i)(R + epsilon_j) sin^2(theta_ij / 2).',
+        body: 'Notice the common tangent formula is t_ij^2 = d_ij^2 - (epsilon_i - epsilon_j)^2 (external when epsilon_i, epsilon_j have the same sign, internal when opposite). Expand: ((R + epsilon_i) - (R + epsilon_j))^2 = (epsilon_i - epsilon_j)^2 cancels identically, leaving t_ij^2 = 2(R + epsilon_i)(R + epsilon_j)(1 - cos(theta_ij)) = 4(R + epsilon_i)(R + epsilon_j) sin^2(theta_ij / 2).',
       },
       {
         title: '3. Link directly to the chord T_i T_j on Omega',
@@ -137,7 +137,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '3. Read off collinearity directly',
-        body: 'By Pascal\'s theorem applied to the cyclic hexagon B M_B T M_C C A, the three intersections U = TM_C cap AB, V = M_BT cap CA, and I = BM_B cap CM_C are strictly collinear! (Double-check cyclic pairs: 1-2 = BM_B paired with 4-5 = M_CC gives I; 2-3 = M_BT paired with 5-6 = CA gives V; 3-4 = TM_C paired with 6-1 = AB gives U.)',
+        body: 'By Pascal\'s theorem applied to the cyclic hexagon B M_B T M_C C A, the three intersections U = TM_C cap AB, V = M_BT cap CA, and I = BM_B cap CM_C are collinear. (Cyclic pairs: 1-2 = BM_B paired with 4-5 = M_CC gives I; 2-3 = M_BT paired with 5-6 = CA gives V; 3-4 = TM_C paired with 6-1 = AB gives U.)',
       },
       {
         title: '4. Conclude I is the exact midpoint of UV',
@@ -177,7 +177,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '2. Apply the converse of Simson\'s line theorem',
-        body: 'Now take any three distinct tangents l1, l2, l3 forming a triangle T1T2T3. By step 1, the feet H1, H2, H3 of the perpendiculars from F to all three sidelines of triangle T1T2T3 are collinear (they all sit on the vertex tangent x = 0!). By the converse of Simson\'s line theorem, F MUST lie on the circumcircle (T1T2T3), and the vertex tangent x = 0 is the Simson line of F.',
+        body: 'Now take any three distinct tangents l1, l2, l3 forming a triangle T1T2T3. By step 1, the feet H1, H2, H3 of the perpendiculars from F to all three sidelines of triangle T1T2T3 are collinear (they all sit on the vertex tangent x = 0). By the converse of Simson\'s line theorem, F must lie on the circumcircle (T1T2T3), and the vertex tangent x = 0 is the Simson line of F.',
       },
       {
         title: '3. Identify the Steiner line as the directrix',
@@ -199,7 +199,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '3. Exact area ratio by cubic shoelace',
-        body: 'Compute Area(triangle AV\'B) using the vertical base V\'M = a(t2 - t1)^2 / 4 and total height y_B - y_A = 2a(t2 - t1): Area(triangle AV\'B) = (1/2) * V\'M * (y_B - y_A) = a^2 (t2 - t1)^3 / 4. Notice this depends ONLY on (t2 - t1)^3!',
+        body: 'Compute Area(triangle AV\'B) using the vertical base V\'M = a(t2 - t1)^2 / 4 and total height y_B - y_A = 2a(t2 - t1): Area(triangle AV\'B) = (1/2) * V\'M * (y_B - y_A) = a^2 (t2 - t1)^3 / 4. Notice this depends only on (t2 - t1)^3.',
       },
       {
         title: '4. Sum the geometric exhaustion series',
@@ -221,7 +221,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '3. Constant focal distance product b^2',
-        body: 'Reflect H2 across the center O to point H2\' on the auxiliary circle. Since O is the midpoint of both F1F2 and H2H2\', quadrilateral F1H2F2H2\' is a parallelogram, so F1H2\' is parallel to F2H2 — hence perpendicular to tangent l! Thus F1, H1, H2\' are collinear, and by Power of F1 relative to circle(O, a): d(F1, l) * d(F2, l) = F1H1 * F2H2 = F1H1 * F1H2\' = a^2 - OF1^2 = a^2 - c^2 = b^2.',
+        body: 'Reflect H2 across the center O to point H2\' on the auxiliary circle. Since O is the midpoint of both F1F2 and H2H2\', quadrilateral F1H2F2H2\' is a parallelogram, so F1H2\' is parallel to F2H2, hence perpendicular to tangent l. Thus F1, H1, H2\' are collinear, and by Power of F1 relative to circle(O, a): d(F1, l) * d(F2, l) = F1H1 * F2H2 = F1H1 * F1H2\' = a^2 - OF1^2 = a^2 - c^2 = b^2.',
       },
     ],
     qed: 'Tangent l is the external bisector of angle F1PF2, pedal feet lie on circle(O, a), and d1 * d2 = b^2.',
@@ -235,7 +235,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '2. Prove SSS congruence',
-        body: 'Compare triangles P F1a F2 and P F1b F2: (i) PF1a = PF1 = PF1b by reflection across PA and PB; (ii) F2F1a = 2a = F2F1b; (iii) side PF2 is shared. Hence triangle P F1a F2 ~= triangle P F1b F2 by SSS congruence!',
+        body: 'Compare triangles P F1a F2 and P F1b F2: (i) PF1a = PF1 = PF1b by reflection across PA and PB; (ii) F2F1a = 2a = F2F1b; (iii) side PF2 is shared. Hence triangle P F1a F2 ~= triangle P F1b F2 by SSS congruence.',
       },
       {
         title: '3. Extract equal focal angles at F2 (and F1)',
@@ -279,7 +279,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '2. Construct the altitude from C',
-        body: 'Because the altitude from C is perpendicular to AB, its slope is +ab. Its equation is y - k/c = ab(x - kc). Test the candidate point H(-k/(abc), -k*abc), which visibly lies on xy = k^2: LHS = -k*abc - k/c = -k(abc + 1/c); RHS = ab(-k/(abc) - kc) = -k(1/c + abc). They match identically!',
+        body: 'Because the altitude from C is perpendicular to AB, its slope is +ab. Its equation is y - k/c = ab(x - kc). Test the candidate point H(-k/(abc), -k*abc), which visibly lies on xy = k^2: LHS = -k*abc - k/c = -k(abc + 1/c); RHS = ab(-k/(abc) - kc) = -k(1/c + abc). They match identically.',
       },
       {
         title: '3. Symmetry locks H as the orthocenter',
@@ -287,7 +287,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '4. Center lies on the nine-point circle',
-        body: 'By the exact same parameter check, substituting (kt, k/t) into x^2 + y^2 + 2gx + 2fy + c = 0 yields k^2 t^4 + 2gkt^3 + ct^2 + 2fkt + k^2 = 0, so four points are concyclic iff t1*t2*t3*t4 = +1. Since the reflection -H through center O has parameter -t_H = +1/(abc), point -H lies on circumcircle (ABC). By homothety centered at H with factor 1/2, the center O = mid(H, -H) maps straight onto the nine-point circle of triangle ABC!',
+        body: 'By the exact same parameter check, substituting (kt, k/t) into x^2 + y^2 + 2gx + 2fy + c = 0 yields k^2 t^4 + 2gkt^3 + ct^2 + 2fkt + k^2 = 0, so four points are concyclic iff t1*t2*t3*t4 = +1. Since the reflection -H through center O has parameter -t_H = +1/(abc), point -H lies on circumcircle (ABC). By homothety centered at H with factor 1/2, the center O = mid(H, -H) maps straight onto the nine-point circle of triangle ABC.',
       },
     ],
     qed: 'H lies on the rectangular hyperbola, and its center O lies on the nine-point circle of ABC.',
@@ -301,7 +301,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '2. Tangent bisection and constant area',
-        body: 'At any point P(t, 1/t) on uv = 1, the tangent line is v + u/t^2 = 2/t (check: u=t gives v=1/t and slope -1/t^2 matches d(1/u)/du). It intercepts the axes (asymptotes) at A(2t, 0) and B(0, 2/t). Immediately mid(A, B) = (t, 1/t) = P (affine-invariant bisection!). The triangle area in (u, v)-space is (1/2) * |2t| * |2/t| = 2. Dividing by the area scale 2/(ab) gives Area(triangle OAB) = ab in original Euclidean coordinates.',
+        body: 'At any point P(t, 1/t) on uv = 1, the tangent line is v + u/t^2 = 2/t (check: u = t gives v = 1/t and slope -1/t^2 matches d(1/u)/du). It intercepts the axes (asymptotes) at A(2t, 0) and B(0, 2/t). Immediately mid(A, B) = (t, 1/t) = P (affine-invariant bisection). The triangle area in (u, v)-space is (1/2) * |2t| * |2/t| = 2. Dividing by the area scale 2/(ab) gives Area(triangle OAB) = ab in original Euclidean coordinates.',
       },
       {
         title: '3. Equal outer secant segments',
@@ -311,22 +311,22 @@ export const FULL_PROOFS: Record<string, FullProof> = {
     qed: 'Every tangent is bisected at P with area ab, and every secant satisfies RP = QS.',
   },
   conic_unified_focus_directrix: {
-    title: 'Polar Equation r = l / (1 + e cos theta) and 1/FP + 1/FQ = 2/l',
+    title: 'Polar Equation r = l / (1 + e cos theta) and Harmonic Focal Chords',
     steps: [
       {
         title: '1. Derive the polar equation from PF = e * d(P, d)',
-        body: 'Place the focus F at the origin (pole) and let the directrix d be the vertical line x = k > 0. The semi-latus rectum l is the distance from F to the curve when theta = pi/2, so l = e * k. For any point P(r, theta) on the conic, its distance to the directrix is k - r*cos(theta) (signed). Therefore r = e(k - r*cos(theta)) = l - e*r*cos(theta). Solving for r gives r = l / (1 + e*cos(theta)).',
+        body: 'Place the focus F at the origin (pole) and let the directrix d be the vertical line x = k > 0. The semi-latus rectum l is the distance from F to the curve when theta = pi/2, so l = e * k. For a point with signed polar coordinates (r, theta) lying on the same side of d as F (so r > 0), the distance to d is k - r*cos(theta), giving r = e(k - r*cos(theta)) = l - e*r*cos(theta) and hence r = l / (1 + e*cos(theta)). For the opposite branch of a hyperbola (e > 1), the point sits at distance |r| > 0 along angle theta + pi, where the distance to d is r*cos(theta) - k; substituting into |r| = e(r*cos(theta) - k) yields the exact same signed formula r = l / (1 + e*cos(theta)) with r < 0.',
       },
       {
         title: '2. Harmonic sum for any focal chord PQ',
-        body: 'A chord PQ passing through F has endpoints at opposite angles theta and theta + pi. Thus FP = l / (1 + e*cos(theta)) and FQ = l / (1 + e*cos(theta + pi)) = l / (1 - e*cos(theta)). Taking reciprocals and adding cancels e*cos(theta) identically: 1/FP + 1/FQ = (1 + e*cos(theta) + 1 - e*cos(theta)) / l = 2/l.',
+        body: 'A chord PQ passing through F has endpoints at signed polar radii r1 = l / (1 + e*cos(theta)) and r2 = l / (1 + e*cos(theta + pi)) = l / (1 - e*cos(theta)). Taking reciprocals and adding cancels e*cos(theta) identically: 1/r1 + 1/r2 = (1 + e*cos(theta) + 1 - e*cos(theta)) / l = 2/l. When both endpoints lie on the same branch as F (always true for ellipses, parabolas, and hyperbola chords with |cos(theta)| < 1/e), both r1 and r2 are positive, so 1/FP + 1/FQ = 2/l. When a hyperbola chord crosses both branches (|cos(theta)| > 1/e), r1 and r2 have opposite signs and F lies outside segment PQ, so in unsigned distances |1/FP - 1/FQ| = 2/l.',
       },
       {
         title: '3. Identify l = b^2/a for central conics',
         body: 'For an ellipse x^2/a^2 + y^2/b^2 = 1, set x = c (at focus F) to get y^2 = b^2(1 - c^2/a^2) = b^4/a^2, so l = |y| = b^2/a. The exact same substitution in x^2/a^2 - y^2/b^2 = 1 gives l = b^2/a. For y^2 = 4ax, setting x = a gives l = 2a.',
       },
     ],
-    qed: 'r = l / (1 + e*cos(theta)) holds universally, giving 1/FP + 1/FQ = 2/l for every focal chord.',
+    qed: '1/r1 + 1/r2 = 2/l holds universally in signed polar radii; in unsigned distances, 1/FP + 1/FQ = 2/l holds when F lies on segment PQ, and |1/FP - 1/FQ| = 2/l holds for a hyperbola chord joining both branches.',
   },
   conic_T_S1_polar_toolkit: {
     title: 'Unified Proof of T = 0, T = S1, and S * S1 = T^2',
@@ -341,11 +341,11 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '3. Pair of tangents => S * S1 = T^2',
-        body: 'Line PX is tangent to S = 0 iff the quadratic (v^T M v) s^2 + 2(P^T M v) s + S1 = 0 has a double root (zero discriminant): (P^T M v)^2 = (v^T M v) S1. Substituting v = X - P gives (T - S1)^2 = (S - 2T + S1) S1. Expanding both sides: T^2 - 2T*S1 + S1^2 = S*S1 - 2T*S1 + S1^2. Canceling -2T*S1 + S1^2 yields the exact equation T^2 = S * S1!',
+        body: 'Line PX is tangent to S = 0 iff the quadratic (v^T M v) s^2 + 2(P^T M v) s + S1 = 0 has a double root (zero discriminant): (P^T M v)^2 = (v^T M v) S1. Substituting v = X - P gives (T - S1)^2 = (S - 2T + S1) S1. Expanding both sides: T^2 - 2T*S1 + S1^2 = S*S1 - 2T*S1 + S1^2. Canceling -2T*S1 + S1^2 yields the exact equation T^2 = S * S1.',
       },
       {
         title: '4. Polar and chord of contact => T = 0',
-        body: 'When X lies ON the conic (S = 0) and PX is tangent, step 3 immediately forces T^2 = 0, i.e., T = 0! Therefore both tangency points from P satisfy the linear equation T = 0, proving T = 0 is the chord of contact (and more generally the polar of P).',
+        body: 'When X lies on the conic (S = 0) and PX is tangent, step 3 immediately forces T^2 = 0, i.e., T = 0. Therefore both tangency points from P satisfy the linear equation T = 0, proving T = 0 is the chord of contact (and more generally the polar of P).',
       },
     ],
     qed: 'All three toolkit formulas — T = 0, T = S1, and S * S1 = T^2 — fall out of one quadratic discriminant.',
@@ -367,7 +367,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '4. Converse via five-point uniqueness',
-        body: 'Conversely, suppose six points satisfy the +1 relation. Pass the unique conic through the five points D, D\', E, E\', F. Let it meet line AB again at F\'\'. By the forward theorem, F\'\' satisfies the same ratio relation as F\', forcing AF\' / BF\' = AF\'\' / BF\'\' (directed lengths). Hence F\'\' = F\', so all six points lie on a single conic!',
+        body: 'Conversely, suppose six points satisfy the +1 relation. Pass the unique conic through the five points D, D\', E, E\', F. Let it meet line AB again at F\'\'. By the forward theorem, F\'\' satisfies the same ratio relation as F\', forcing AF\' / BF\' = AF\'\' / BF\'\' (directed lengths). Hence F\'\' = F\', so all six points lie on a single conic.',
       },
     ],
     qed: 'Six points on the sidelines of triangle ABC lie on a conic iff the directed Carnot product equals +1.',
@@ -389,7 +389,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '4. Build the inconic from its auxiliary circle',
-        body: 'Take the unique conic with foci F1, F2 and major semi-axis a (ellipse if F2 R_a > F1 F2, hyperbola if F2 R_a < F1 F2). Since the reflections of F1 across sidelines BC, CA, AB all lie on circle(F2, 2a), the focal reflection circle theorem forces all three sidelines to be strictly tangent to this conic!',
+        body: 'Take the unique conic with foci F1, F2 and major semi-axis a (ellipse if F2 R_a > F1 F2, hyperbola if F2 R_a < F1 F2). Since the reflections of F1 across sidelines BC, CA, AB all lie on circle(F2, 2a), the focal reflection circle theorem forces all three sidelines to be strictly tangent to this conic.',
       },
     ],
     qed: 'Every pair of isogonal conjugates (F1, F2) is the focal pair of a unique inconic whose auxiliary circle is their common pedal circle.',

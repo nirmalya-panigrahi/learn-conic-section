@@ -5,16 +5,16 @@ export const PROJECTIVE_A_NOTES: Record<string, ExpandedConceptNotes> = {
     key_invariants: [
       'Unified eccentricity definition: every non-degenerate conic (except the circle, obtained as the limit e -> 0 with directrix sent to infinity) is the exact locus of points P satisfying PF = e * d(P, directrix), where e < 1 is an ellipse, e = 1 is a parabola, and e > 1 is a hyperbola. Projectively, the directrix is simply the polar line of the focus F.',
       'Polar equation from focus F: placing F at the pole and the axis perpendicular to the directrix gives r = l / (1 + e * cos(theta)), where the semi-latus rectum is l = b^2 / a for central conics (ellipse and hyperbola) and l = 2a for the parabola y^2 = 4ax.',
-      'Harmonic focal-chord law: for ANY chord PQ passing through focus F (at angles theta and theta + pi), the focal radii satisfy 1/FP + 1/FQ = 2/l identically, meaning l is the harmonic mean of FP and FQ.',
+      'Harmonic focal-chord law: for any chord PQ passing through focus F (at angles theta and theta + pi), the signed polar radii r1, r2 satisfy 1/r1 + 1/r2 = 2/l identically. When F lies on segment PQ (always true for ellipses, parabolas, and single-branch hyperbola chords), this is 1/FP + 1/FQ = 2/l; for a hyperbola chord crossing both branches, F lies outside segment PQ and unsigned distances satisfy |1/FP - 1/FQ| = 2/l.',
       'Directrix tangent intersection: the tangents at the endpoints P and Q of any focal chord intersect at a point T lying on the directrix, and segment FT is strictly perpendicular to chord PQ.',
     ],
     proof_techniques: [
-      'Derive 1/FP + 1/FQ = 2/l in one line from the polar equation: r1 = l / (1 + e*cos(theta)) and r2 = l / (1 - e*cos(theta)), so 1/r1 + 1/r2 = ((1 + e*cos(theta)) + (1 - e*cos(theta))) / l = 2/l!',
-      'Prove T lies on the directrix via pole-polar reciprocity (La Hire): since F lies on the chord of contact PQ, the pole T of PQ must lie on the polar of F — which IS the directrix!',
+      'Derive the harmonic law in one line from the polar equation: r1 = l / (1 + e*cos(theta)) and r2 = l / (1 - e*cos(theta)), so 1/r1 + 1/r2 = ((1 + e*cos(theta)) + (1 - e*cos(theta))) / l = 2/l. Remember that r1 and r2 are positive only when both points lie on the same branch as F.',
+      'Prove T lies on the directrix via pole-polar reciprocity (La Hire): since F lies on the chord of contact PQ, the pole T of PQ must lie on the polar of F, which is the directrix.',
     ],
     common_pitfalls: [
       'Be careful with the factor of 2 in the semi-latus rectum l: the FULL latus rectum length is 2l (so 2b^2/a for ellipses/hyperbolas and 4a for y^2 = 4ax), while l itself is HALF that length (b^2/a or 2a).',
-      'In the hyperbola polar equation r = l / (1 + e*cos(theta)), negative values of r indicate points on the opposite branch reflected through the origin F (angle theta + pi).',
+      'In the hyperbola polar equation r = l / (1 + e*cos(theta)), negative values of r indicate points on the opposite branch reflected through the origin F (angle theta + pi). When a chord crosses both branches, unsigned 1/FP + 1/FQ = 2/l fails; use signed r1, r2 instead.',
     ],
     degenerate_limits: [
       'Circle limit (e -> 0): the directrix escapes to infinity at distance l / e -> infinity, and r = l is constant.',
@@ -25,7 +25,7 @@ export const PROJECTIVE_A_NOTES: Record<string, ExpandedConceptNotes> = {
       'Remember the directrix-focus polar duality: any line through F has its pole on the directrix, and conversely the chord of contact from any point T on the directrix passes through F.',
     ],
     problem_archetypes: [
-      'Prove that for two perpendicular focal chords PQ and RS of any conic, 1/(FP*FQ) + 1/(FR*FS) is constant.',
+      'Prove that for two perpendicular focal chords PQ and RS of any conic, 1/(r1*r2) + 1/(r3*r4) = (2 - e^2)/l^2 is constant in signed polar radii (equal to unsigned 1/(FP*FQ) + 1/(FR*FS) for ellipses, parabolas, and same-branch hyperbola chords).',
       'Use PF = e * d(P, directrix) to prove that a focal chord subtends a right angle between F and the tangent intersection T on the directrix.',
     ],
   },
