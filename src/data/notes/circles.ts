@@ -53,8 +53,8 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'Concentric limit: when two base circles are already concentric at O, one limiting point sits at O and the other escapes to infinity, while the radical axis lies at infinity.',
     ],
     olympiad_use: [
-      'Limiting points unlock Steiner porism proofs, Arbelos problems, and any configuration with two disjoint circles accompanied by a third circle orthogonal to both.',
-      'Any circle orthogonal to two given disjoint circles automatically passes through both limiting points L1 and L2 — providing an immediate hidden fixed point for angle chasing or concurrence.',
+      'Limiting points enable Steiner porism proofs, Arbelos problems, and any configuration with two disjoint circles accompanied by a third circle orthogonal to both.',
+      'Any circle orthogonal to two given disjoint circles automatically passes through both limiting points L1 and L2: providing an immediate hidden fixed point for angle chasing or concurrence.',
     ],
     problem_archetypes: [
       'Given two disjoint circles omega1, omega2, prove that all circles orthogonal to both pass through two fixed points (L1 and L2).',
@@ -124,7 +124,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
     key_invariants: [
       'La Hire reciprocity: if point Q lies on the polar line of point P with respect to circle omega, then P automatically lies on the polar line of Q. Analytically, both conditions express the exact same symmetric dot-product equation (P - O) · (Q - O) = r^2.',
       'Self-polar diagonal triangle (Brocard): for any cyclic quadrilateral ABCD inscribed in omega, let P = AB cap CD, Q = AD cap BC, and R = AC cap BD. Then the polar of P is QR, the polar of Q is PR, and the polar of R is PQ.',
-      'Orthocenter consequence: because the polar of any point P with respect to a circle centered at O is perpendicular to OP, Brocard immediately gives OP perp QR, OQ perp PR, and OR perp PQ — meaning O is the orthocenter of triangle PQR.',
+      'Orthocenter consequence: because the polar of any point P with respect to a circle centered at O is perpendicular to OP, Brocard immediately gives OP perp QR, OQ perp PR, and OR perp PQ: meaning O is the orthocenter of triangle PQR.',
     ],
     proof_techniques: [
       'Prove Brocard by verifying harmonic division along two secants through P: by the harmonic property of the complete quadrilateral ABCD, lines PQ and PR are harmonically separated by sides AB and CD (and by AD and BC), so any secant through P meeting omega at X, Y and QR at Z forms a harmonic bundle (P, Z; X, Y) = -1, identifying QR as the polar of P.',
@@ -159,13 +159,13 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'Derive Brianchon directly from Pascal by taking the polar dual with respect to the circle: the six vertices become six tangents, opposite side intersections become main diagonals, and collinearity dualizes to concurrency.',
     ],
     common_pitfalls: [
-      'Pair the sides strictly in cyclic order 1-2 with 4-5, 2-3 with 5-6, and 3-4 with 6-1. Picking the wrong permutation of vertices produces different intersections that are not paired properly (6 distinct points generate 60 different Pascal lines, one for each distinct hexagon order!).',
+      'Pair the sides strictly in cyclic order 1-2 with 4-5, 2-3 with 5-6, and 3-4 with 6-1. Picking the wrong permutation of vertices produces different intersections that are not paired properly (6 distinct points generate 60 different Pascal lines, one for each distinct hexagon order).',
       'Remember that parallel opposite sides meet at a point on the line at infinity. If two of the three intersections are at infinity, the Pascal line is the line at infinity (forcing the third pair to be parallel too).',
     ],
     degenerate_limits: [
       'Five-point Pascal (one tangent): letting E -> D gives tangent at D intersecting AB, paired with BC cap DF and CD cap FA.',
-      'Four-point Pascal (two tangents, e.g., AABBCD): aligns the intersections of the tangent at A with BC, the tangent at B with DA, and the chords AB and CD — yielding a direct proof of Brocard\'s theorem.',
-      'Three-point Pascal (AABBCC): for any triangle ABC inscribed in a circle, the tangent at A meets BC, the tangent at B meets CA, and the tangent at C meets AB at three collinear points (the Lemoine axis!).',
+      'Four-point Pascal (two tangents, e.g., AABBCD): aligns the intersections of the tangent at A with BC, the tangent at B with DA, and the chords AB and CD: yielding a direct proof of Brocard\'s theorem.',
+      'Three-point Pascal (AABBCC): for any triangle ABC inscribed in a circle, the tangent at A meets BC, the tangent at B meets CA, and the tangent at C meets AB at three collinear points (the Lemoine axis).',
     ],
     olympiad_use: [
       'Pascal is the ultimate collinearity weapon on circles whenever six points (or 3–5 points with tangents) appear on a single circumcircle. Choosing the right vertex ordering is the whole art.',
@@ -173,7 +173,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
     ],
     problem_archetypes: [
       'Prove three intersections of chords and tangents in a cyclic configuration are collinear by naming a 6-letter cycle (possibly repeating vertices for tangents).',
-      'Prove three lines through opposite intersections of a tangential quadrilateral/pentagon/hexagon concur using Brianchon (including degenerate cases like the Gergonne point of a triangle!).',
+      'Prove three lines through opposite intersections of a tangential quadrilateral/pentagon/hexagon concur using Brianchon (including degenerate cases like the Gergonne point of a triangle).',
     ],
   },
   circle_simson_steiner: {
@@ -197,7 +197,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
     ],
     olympiad_use: [
       'Connects circumcircle points, right angles, orthocenter H, and the nine-point circle in a single lemma. Knowing that Simson(P) bisects PH immediately proves midpoints lie on the nine-point circle.',
-      'Used to prove the parabola focus theorem (Lambert): the feet of perpendiculars from the focus of a parabola to three tangents lie on the vertex tangent — so the focus lies on the circumcircle of any tangent triangle!',
+      'Used to prove the parabola focus theorem (Lambert): the feet of perpendiculars from the focus of a parabola to three tangents lie on the vertex tangent: so the focus lies on the circumcircle of any tangent triangle.',
     ],
     problem_archetypes: [
       'Prove three feet of perpendiculars from a circumcircle point are collinear, or conversely prove four points are concyclic because three pedal feet align.',
@@ -212,12 +212,12 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'Spiral similarity pairing: the Miquel point M is the unique center of spiral similarity mapping segment AB -> DC (and simultaneously mapping AD -> BC).',
     ],
     proof_techniques: [
-      'Cleanest projective proof of the Butterfly Theorem: apply Desargues Involution Theorem (DIT) to the cyclic quadrilateral ABCD along transversal PQ. The pencil of conics through A, B, C, D cuts PQ in pairs of an involution: (X, Y) from AD, BC; (P, Q) from the circle itself; and (M, M) from AB, CD meeting at M. Since M is a fixed point of the involution and P, Q are equidistant from M, the other fixed point must be at infinity, forcing M to be the midpoint of XY!',
+      'Cleanest projective proof of the Butterfly Theorem: apply Desargues Involution Theorem (DIT) to the cyclic quadrilateral ABCD along transversal PQ. The pencil of conics through A, B, C, D cuts PQ in pairs of an involution: (X, Y) from AD, BC; (P, Q) from the circle itself; and (M, M) from AB, CD meeting at M. Since M is a fixed point of the involution and P, Q are equidistant from M, the other fixed point must be at infinity, forcing M to be the midpoint of XY.',
       'Synthetic alternative for Butterfly: drop perpendiculars from the circle center O to AD and BC, or reflect A across M to create congruent triangles and cyclic quads via angle chasing.',
       'Haruki\'s lemma alternative: express the product of chord segments symmetrically via the midpoint M (using the relation connecting MX, MY, and the distances from M to A, B, C, D). Better yet, the pure Desargues Involution proof generalizes the Butterfly Theorem immediately to any non-degenerate conic section.',
     ],
     common_pitfalls: [
-      'In the Butterfly Theorem, M MUST be the exact midpoint of chord PQ. If M is off-center, X and Y are NOT equidistant from M (though they still belong to the same involution on PQ with M as a fixed point and P, Q as a pair!).',
+      'In the Butterfly Theorem, M MUST be the exact midpoint of chord PQ. If M is off-center, X and Y are NOT equidistant from M (though they still belong to the same involution on PQ with M as a fixed point and P, Q as a pair).',
       'In a complete quadrilateral, make sure to pair the correct triangles for the Miquel point: each circumcircle contains one of E or F together with two vertices lying on adjacent sides.',
     ],
     degenerate_limits: [
@@ -225,7 +225,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'As the two chords AB and CD coalesce, X and Y approach the intersections of tangents at A and B with PQ.',
     ],
     olympiad_use: [
-      'The Butterfly Theorem is a classic Olympiad midpoint lemma (and its projective proof generalizes directly to arbitrary conics: any chord PQ bisected at M satisfies MX = MY!).',
+      'The Butterfly Theorem is a classic Olympiad midpoint lemma (and its projective proof generalizes directly to arbitrary conics: any chord PQ bisected at M satisfies MX = MY).',
       'The Miquel point connects four circles into one pivot center, making it indispensable on IMO Shortlist and national Olympiad geometry problems.',
     ],
     problem_archetypes: [
@@ -236,7 +236,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
   circle_spiral_similarity_miquel: {
     key_invariants: [
       'Unique spiral center: for any two non-parallel directed segments AB and DC in the plane (with A != D, B != C), there exists a unique spiral similarity centered at a point M mapping A -> D and B -> C. Geometrically, M is the second intersection of circles (PAD) and (PBC) where P = AB cap DC.',
-      'Dual pairing theorem: if a spiral similarity centered at M sends A -> D and B -> C, then a second spiral similarity centered at the exact same point M sends A -> B and D -> C (because triangles MAB and MDC are directly similar!).',
+      'Dual pairing theorem: if a spiral similarity centered at M sends A -> D and B -> C, then a second spiral similarity centered at the exact same point M sends A -> B and D -> C (because triangles MAB and MDC are directly similar).',
       'Cyclic specialization: when quadrilateral ABCD is cyclic, the Miquel point M lies on the line EF joining the two opposite side intersections E = AB cap CD and F = AD cap BC, and OM is perpendicular to EF by Brocard\'s theorem.',
     ],
     proof_techniques: [
@@ -256,8 +256,8 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'The cyclic-quad Miquel point lemma (M lies on EF, OM perp EF, M lies on (OAC) etc.) appears repeatedly in IMO P3/P4 and ISL G4–G7.',
     ],
     problem_archetypes: [
-      'Two circles intersect at P and Q; lines through P cut the circles at A, B and C, D — prove triangle QAC ~ triangle QBD (spiral similarity centered at Q).',
-      'Cyclic quadrilateral ABCD with E = AB cap CD, F = AD cap BC: prove properties of the foot M of O on EF (which is the Miquel point!).',
+      'Two circles intersect at P and Q; lines through P cut the circles at A, B and C, D: prove triangle QAC ~ triangle QBD (spiral similarity centered at Q).',
+      'Cyclic quadrilateral ABCD with E = AB cap CD, F = AD cap BC: prove properties of the foot M of O on EF (which is the Miquel point).',
     ],
   },
   circle_monge_dalembert: {
@@ -268,14 +268,14 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
     ],
     proof_techniques: [
       'Pure Menelaus proof: apply the converse of Menelaus to triangle O1O2O3 with the signed ratios O1S12/S12O2 = -r1/r2 (external) or +r1/r2 (internal). Multiplying the three ratios gives (-r1/r2)(-r2/r3)(-r3/r1) = -1, proving collinearity in two lines.',
-      'Beautiful 3D cone proof (Monge): replace each circle in the plane by a sphere of the same radius resting on (or centered in) the plane. The tangent plane to all three spheres meets the base plane in a line containing all three external centers of similitude (vertices of the pairwise tangent cones!).',
+      'Beautiful 3D cone proof (Monge): replace each circle in the plane by a sphere of the same radius resting on (or centered in) the plane. The tangent plane to all three spheres meets the base plane in a line containing all three external centers of similitude (vertices of the pairwise tangent cones).',
     ],
     common_pitfalls: [
       'Checking equal radii: if r1 = r2, the external center S12+ lies at infinity in the direction of O1O2. The theorem still holds projectively: the line joining the other two external centers S23+ and S31+ must be parallel to O1O2.',
-      'Be careful which combination of internal and external centers is collinear: three internal centers (S12-, S23-, S31-) are NEVER collinear in general — they satisfy Ceva (+1) instead of Menelaus (-1), so lines O1S23-, O2S31-, O3S12- concur!',
+      'Be careful which combination of internal and external centers is collinear: three internal centers (S12-, S23-, S31-) are NEVER collinear in general: they satisfy Ceva (+1) instead of Menelaus (-1), so lines O1S23-, O2S31-, O3S12- concur.',
     ],
     degenerate_limits: [
-      'All three radii equal: all three external centers lie on the line at infinity (which is indeed a single projective line!).',
+      'All three radii equal: all three external centers lie on the line at infinity (which is indeed a single projective line).',
       'One circle shrinks to a point-circle (r3 = 0): both S23+ and S31+ equal O3, so the axis simply passes through O3 and S12+.',
     ],
     olympiad_use: [
@@ -284,7 +284,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
     ],
     problem_archetypes: [
       'Given three circles and their common external tangents, prove the three intersection points of the tangent pairs are collinear.',
-      'Use Monge to show two circles tangent to a third circle have their contact-chord passing through the external center of similitude (via composition of homotheties!).',
+      'Use Monge to show two circles tangent to a third circle have their contact-chord passing through the external center of similitude (via composition of homotheties).',
     ],
   },
   circle_casey_ptolemy: {
@@ -294,8 +294,8 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'Common tangent formula: for two circles of centers O_i, O_j and radii r_i, r_j, the squared external tangent length is d_ij^2 - (r_i - r_j)^2 and the squared internal tangent length is d_ij^2 - (r_i + r_j)^2.',
     ],
     proof_techniques: [
-      'Proof via inversion: pick a point on Omega (or at the tangency point of one circle) and invert to turn Omega into a straight line, or compute each t_ij directly using the law of cosines in triangle O O_i O_j combined with the tangency condition OO_i = R +/- r_i: t_ij = 2 * sqrt( (R +/- r_i)(R +/- r_j) ) / (2R) * T_iT_j, reducing the entire equation directly to Ptolemy on the four tangency points T1, T2, T3, T4 on Omega!',
-      'Using that exact proportionality t_ij = sqrt((1 +/- r_i/R)(1 +/- r_j/R)) * T_iT_j makes the algebraic cancellation effortless — every square-root factor matches symmetrically in all three terms of Casey.',
+      'Proof via inversion: pick a point on Omega (or at the tangency point of one circle) and invert to turn Omega into a straight line, or compute each t_ij directly using the law of cosines in triangle O O_i O_j combined with the tangency condition OO_i = R +/- r_i: t_ij = 2 * sqrt( (R +/- r_i)(R +/- r_j) ) / (2R) * T_iT_j, reducing the entire equation directly to Ptolemy on the four tangency points T1, T2, T3, T4 on Omega.',
+      'Using that exact proportionality t_ij = sqrt((1 +/- r_i/R)(1 +/- r_j/R)) * T_iT_j makes the algebraic cancellation direct: every square-root factor matches symmetrically in all three terms of Casey.',
     ],
     common_pitfalls: [
       'Using the external tangent length for a mixed pair (one internally tangent and one externally tangent to Omega) breaks the proportionality factor and ruins the identity.',
@@ -306,22 +306,22 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'Sending Omega to a line (R -> infinity) gives Casey for four circles tangent to a common straight line: t_ij simply matches the contact-point distance along the line when radii cancel.',
     ],
     olympiad_use: [
-      'Delivers a famous 3-line proof of Feuerbach\'s theorem: treat the three side midpoints M_a, M_b, M_c as zero-radius point-circles on the nine-point circle, and take the incircle I as the fourth circle (tangent to sides BC, CA, AB at distances |s-b - a/2| = |b-c|/2, etc.). Checking Casey yields |b-c|/2 * a + |c-a|/2 * b = |a-b|/2 * c (assuming a <= b <= c), which is identically true!',
+      'Delivers a famous 3-line proof of Feuerbach\'s theorem: treat the three side midpoints M_a, M_b, M_c as zero-radius point-circles on the nine-point circle, and take the incircle I as the fourth circle (tangent to sides BC, CA, AB at distances |s-b - a/2| = |b-c|/2, etc.). Checking Casey yields |b-c|/2 * a + |c-a|/2 * b = |a-b|/2 * c (assuming a <= b <= c), which is identically true.',
       'Crushes Sangaku-style and IMO Shortlist tangency-chain calculations where pure angle chasing stalls.',
     ],
     problem_archetypes: [
-      'Prove four circles (some possibly zero-radius points!) are all tangent to a fifth circle by evaluating the three products of common tangent lengths.',
+      'Prove four circles (some possibly zero-radius points) are all tangent to a fifth circle by evaluating the three products of common tangent lengths.',
       'Prove a given circle is tangent to the circumcircle or nine-point circle of a triangle using zero-radius vertex/midpoint circles.',
     ],
   },
   circle_feuerbach_inversion: {
     key_invariants: [
-      'Nine-point circle definition: passes through all 9 canonical points — the 3 side midpoints (M_a, M_b, M_c), the 3 altitude feet (H_a, H_b, H_c), and the 3 midpoints of segments AH, BH, CH. Its center N is the midpoint of OH and its radius is R / 2.',
+      'Nine-point circle definition: passes through all 9 canonical points: the 3 side midpoints (M_a, M_b, M_c), the 3 altitude feet (H_a, H_b, H_c), and the 3 midpoints of segments AH, BH, CH. Its center N is the midpoint of OH and its radius is R / 2.',
       'Feuerbach tangency: the nine-point circle is internally tangent to the incircle (radius r) at the Feuerbach point Fe, and externally tangent to all three excircles (radii r_a, r_b, r_c).',
       'Distance formula: the center distance satisfies NI = |R/2 - r| (internal tangency) and NI_a = R/2 + r_a (external tangency).',
     ],
     proof_techniques: [
-      'Classic inversion proof: invert centered at the side midpoint M_a (radius = half the distance from M_a to the tangency points of incircle and A-excircle on BC, i.e., |b - c| / 2). Because M_a lies on the nine-point circle, inversion maps the nine-point circle to a straight line. Meanwhile, both the incircle and A-excircle are orthogonal to the inversion circle, so they are fixed! Checking slopes shows the image line is parallel to the fourth common tangent of the incircle and A-excircle, proving simultaneous tangency!',
+      'Classic inversion proof: invert centered at the side midpoint M_a (radius = half the distance from M_a to the tangency points of incircle and A-excircle on BC, i.e., |b - c| / 2). Because M_a lies on the nine-point circle, inversion maps the nine-point circle to a straight line. Meanwhile, both the incircle and A-excircle are orthogonal to the inversion circle, so they are fixed. Checking slopes shows the image line is parallel to the fourth common tangent of the incircle and A-excircle, proving simultaneous tangency.',
       'Alternative one-paragraph proof via Casey\'s theorem applied to point-circles M_a, M_b, M_c and the incircle (using tangent lengths |b-c|/2, |c-a|/2, |a-b|/2).',
     ],
     common_pitfalls: [
@@ -334,7 +334,7 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
     ],
     olympiad_use: [
       'The Feuerbach point Fe sits on the intersection of several high-value lines (e.g., it is the anti-Steiner/isogonal partner of key lines, and lies on the Feuerbach rectangular hyperbola through A, B, C, H, I).',
-      'Euler\'s inequality R >= 2r drops out immediately as a one-line corollary of NI = R/2 - r >= 0!',
+      'Euler\'s inequality R >= 2r drops out immediately as a one-line corollary of NI = R/2 - r >= 0.',
     ],
     problem_archetypes: [
       'Proving properties of the Feuerbach point Fe via the inversion centered at M_a with radius |b - c| / 2.',
@@ -349,8 +349,8 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'Homothety to arc midpoints: the positive homothety centered at T mapping omega_A onto circumcircle (ABC) sends U and V to the midpoints M_C and M_B of arcs AB and AC (not containing C and B respectively).',
     ],
     proof_techniques: [
-      'Proof of I = mid(UV): apply the homothety at T sending omega_A -> (ABC). The tangents to (ABC) at the images of U and V are parallel to AB and AC, so those images are the arc midpoints M_C and M_B! Thus TU passes through M_C and TV passes through M_B. Applying Pascal\'s theorem to the cyclic hexagon B M_B T M_C C A (or the homothety + angle chasing) immediately shows U, I, V are collinear, and symmetry about AI gives IU = IV.',
-      'Use sqrt(bc)-inversion (inversion centered at A with radius sqrt(bc) followed by reflection across AI): it swaps B <-> C, sends circumcircle (ABC) to line BC, and maps the A-mixtilinear incircle omega_A directly to the A-excircle (tangent to AB, AC, and BC)! That instantly proves angle BAT = angle CAI.',
+      'Proof of I = mid(UV): apply the homothety at T sending omega_A -> (ABC). The tangents to (ABC) at the images of U and V are parallel to AB and AC, so those images are the arc midpoints M_C and M_B. Thus TU passes through M_C and TV passes through M_B. Applying Pascal\'s theorem to the cyclic hexagon B M_B T M_C C A (or the homothety + angle chasing) immediately shows U, I, V are collinear, and symmetry about AI gives IU = IV.',
+      'Use sqrt(bc)-inversion (inversion centered at A with radius sqrt(bc) followed by reflection across AI): it swaps B <-> C, sends circumcircle (ABC) to line BC, and maps the A-mixtilinear incircle omega_A directly to the A-excircle (tangent to AB, AC, and BC). That instantly proves angle BAT = angle CAI.',
     ],
     common_pitfalls: [
       'Do not confuse the tangency point T on (ABC) with the midpoint M_A of arc BC: T lies on arc BC not containing A, and AT is isogonal to AD_A in angle BAC, where D_A is the A-excircle touchpoint on side BC.',
@@ -361,8 +361,8 @@ export const CIRCLES_NOTES: Record<string, ExpandedConceptNotes> = {
       'As angle A -> pi (flat triangle), cos(A/2) -> 0 and the mixtilinear circle expands infinitely.',
     ],
     olympiad_use: [
-      'One of the single most popular IMO / ISL / USAMO configurations of the past two decades. The trio of lemmas — (1) I = mid(UV), (2) AT isogonal to AD_A, (3) sqrt(bc)-inversion maps omega_A to the A-excircle — solves dozens of hard G5–G7 problems.',
-      'Under sqrt(bc)-inversion, the A-excircle contact point D_A on BC maps to T_A on (ABC), so AT_A is the reflection of AD_A across AI. Because AD_A, BD_B, CD_C concur at the Nagel point, their isogonal conjugates AT_A, BT_B, CT_C concur at the isogonal conjugate of the Nagel point — namely X_56, the external center of similitude (exsimilicenter) of the incircle and circumcircle.',
+      'One of the single most popular IMO / ISL / USAMO configurations of the past two decades. The trio of lemmas: (1) I = mid(UV), (2) AT isogonal to AD_A, (3) sqrt(bc)-inversion maps omega_A to the A-excircle: solves dozens of hard G5–G7 problems.',
+      'Under sqrt(bc)-inversion, the A-excircle contact point D_A on BC maps to T_A on (ABC), so AT_A is the reflection of AD_A across AI. Because AD_A, BD_B, CD_C concur at the Nagel point, their isogonal conjugates AT_A, BT_B, CT_C concur at the isogonal conjugate of the Nagel point: namely X_56, the external center of similitude (exsimilicenter) of the incircle and circumcircle.',
     ],
     problem_archetypes: [
       'Show that the chord of contact UV passes through I, or prove angles involving T, I, and the arc midpoints M_B, M_C.',

@@ -257,7 +257,7 @@ export function MixtilinearIncircleVisualizer({ showGrid, resetToken, onStateCha
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move vertex A — chord of contact UV always passes through incenter I as its midpoint',
+      hint: 'Move vertex A: chord of contact UV always passes through incenter I as its midpoint',
       equation: 'I = mid(UV),  r_A = r / cos^2(A/2)',
       readouts: [
         { label: 'IU / IV', value: formatNum(dist(data.I, data.U) / Math.max(1e-5, dist(data.I, data.V)), 3) },
@@ -326,7 +326,7 @@ export function SpiralSimilarityMiquelVisualizer({ showGrid, resetToken, onState
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move vertex C — all four circumcircles of the complete quadrilateral concur at the Miquel point M',
+      hint: 'Move vertex C: all four circumcircles of the complete quadrilateral concur at the Miquel point M',
       equation: 'M ∈ (EAD) ∩ (EBC) ∩ (FAB) ∩ (FCD)',
       readouts: [
         { label: 'M', value: data.M ? `(${formatNum(data.M.x, 2)}, ${formatNum(data.M.y, 2)})` : '∞' },
@@ -403,7 +403,7 @@ export function PonceletTangentPairVisualizer({ showGrid, resetToken, onStateCha
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move external point P — rays PF1 and PF2 stay isogonal in ∠APB, and PF1 bisects ∠AF1B',
+      hint: 'Move external point P: rays PF1 and PF2 stay isogonal in ∠APB, and PF1 bisects ∠AF1B',
       equation: '∠APF1 = ∠BPF2,  ∠PF1A = ∠PF1B',
       readouts: [
         { label: '∠APF1', value: `${formatNum(data.ang1, 1)}°` },
@@ -553,7 +553,7 @@ export function LaguerreCircularPointsVisualizer({ showGrid, resetToken, onState
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Rotate l2 — when (l1, l2; I, J) = -1, the two lines are strictly perpendicular',
+      hint: 'Rotate l2: when (l1, l2; I, J) = -1, the two lines are strictly perpendicular',
       equation: '(l1, l2; I, J) = exp(2i·theta)',
       readouts: [
         { label: 'Cross-ratio', value: `${formatNum(data.crRe, 2)} ${data.crIm >= 0 ? '+' : '−'} ${formatNum(Math.abs(data.crIm), 2)}i` },
@@ -621,7 +621,7 @@ export function DoubleContactPencilVisualizer({ showGrid, resetToken, onStateCha
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Vary lambda — every conic in S + lambda·L^2 = 0 remains bitangent to S at T1 and T2',
+      hint: 'Vary lambda: every conic in S + lambda·L^2 = 0 remains bitangent to S at T1 and T2',
       equation: 'S + lambda·L^2 = 0',
       readouts: [{ label: 'lambda', value: formatNum(lambda, 2) }],
       controls: [
@@ -854,7 +854,7 @@ export function IsotomicConjugationVisualizer({ showGrid, resetToken, onStateCha
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move P — reflecting cevian feet across side midpoints yields concurrent cevians at isotomic conjugate P^tau',
+      hint: 'Move P: reflecting cevian feet across side midpoints yields concurrent cevians at isotomic conjugate P^tau',
       equation: '(x : y : z) ↔ (1/x : 1/y : 1/z)',
       readouts: [
         { label: 'P^tau', value: data.Pt ? `(${formatNum(data.Pt.x, 2)}, ${formatNum(data.Pt.y, 2)})` : '∞' },

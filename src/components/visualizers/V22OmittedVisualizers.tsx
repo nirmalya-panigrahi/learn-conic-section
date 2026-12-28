@@ -371,7 +371,7 @@ export function NewtonPowerConicVisualizer({ showGrid, resetToken, onStateChange
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move P — with fixed chord directions, the ratio PA·PB / (PC·PD) never changes',
+      hint: 'Move P: with fixed chord directions, the ratio PA·PB / (PC·PD) never changes',
       equation: 'PA·PB / (PC·PD) = d1^2 / d2^2',
       readouts: [{ label: 'Ratio', value: formatNum(data.ratio, 3) }],
       controls: [
@@ -483,7 +483,7 @@ export function PolarReciprocationFocusVisualizer({ showGrid, resetToken, onStat
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move center K relative to focus F — reciprocating circle (K, rho) produces a conic with e = FK / rho',
+      hint: 'Move center K relative to focus F: reciprocating circle (K, rho) produces a conic with e = FK / rho',
       equation: 'e = FK / rho',
       readouts: [
         { label: 'e', value: formatNum(data.ecc, 2) },
@@ -574,10 +574,10 @@ export function NamedCircumconicsVisualizer({ showGrid, resetToken, onStateChang
       feuerbach: 'g(OI) ∋ A, B, C, H, I, Ge, Na',
     };
     const hintMap: Record<NamedCircumconicKind, string> = {
-      steiner: 'Drag A, B, C — the minimum-area circumellipse is centered at the centroid G',
-      jerabek: 'Isogonal conjugate of the Euler line OH — rectangular hyperbola centered on the nine-point circle',
-      kiepert: 'Isogonal conjugate of the Brocard axis OK — passes through A, B, C, G, H, and both Fermat points F+, F-',
-      feuerbach: 'Isogonal conjugate of line OI — its center on the nine-point circle is the Feuerbach point Fe',
+      steiner: 'Drag A, B, C: the minimum-area circumellipse is centered at the centroid G',
+      jerabek: 'Isogonal conjugate of the Euler line OH: rectangular hyperbola centered on the nine-point circle',
+      kiepert: 'Isogonal conjugate of the Brocard axis OK: passes through A, B, C, G, H, and both Fermat points F+, F-',
+      feuerbach: 'Isogonal conjugate of line OI: its center on the nine-point circle is the Feuerbach point Fe',
     };
     onStateChange?.({
       hint: hintMap[kind],
@@ -818,7 +818,7 @@ export function FocalReflectionUnifiedVisualizer({ showGrid, resetToken, onState
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Slide P along the ellipse — F1 reflects onto circle (F2, 2a) and its pedal foot traces the auxiliary circle',
+      hint: 'Slide P along the ellipse: F1 reflects onto circle (F2, 2a) and its pedal foot traces the auxiliary circle',
       equation: 'F2F1′ = 2a,  OH = a',
       readouts: [
         { label: 'F2F1′', value: formatNum(dist(data.F2, data.refl), 2) },

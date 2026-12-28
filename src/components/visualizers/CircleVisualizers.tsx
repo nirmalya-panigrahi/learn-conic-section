@@ -611,7 +611,7 @@ export function SimsonSteinerVisualizer({ showGrid, resetToken, onStateChange }:
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag P — the Steiner line is the homothety (P, 2) of the Simson line and passes through H',
+      hint: 'Drag P: the Steiner line is the homothety (P, 2) of the Simson line and passes through H',
       equation: 'Simson line bisects PH',
       readouts: [
         { label: 'Arc P', value: `${Math.round(((pAngle * 180) / Math.PI + 360) % 360)}°` },
@@ -715,7 +715,7 @@ export function ButterflyCrossRatioVisualizer({ showGrid, resetToken, onStateCha
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'M is the midpoint of PQ — chords AB and CD through M always cut equal segments MX = MY',
+      hint: 'M is the midpoint of PQ: chords AB and CD through M always cut equal segments MX = MY',
       equation: 'MX = MY (Butterfly Theorem)',
       readouts: [
         { label: 'MX', value: formatNum(mx, 3) },

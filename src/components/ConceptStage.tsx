@@ -32,15 +32,15 @@ export function ConceptStage({
 }: ConceptStageProps) {
   return (
     <section aria-label="Interactive visualization" className="space-y-4">
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
         <div className="aspect-[720/520] w-full">
           <ErrorBoundary resetKey={conceptId}>{children}</ErrorBoundary>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-4 py-2.5">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
             {equation && (
-              <span className="text-[13px] font-medium text-slate-800">
+              <span className="text-[13px] font-medium text-slate-900">
                 <MathText mode="equation">{equation}</MathText>
               </span>
             )}
@@ -54,15 +54,15 @@ export function ConceptStage({
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             {showPolePolarOption && (
               <button
                 type="button"
                 onClick={onTogglePolePolar}
-                className={`min-h-[36px] cursor-pointer rounded-md px-2.5 text-xs font-medium transition-colors ${
+                className={`min-h-[34px] cursor-pointer rounded-md px-2.5 text-xs font-medium transition-colors ${
                   showPolePolar
                     ? 'bg-blue-50 text-blue-700'
-                    : 'text-slate-600 hover:bg-slate-200/60 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 Pole & Polar
@@ -73,10 +73,10 @@ export function ConceptStage({
               type="button"
               onClick={onToggleGrid}
               aria-pressed={showGrid}
-              className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors ${
+              className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors ${
                 showGrid
-                  ? 'bg-slate-200/70 text-slate-900'
-                  : 'text-slate-600 hover:bg-slate-200/60 hover:text-slate-900'
+                  ? 'bg-slate-100 text-slate-900'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
               <Grid2X2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -86,7 +86,7 @@ export function ConceptStage({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900"
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset</span>

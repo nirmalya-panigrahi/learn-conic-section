@@ -329,7 +329,7 @@ export function HarmonicQuadVisualizer({ showGrid, resetToken, onStateChange }: 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag quadrangle vertices — (A, B; P, X) stays locked at −1',
+      hint: 'Drag quadrangle vertices: (A, B; P, X) stays locked at −1',
       equation: '(A, B; P, X) = −1',
       readouts: [
         { label: '(A, B; P, X)', value: cr !== null ? formatNum(cr, 3) : '∞' },
@@ -418,7 +418,7 @@ export function ConcyclicConicsVisualizer({ showGrid, resetToken, onStateChange 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move or resize the circle — when 4 intersections exist, t₁ + t₂ + t₃ + t₄ = 0',
+      hint: 'Move or resize the circle: when 4 intersections exist, t₁ + t₂ + t₃ + t₄ = 0',
       equation: 't₁ + t₂ + t₃ + t₄ = 0',
       readouts: [
         { label: 'Intersections', value: String(roots.length) },

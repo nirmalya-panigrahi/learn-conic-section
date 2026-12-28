@@ -27,7 +27,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '3. Radical axis is a line perpendicular to O1O2',
-        body: 'For two circles omega1(O1, r1) and omega2(O2, r2) with O1 != O2, place O1 at (-a, 0) and O2 at (a, 0) (with a > 0). The equal-power condition Pow(P, omega1) = Pow(P, omega2) expands to ((x + a)^2 + y^2 - r1^2) = ((x - a)^2 + y^2 - r2^2). Canceling x^2 + y^2 leaves 4ax = r1^2 - r2^2, i.e., x = (r1^2 - r2^2) / (4a) — a single straight line strictly perpendicular to O1O2.',
+        body: 'For two circles omega1(O1, r1) and omega2(O2, r2) with O1 != O2, place O1 at (-a, 0) and O2 at (a, 0) (with a > 0). The equal-power condition Pow(P, omega1) = Pow(P, omega2) expands to ((x + a)^2 + y^2 - r1^2) = ((x - a)^2 + y^2 - r2^2). Canceling x^2 + y^2 leaves 4ax = r1^2 - r2^2, i.e., x = (r1^2 - r2^2) / (4a), a straight line perpendicular to O1O2.',
       },
       {
         title: '4. Radical center concurrency',
@@ -75,7 +75,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '4. Symmetry and orthocenter corollary',
-        body: 'By cyclic relabeling of the three diagonal points, polar(Q) = PR and polar(R) = PQ, so triangle PQR is self-polar with respect to omega. Since the polar of any point with respect to a circle centered at O is perpendicular to the radial line through O, we obtain OP perp QR, OQ perp PR, and OR perp PQ — hence O is the orthocenter of triangle PQR.',
+        body: 'By cyclic relabeling of the three diagonal points, polar(Q) = PR and polar(R) = PQ, so triangle PQR is self-polar with respect to omega. Since the polar of any point with respect to a circle centered at O is perpendicular to the radial line through O, we obtain OP perp QR, OQ perp PR, and OR perp PQ, so O is the orthocenter of triangle PQR.',
       },
     ],
     qed: 'Triangle PQR is self-polar with respect to omega, and O is its orthocenter.',
@@ -93,7 +93,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '3. Exact iff criterion',
-        body: 'Therefore angle (DF, DE) = 0 (mod pi) iff angle (PB, PC) = angle (AB, AC) (mod pi) — which is precisely the condition that P lies on circumcircle (ABC). Thus D, E, F are collinear iff P lies on (ABC).',
+        body: 'Therefore angle (DF, DE) = 0 (mod pi) iff angle (PB, PC) = angle (AB, AC) (mod pi), which is precisely the condition that P lies on circumcircle (ABC). Thus D, E, F are collinear iff P lies on (ABC).',
       },
       {
         title: '4. Steiner line passes through the orthocenter H',
@@ -173,7 +173,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
     steps: [
       {
         title: '1. Pedal feet from F lie on the vertex tangent',
-        body: 'Take any point P on the parabola y^2 = 4ax with tangent l. Let F\' be the reflection of F(a, 0) across l. By the reflection law, F\' lies on the directrix x = -a (specifically at (-a, 2at)). The foot H of the perpendicular from F to l is the midpoint of segment FF\', so x(H) = (a + (-a)) / 2 = 0 — meaning H lies on the vertex tangent x = 0.',
+        body: 'Take any point P on the parabola y^2 = 4ax with tangent l. Let F\' be the reflection of F(a, 0) across l. By the reflection law, F\' lies on the directrix x = -a (specifically at (-a, 2at)). The foot H of the perpendicular from F to l is the midpoint of segment FF\', so x(H) = (a + (-a)) / 2 = 0, meaning H lies on the vertex tangent x = 0.',
       },
       {
         title: '2. Apply the converse of Simson\'s line theorem',
@@ -239,7 +239,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
       },
       {
         title: '3. Extract equal focal angles at F2 (and F1)',
-        body: 'Corresponding angles at F2 give angle P F2 F1a = angle P F2 F1b. Since A lies on ray F2F1a and B lies on ray F2F1b, this immediately states angle PF2A = angle PF2B — so PF2 bisects angle AF2B. By symmetry (reflecting F2 instead), PF1 bisects angle AF1B.',
+        body: 'Corresponding angles at F2 give angle P F2 F1a = angle P F2 F1b. Since A lies on ray F2F1a and B lies on ray F2F1b, this gives angle PF2A = angle PF2B, so PF2 bisects angle AF2B. By symmetry (reflecting F2 instead), PF1 bisects angle AF1B.',
       },
       {
         title: '4. Extract isogonality at P',
@@ -348,7 +348,7 @@ export const FULL_PROOFS: Record<string, FullProof> = {
         body: 'When X lies on the conic (S = 0) and PX is tangent, step 3 immediately forces T^2 = 0, i.e., T = 0. Therefore both tangency points from P satisfy the linear equation T = 0, proving T = 0 is the chord of contact (and more generally the polar of P).',
       },
     ],
-    qed: 'All three toolkit formulas — T = 0, T = S1, and S * S1 = T^2 — fall out of one quadratic discriminant.',
+    qed: 'All three toolkit formulas (T = 0, T = S1, and S * S1 = T^2) follow from one quadratic discriminant.',
   },
   proj_carnot_ceva_menelaus: {
     title: 'Carnot\'s Six-Point Conic Theorem',

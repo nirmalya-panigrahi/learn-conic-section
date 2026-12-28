@@ -18,7 +18,7 @@ export const LEARNING_PATH_STAGES: ReadonlyArray<LearningStage> = [
     stageNumber: 1,
     title: 'Foundations & Unified Conics',
     subtitle: 'Power of a point, focus–directrix, and coordinate toolkits',
-    goal: 'Build rock-solid algebraic and metric fluency across circles and the single focus–directrix equation before diving into advanced synthetic theorems.',
+    goal: 'Learn power of a point and the focus-directrix equation before moving to synthetic theorems.',
     conceptIds: [
       'circle_power_radical',
       'conic_unified_focus_directrix',
@@ -40,7 +40,7 @@ export const LEARNING_PATH_STAGES: ReadonlyArray<LearningStage> = [
     stageNumber: 2,
     title: 'Focal Geometry & Classical Curves',
     subtitle: 'Reflections, tangents, Frégier points, and asymptotes',
-    goal: 'Master optical reflection, pedal/auxiliary circles, and the parameter calculus of parabolas, ellipses, and hyperbolas.',
+    goal: 'Optical reflection, pedal and auxiliary circles, and standard parametrizations of parabolas, ellipses, and hyperbolas.',
     conceptIds: [
       'parabola_focus_directrix_reflection',
       'parabola_fregier_focal_chord',
@@ -76,7 +76,7 @@ export const LEARNING_PATH_STAGES: ReadonlyArray<LearningStage> = [
     stageNumber: 3,
     title: 'Olympiad Circle Power Tools',
     subtitle: 'Inversion, homothety, Miquel points, Casey, and mixtilinears',
-    goal: 'Develop the full Euclidean–inversive circle arsenal used on modern national and international Olympiads.',
+    goal: 'Inversion, homothety, Miquel points, Casey’s theorem, and mixtilinear incircles.',
     conceptIds: [
       'circle_inversion_apollonius',
       'circle_limiting_points',
@@ -103,7 +103,7 @@ export const LEARNING_PATH_STAGES: ReadonlyArray<LearningStage> = [
     stageNumber: 4,
     title: 'Special Curves, Normals & Number Theory',
     subtitle: 'Rectangular hyperbolas, concyclicity, complex models, and Vieta jumping',
-    goal: 'Connect conic geometry to orthogonal systems, curvature, complex numbers, billiards, and quadratic Diophantine equations.',
+    goal: 'Rectangular hyperbolas, concyclicity, complex models, billiards, and quadratic Diophantine equations.',
     conceptIds: [
       'hyperbola_rectangular_orthocenter',
       'hyperbola_rectangular_characterizations',
@@ -127,7 +127,7 @@ export const LEARNING_PATH_STAGES: ReadonlyArray<LearningStage> = [
     stageNumber: 5,
     title: 'Projective Theory & Triangle Conics',
     subtitle: 'Cross-ratios, DIT, pencils, circular points, and named circum/inconics',
-    goal: 'Unify every prior section under projective duality, Desargues Involution, moving points, and barycentric triangle-conic theory.',
+    goal: 'Projective duality, Desargues involution, conic pencils, moving points, and barycentric triangle conics.',
     conceptIds: [
       'proj_pole_polar_general',
       'proj_polar_reciprocation_focus',

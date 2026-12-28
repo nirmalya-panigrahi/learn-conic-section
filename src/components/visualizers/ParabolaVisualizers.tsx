@@ -82,7 +82,7 @@ export function ParabolaReflectionVisualizer({ showGrid, resetToken, onStateChan
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag P along the parabola — subnormal stays constant at 2a',
+      hint: 'Drag P along the parabola: subnormal stays constant at 2a',
       equation: 'y² = 4ax',
       readouts: [
         { label: 'PF', value: formatNum(dist(P, F)) },
@@ -190,7 +190,7 @@ export function ParabolaFregierVisualizer({ showGrid, resetToken, onStateChange 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Rotate the right-angle corner at P — chord AB always passes through Frégier point Q',
+      hint: 'Rotate the right-angle corner at P: chord AB always passes through Frégier point Q',
       equation: 'Q = (at² + 4a, −2at)',
       readouts: [
         { label: 'Angle ∠APB', value: '90°' },
@@ -282,7 +282,7 @@ export function ParabolaLambertVisualizer({ showGrid, resetToken, onStateChange 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Move tangents t₁, t₂, t₃ — F stays on circumcircle(ABC) and H on the directrix',
+      hint: 'Move tangents t₁, t₂, t₃: F stays on circumcircle(ABC) and H on the directrix',
       equation: 'F ∈ ⊙(ABC),  H ∈ directrix',
       readouts: [
         { label: 'dist(H, dir)', value: H ? formatNum(Math.abs(H.x - (-a + ox)), 3) : '—' },
@@ -348,7 +348,7 @@ export function ParabolaMongeVisualizer({ showGrid, resetToken, onStateChange }:
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Scrub tangent parameter — perpendicular tangents always meet on the directrix',
+      hint: 'Scrub tangent parameter: perpendicular tangents always meet on the directrix',
       equation: 't₁ · t₂ = −1',
       readouts: [
         { label: 't₁ · t₂', value: formatNum(t * t2, 2) },
@@ -420,7 +420,7 @@ export function ParabolaArchimedesVisualizer({ showGrid, resetToken, onStateChan
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Slide endpoints A and B — midpoint M and tangent point C lie on the same horizontal diameter',
+      hint: 'Slide endpoints A and B: midpoint M and tangent point C lie on the same horizontal diameter',
       equation: 'Area(seg) = 4/3 · Area(△ABC)',
       readouts: [
         { label: 'Area(△)', value: formatNum(triArea, 2) },
@@ -482,7 +482,7 @@ export function ParabolaPedalVisualizer({ showGrid, resetToken, onStateChange }:
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Sweep the tangent — pedal feet of F form the Simson line of F (the vertex tangent)',
+      hint: 'Sweep the tangent: pedal feet of F form the Simson line of F (the vertex tangent)',
       equation: 'Simson(F) = vertex tangent',
       readouts: [
         { label: 'Foot x', value: formatNum(foot.x - ox, 2) },

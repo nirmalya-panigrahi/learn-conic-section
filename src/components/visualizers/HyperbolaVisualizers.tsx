@@ -98,7 +98,7 @@ export function HyperbolaOrthocenterVisualizer({ showGrid, resetToken, onStateCh
   useEffect(() => {
     const err = H ? Math.abs(H.x * H.y - k) : 0;
     onStateChange?.({
-      hint: 'Move vertices on xy = k — orthocenter H always lands on the hyperbola and O on the 9-point circle',
+      hint: 'Move vertices on xy = k: orthocenter H always lands on the hyperbola and O on the 9-point circle',
       equation: 'xy = k,  H = (−k/(t₁t₂t₃), −t₁t₂t₃)',
       readouts: [
         { label: 'Hx·Hy − k', value: formatNum(err, 3) },
@@ -235,7 +235,7 @@ export function HyperbolaAsymptoteAreaVisualizer({ showGrid, resetToken, onState
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Slide P along the branch — triangle area stays fixed at ab and PU = PV',
+      hint: 'Slide P along the branch: triangle area stays fixed at ab and PU = PV',
       equation: 'Area(△OUV) = ab',
       readouts: [
         { label: 'Area(△OUV)', value: formatNum(triArea, 2) },
@@ -281,7 +281,7 @@ export function HyperbolaFregierVisualizer({ showGrid, resetToken, onStateChange
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Slide pivot P along the branch — the Frégier point Q glides along the normal at P',
+      hint: 'Slide pivot P along the branch: the Frégier point Q glides along the normal at P',
       equation: 'Q = ((a²+b²)/(a²−b²))(x₀, −y₀)',
       readouts: [
         { label: 'Q', value: Number.isFinite(Q.x) ? `(${formatNum(Q.x, 1)}, ${formatNum(Q.y, 1)})` : '∞' },
@@ -449,7 +449,7 @@ export function HyperbolaFocalIsogonalVisualizer({ showGrid, resetToken, onState
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Slide P along the right branch — |PF₁ − PF₂| stays fixed at 2a',
+      hint: 'Slide P along the right branch: |PF₁ − PF₂| stays fixed at 2a',
       equation: '|PF₁ − PF₂| = 2a',
       readouts: [
         { label: '|PF₁ − PF₂|', value: formatNum(Math.abs(dist(P, F1) - dist(P, F2)), 2) },

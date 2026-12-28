@@ -80,10 +80,10 @@ export function ConceptControls({ controls }: ConceptControlsProps) {
                     key={opt.value}
                     type="button"
                     onClick={() => control.onChange(opt.value)}
-                    className={`min-h-[36px] flex-1 cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`min-h-[34px] flex-1 cursor-pointer whitespace-nowrap rounded px-3 py-1 text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'border border-slate-200 bg-white text-slate-900'
+                        : 'border border-transparent text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     <MathText>{opt.label}</MathText>

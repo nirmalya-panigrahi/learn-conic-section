@@ -95,7 +95,7 @@ export function EllipseReflectionVisualizer({ showGrid, resetToken, onStateChang
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag P around the ellipse — tangent is the external bisector of ∠F₁PF₂',
+      hint: 'Drag P around the ellipse: tangent is the external bisector of ∠F₁PF₂',
       equation: 'd(F₁, t) · d(F₂, t) = b²',
       readouts: [
         { label: 'PF₁ + PF₂', value: formatNum(dist(P, F1) + dist(P, F2)) },
@@ -444,7 +444,7 @@ export function EllipseDirectorVisualizer({ showGrid, resetToken, onStateChange 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Rotate the orthogonal tangent frame — corner M stays on x² + y² = a² + b²',
+      hint: 'Rotate the orthogonal tangent frame: corner M stays on x² + y² = a² + b²',
       equation: 'x² + y² = a² + b²',
       readouts: [
         { label: 'OM', value: corner ? formatNum(Math.hypot(corner.x, corner.y), 2) : '—' },
@@ -510,7 +510,7 @@ export function EllipseConjugateVisualizer({ showGrid, resetToken, onStateChange
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Rotate conjugate diameters — both a′² + b′² and bounding area 4ab remain constant',
+      hint: 'Rotate conjugate diameters: both a′² + b′² and bounding area 4ab remain constant',
       equation: 'a′² + b′² = a² + b²',
       readouts: [
         { label: 'a′² + b′²', value: formatNum(aPrime * aPrime + bPrime * bPrime, 2) },

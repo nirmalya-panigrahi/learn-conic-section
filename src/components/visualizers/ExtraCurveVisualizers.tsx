@@ -60,7 +60,7 @@ export function MongeDalembertVisualizer({ showGrid, resetToken, onStateChange }
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Adjust circle radii — the three external centers of similitude remain collinear',
+      hint: 'Adjust circle radii: the three external centers of similitude remain collinear',
       equation: 'k₁ · k₂ · k₃ = 1',
       readouts: [
         { label: 'Similitude pts', value: `${[S12, S23, S31].filter(Boolean).length}/3 finite` },
@@ -144,7 +144,7 @@ export function FeuerbachVisualizer({ showGrid, resetToken, onStateChange }: Vis
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag A, B, C — the nine-point circle stays internally tangent to the incircle at Fe',
+      hint: 'Drag A, B, C: the nine-point circle stays internally tangent to the incircle at Fe',
       equation: 'NI = R/2 − r',
       readouts: [
         { label: 'R/2', value: npc ? formatNum(npc.r, 2) : '—' },
@@ -221,7 +221,7 @@ export function ParabolaThreeTangentsVisualizer({ showGrid, resetToken, onStateC
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Slide the third tangent — ratios AX/XT and TY/YB remain identical',
+      hint: 'Slide the third tangent: ratios AX/XT and TY/YB remain identical',
       equation: 'AX / XT = TY / YB',
       readouts: [
         { label: 'AX / XT', value: formatNum(ratio1, 3) },
@@ -294,7 +294,7 @@ export function ParabolaTangentPairVisualizer({ showGrid, resetToken, onStateCha
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag external point P — FP bisects ∠AFB and FP² = FA · FB',
+      hint: 'Drag external point P: FP bisects ∠AFB and FP² = FA · FB',
       equation: 'FP² = FA · FB',
       readouts: [
         { label: 'FP²', value: formatNum(fp2, 2) },
@@ -365,7 +365,7 @@ export function EllipseFregierVisualizer({ showGrid, resetToken, onStateChange }
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Rotate the right-angle chords at P — chord AB pivots around Frégier point Q',
+      hint: 'Rotate the right-angle chords at P: chord AB pivots around Frégier point Q',
       equation: 'Q = ((a²−b²)/(a²+b²))(x₀, −y₀)',
       readouts: [
         { label: 'Scale k', value: formatNum(k, 3) },
@@ -437,7 +437,7 @@ export function AffineTransferVisualizer({ showGrid, resetToken, onStateChange }
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Compress y by b/a — tangencies, centroids, and area ratios transfer verbatim',
+      hint: 'Compress y by b/a: tangencies, centroids, and area ratios transfer verbatim',
       equation: '(x, y) ↦ (x, (b/a)y)',
       readouts: [
         { label: 'b / a', value: formatNum(ratio, 2) },

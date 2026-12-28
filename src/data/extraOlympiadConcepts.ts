@@ -102,7 +102,7 @@ export const EXTRA_OLYMPIAD_CONCEPTS: ReadonlyArray<ExtraConceptEntry> = [
       visual_controls: ['Slide vertex A along circumcircle', 'Toggle homothety rays from T'],
       olympiad_use: [
         'One of the highest-frequency IMO / ISL / USAMO circle configurations',
-        'Bridges incenter, excenters, arc midpoints, and isogonal conjugates effortlessly',
+        'Bridges incenter, excenters, arc midpoints, and isogonal conjugates directly',
       ],
       difficulty: 5,
       prerequisites: ['circle_inversion_apollonius', 'circle_feuerbach_inversion'],
@@ -179,7 +179,7 @@ export const EXTRA_OLYMPIAD_CONCEPTS: ReadonlyArray<ExtraConceptEntry> = [
       difficulty: 4,
       prerequisites: ['ellipse_isogonal_focal', 'parabola_tangent_pair_focal'],
       proof_techniques: [
-        'Reflect F1 across tangent PA to F1a and across tangent PB to F1b; show triangles PF1aF2 and PF1bF2 are congruent (SSS)!',
+        'Reflect F1 across tangent PA to F1a and across tangent PB to F1b; show triangles PF1aF2 and PF1bF2 are congruent (SSS).',
         'Use the focal reflection circle: F2F1a = F2F1b = 2a and PF1a = PF1 = PF1b',
       ],
       common_pitfalls: [
@@ -245,7 +245,7 @@ export const EXTRA_OLYMPIAD_CONCEPTS: ReadonlyArray<ExtraConceptEntry> = [
       ],
       visual_controls: ['Rotate line pair angle', 'Inspect cross-ratio and perpendicularity'],
       olympiad_use: [
-        'Explains why foci are intersections of tangents from I, J (Plucker definition of foci!)',
+        'Explains why foci are intersections of tangents from I, J (Plucker definition of foci.)',
         'Unifies rectangular hyperbola, director circle, and focal isogonality in one projective frame',
       ],
       difficulty: 5,
@@ -345,7 +345,7 @@ export const EXTRA_OLYMPIAD_CONCEPTS: ReadonlyArray<ExtraConceptEntry> = [
       key_invariants: [
         'Map along a line or conic parameterized by P^1 has degree 1; reflection/intersections multiply or add degrees',
         'Determinant det(A(t), B(t), C(t)) is a polynomial of degree <= deg(A) + deg(B) + deg(C)',
-        'Vanishing at d_A + d_B + d_C + 1 distinct positions forces the identity to hold identically!',
+        'Vanishing at d_A + d_B + d_C + 1 distinct positions forces the identity to hold identically.',
       ],
       degenerate_limits: [
         'Always verify the special positions are truly distinct and non-degenerate (or count multiplicities properly)',
@@ -358,7 +358,7 @@ export const EXTRA_OLYMPIAD_CONCEPTS: ReadonlyArray<ExtraConceptEntry> = [
       difficulty: 5,
       prerequisites: ['proj_cross_ratio_chasles_steiner', 'proj_desargues_involution'],
       proof_techniques: [
-        'Count projective degree of each moving point (remember a point on a conic has degree 2 in homogeneous coords of P^2, degree 1 on P^1!)',
+        'Count projective degree of each moving point (remember a point on a conic has degree 2 in homogeneous coords of P^2, degree 1 on P^1.)',
         'Test easy positions: vertices, points at infinity, symmetry axes, and tangency coincidences',
       ],
       common_pitfalls: [
@@ -389,13 +389,13 @@ export const EXTRA_OLYMPIAD_CONCEPTS: ReadonlyArray<ExtraConceptEntry> = [
       visual_controls: ['Drag point P inside/outside ABC', 'Toggle reflected cevian feet'],
       olympiad_use: [
         'Completes the triangle-conic duality alongside isogonal conjugation',
-        'Effortlessly proves properties of the Steiner circumellipse, Nagel point, and anticomplementary triangle',
+        'directly proves properties of the Steiner circumellipse, Nagel point, and anticomplementary triangle',
       ],
       difficulty: 4,
       prerequisites: ['tri_circumconic_isogonal_conjugation', 'proj_barycentric_conics'],
       proof_techniques: [
         'Pair isotomic conjugation with barycentrics: line u*x + v*y + w*z = 0 maps immediately to u/x + v/y + w/z = 0',
-        'Use the centroid G = (1:1:1) to verify affine invariance (unlike isogonal conjugation, isotomic conjugation commutes with ALL affine maps!)',
+        'Use the centroid G = (1:1:1) to verify affine invariance (unlike isogonal conjugation, isotomic conjugation commutes with ALL affine maps.)',
       ],
       common_pitfalls: [
         'Confusing isotomic conjugation (reflect across side midpoints; affine invariant) with isogonal conjugation (reflect across angle bisectors; similarity invariant)',

@@ -226,13 +226,13 @@ export function ConceptPanel({
           type="button"
           onClick={() => onToggleStudied(concept.id)}
           aria-pressed={studied}
-          className={`inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
+          className={`inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
             studied
               ? 'border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100'
               : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900'
           }`}
         >
-          <Check className="h-4 w-4" aria-hidden="true" />
+          {studied && <Check className="h-4 w-4" aria-hidden="true" />}
           <span>{studied ? 'Studied' : 'Mark studied'}</span>
         </button>
       )}
@@ -241,7 +241,7 @@ export function ConceptPanel({
         <button
           type="button"
           onClick={onPrev}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Previous</span>
@@ -254,7 +254,7 @@ export function ConceptPanel({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
           <span>Next</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

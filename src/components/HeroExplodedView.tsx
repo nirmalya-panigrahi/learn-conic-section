@@ -38,7 +38,7 @@ const SLICE_META: ReadonlyArray<{
     label: 'Circle',
     angle: 0,
     eccFormula: 'e = 0',
-    description: 'Plane perpendicular to the axis cuts one closed symmetric loop.',
+    description: 'Perpendicular to the axis: one closed circle.',
   },
   {
     kind: 'ellipse',
@@ -46,7 +46,7 @@ const SLICE_META: ReadonlyArray<{
     label: 'Ellipse',
     angle: 30,
     eccFormula: '0 < e < 1',
-    description: 'Tilted shallower than a generator, closing inside one nappe.',
+    description: 'Shallower than a generator: closed loop on one nappe.',
   },
   {
     kind: 'parabola',
@@ -54,7 +54,7 @@ const SLICE_META: ReadonlyArray<{
     label: 'Parabola',
     angle: PARABOLA_TILT_DEG,
     eccFormula: 'e = 1',
-    description: 'Parallel to a slant generator, opening infinitely down one nappe.',
+    description: 'Parallel to a generator: open curve on one nappe.',
   },
   {
     kind: 'hyperbola',
@@ -62,7 +62,7 @@ const SLICE_META: ReadonlyArray<{
     label: 'Hyperbola',
     angle: 90,
     eccFormula: 'e > 1',
-    description: 'Steeper than a generator, slicing both nappes into two branches.',
+    description: 'Steeper than a generator: two branches across both nappes.',
   },
 ];
 
@@ -256,23 +256,23 @@ export function HeroExplodedView({
   const displayEcc = scene.frame.kind === 'parabola' ? '1.00' : scene.frame.eccentricity.toFixed(2);
 
   return (
-    <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Calm editorial headline, primary actions, and plane tilt control */}
+        {/* Left: Headline, primary action, and plane tilt control */}
         <div className="lg:col-span-5">
-          <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl">
             Conic sections, in one plane.
           </h1>
 
-          <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-slate-600">
-            Move a single cutting plane through a double cone to sweep from circle to ellipse, parabola, and hyperbola—and watch the true cross-section update inside the plane beside it.
+          <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-slate-600">
+            Tilt a plane through a double cone to move between circle, ellipse, parabola, and hyperbola.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={onStartExploring}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md bg-slate-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             >
               <span>Start learning</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -280,7 +280,7 @@ export function HeroExplodedView({
           </div>
 
           {/* Interactive slicing plane control */}
-          <div className="mt-9 max-w-md space-y-4 border-t border-slate-200 pt-5">
+          <div className="mt-7 max-w-md space-y-4 border-t border-slate-200 pt-5">
             <div className="flex items-center justify-between gap-3">
               <label htmlFor="hero-plane-tilt" className="text-sm font-medium text-slate-700">
                 Plane tilt <MathText mode="equation">theta</MathText>
@@ -304,7 +304,7 @@ export function HeroExplodedView({
                   {isPlaying ? (
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (
-                    <Play className="h-3.5 w-3.5 translate-x-[0.5px]" aria-hidden="true" />
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
                 </button>
               </div>
@@ -336,10 +336,10 @@ export function HeroExplodedView({
                       setIsPlaying(false);
                       setTiltDeg(preset.angle);
                     }}
-                    className={`min-h-[38px] cursor-pointer whitespace-nowrap rounded-md px-2 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-700 ${
+                    className={`min-h-[36px] cursor-pointer whitespace-nowrap rounded px-2 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-700 ${
                       isActive
-                        ? 'bg-white text-blue-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'border border-slate-200 bg-white text-blue-700'
+                        : 'border border-transparent text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {preset.label}
@@ -349,10 +349,8 @@ export function HeroExplodedView({
             </div>
 
             <p className="text-xs leading-relaxed text-slate-500">
-              <strong className="font-medium text-slate-800">{activeMeta.label}</strong>
-              {' — '}
-              {activeMeta.description}
-              {' '}
+              <strong className="font-medium text-slate-800">{activeMeta.label}: </strong>
+              {activeMeta.description}{' '}
               <span className="whitespace-nowrap text-slate-600">
                 (<MathText mode="equation">{`alpha = ${CONE_HALF_ANGLE_DEG}°`}</MathText>)
               </span>
@@ -362,7 +360,7 @@ export function HeroExplodedView({
 
         {/* Right: Double-cone moving plane stage + live 2D cross-section inset */}
         <div className="lg:col-span-7">
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
             <div className="grid grid-cols-1 items-center sm:grid-cols-12">
               {/* 3D Double-Cone Slicer SVG */}
               <div className="p-2 sm:col-span-8 sm:p-4">
@@ -373,28 +371,6 @@ export function HeroExplodedView({
                   aria-label={`Interactive double cone sliced by a moving plane at ${displayTilt} degrees forming a ${activeMeta.label.toLowerCase()}`}
                 >
                   <defs>
-                    <linearGradient id="mintConeUpper" x1="0" y1="0" x2="1" y2="0.4">
-                      <stop offset="0%" stopColor="#E6FFFA" stopOpacity="0.88" />
-                      <stop offset="52%" stopColor="#B2F5EA" stopOpacity="0.62" />
-                      <stop offset="100%" stopColor="#81E6D9" stopOpacity="0.46" />
-                    </linearGradient>
-                    <linearGradient id="mintConeLower" x1="0" y1="0" x2="1" y2="0.4">
-                      <stop offset="0%" stopColor="#CCFBF1" stopOpacity="0.82" />
-                      <stop offset="52%" stopColor="#99F6E4" stopOpacity="0.54" />
-                      <stop offset="100%" stopColor="#5EEAD4" stopOpacity="0.38" />
-                    </linearGradient>
-                    <linearGradient id="mintRimTop" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#F0FDFA" stopOpacity="0.78" />
-                      <stop offset="100%" stopColor="#99F6E4" stopOpacity="0.55" />
-                    </linearGradient>
-                    <linearGradient id="peachPlane" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#FDBA74" stopOpacity="0.56" />
-                      <stop offset="100%" stopColor="#FB923C" stopOpacity="0.42" />
-                    </linearGradient>
-                    <linearGradient id="blueCutFill" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.78" />
-                      <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0.88" />
-                    </linearGradient>
                     <marker
                       id="axisArrow"
                       viewBox="0 0 10 10"
@@ -429,15 +405,12 @@ export function HeroExplodedView({
                     strokeOpacity="0.65"
                   />
 
-                  {/* Upper & lower cone translucent surfaces */}
-                  <path d={scene.upperBodyPath} fill="url(#mintConeUpper)" />
-                  <path d={scene.lowerBodyPath} fill="url(#mintConeLower)" />
+                  {/* Upper & lower cone flat translucent surfaces */}
+                  <path d={scene.upperBodyPath} fill="#99F6E4" fillOpacity="0.42" />
+                  <path d={scene.lowerBodyPath} fill="#5EEAD4" fillOpacity="0.36" />
 
                   {/* Top circular rim fill */}
-                  <path
-                    d={scene.topRimFillPath}
-                    fill="url(#mintRimTop)"
-                  />
+                  <path d={scene.topRimFillPath} fill="#CCFBF1" fillOpacity="0.65" />
 
                   {/* Central dashed red axis of symmetry */}
                   <line
@@ -452,10 +425,11 @@ export function HeroExplodedView({
                     markerEnd="url(#axisArrow)"
                   />
 
-                  {/* Translucent warm-peach slicing plane */}
+                  {/* Translucent slicing plane */}
                   <path
                     d={scene.quadPath}
-                    fill="url(#peachPlane)"
+                    fill="#FDBA74"
+                    fillOpacity="0.42"
                     stroke="#EA580C"
                     strokeOpacity="0.45"
                     strokeWidth="1.1"
@@ -514,7 +488,8 @@ export function HeroExplodedView({
                     <g key={`${branch.nappe}-${idx}`}>
                       <path
                         d={branch.fillPath}
-                        fill="url(#blueCutFill)"
+                        fill="#2563EB"
+                        fillOpacity="0.72"
                       />
                       <path
                         d={branch.strokePath}
@@ -578,12 +553,12 @@ export function HeroExplodedView({
               </div>
 
               {/* Live 2D Cross-Section Inset: "As seen in the plane" */}
-              <div className="flex flex-col items-center justify-center border-t border-slate-100 bg-slate-50/55 px-5 py-6 sm:col-span-4 sm:border-l sm:border-t-0 sm:py-8">
-                <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-400">
+              <div className="flex flex-col items-center justify-center border-t border-slate-200 px-5 py-6 sm:col-span-4 sm:border-l sm:border-t-0 sm:py-8">
+                <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-500">
                   As seen in the plane
                 </p>
 
-                <div className="mt-3 w-full max-w-[192px] rounded-xl border border-slate-200/80 bg-white p-2">
+                <div className="mt-3 w-full max-w-[192px] p-1">
                   <svg
                     viewBox="0 0 184 184"
                     className="h-auto w-full select-none"
@@ -642,8 +617,8 @@ export function HeroExplodedView({
         </div>
       </div>
 
-      {/* Quiet hairline section directory strip */}
-      <div className="mt-10 border-t border-slate-200 pt-7">
+      {/* Hairline section directory strip */}
+      <div className="mt-8 border-t border-slate-200 pt-6">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
           {sections.map((section) => {
             const ecc = DIRECTORY_ECC[section.id];

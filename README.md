@@ -7,7 +7,7 @@
 ![Tests](https://img.shields.io/badge/Tests-Vitest_%2B_RTL-047857)
 ![License](https://img.shields.io/badge/License-Apache_2.0-64748B)
 
-A calm, plain-UI interactive geometry notebook for learning **conic sections** one concept at a time. Opening on an **interactive moving-plane double-cone hero view** with a live 2D cross-section inset, it covers **69 Olympiad-level concepts** across **Circles (13), Parabola (8), Ellipse (11), Hyperbola (9), and Projective (28)** — built from the corrected `v2.2-imo-complete` specification plus modern Olympiad extensions, typeset with `STIX Two Text`.
+An interactive geometry reference for **conic sections**, covering **69 concepts** across **Circles (13), Parabola (8), Ellipse (11), Hyperbola (9), and Projective (28)**, with a moving-plane double-cone view, full proofs, a 5-stage learning path, and 25 practice problems. Built on `v2.2-imo-complete` plus Olympiad extensions, typeset with `STIX Two Text`.
 
 ## Architecture
 
@@ -32,12 +32,12 @@ flowchart TD
 
 ## Features
 
-- **Moving-Plane Conic Hero Page** — Sweep a single translucent slicing plane through a double cone (`0°` to `90°`, slider or Play/Pause) to watch circle, ellipse, parabola, and hyperbola intersections update in 3D alongside a true-aspect-ratio 2D cross-section inset ("as seen in the plane").
-- **Publication-grade math typography** — Formats multiplication (`·`), exponents, subscripts, chords, Greek letters, primes, and relational symbols across every page using `STIX Two Text`.
-- **Name and description first** — Every concept screen opens cleanly with its title, section index, difficulty level, and precise theorem statement above the interactive figure.
-- **69 interactive Olympiad visualizers** — Includes every `v2.2` concept plus Casey's Theorem, Limiting Points, Mixtilinear Incircles, Spiral Similarity & Miquel Point, General Poncelet Tangent-Pair Focal Isogonality, Dandelin Spheres, Laguerre's Formula & Circular Points, Double-Contact Pencils, Barycentric Conics, Method of Moving Points, Isotomic Conjugation, Projective Normalization, Polar Reciprocation, Newton's Conic Power Theorem, and Named Circumconics/Inconics.
-- **Clickable prerequisite graph** — Jump directly from any theorem to its underlying prerequisites via subtle links in the side panel.
-- **Fast navigation & search** — Return to the cone-slicer hero via `Conic Studio`, jump between the 5 sections in the top bar, step with `Previous`/`Next` or arrow keys, bookmark `#<section>/<id>`, or search all 69 concepts in `Contents`.
+- **Moving-plane cone view**: Sweep a plane through a double cone (`0°` to `90°`, slider or Play/Pause) to inspect circle, ellipse, parabola, and hyperbola cross-sections in 3D alongside a 2D inset.
+- **Math typography**: Formats multiplication (`·`), exponents, subscripts, chords, Greek letters, primes, and relational symbols with `STIX Two Text`.
+- **Statement-first layout**: Each concept opens with its title, section index, difficulty level, and statement above the diagram.
+- **69 interactive diagrams**: Covers every `v2.2` concept plus Casey's Theorem, Limiting Points, Mixtilinear Incircles, Spiral Similarity & Miquel Point, Poncelet Tangent-Pair Focal Isogonality, Dandelin Spheres, Laguerre's Formula, Double-Contact Pencils, Barycentric Conics, Moving Points, Isotomic Conjugation, Projective Normalization, Polar Reciprocation, Newton's Conic Power Theorem, and Named Circumconics/Inconics.
+- **Learning path & problems**: 5 prerequisite-ordered study stages with readiness checklists, 18 full proofs, and 25 practice problems with 3 graded hints and full solutions. Progress is stored in `localStorage`.
+- **Navigation & search**: Jump between sections, step with `Previous`/`Next` or arrow keys, bookmark `#<section>/<id>`, or search all 69 concepts in `Contents`.
 
 ## Local Development
 

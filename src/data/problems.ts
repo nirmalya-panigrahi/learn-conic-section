@@ -48,7 +48,7 @@ export const PRACTICE_PROBLEMS: ReadonlyArray<PracticeProblem> = [
     hints: [
       'Express Pow(M, omega1) and Pow(M, omega2) in terms of the tangent segment lengths MT1 and MT2.',
       'Since M is the midpoint of T1T2, compare MT1^2 and MT2^2.',
-      'The exact same argument applies to the other external tangent and both internal tangents — every midpoint has equal power to both circles.',
+      'The same argument applies to the other external tangent and both internal tangents: every midpoint has equal power to both circles.',
     ],
     solution:
       'Because MT1 is tangent to omega1 at T1, Pow(M, omega1) = MT1^2. Similarly, Pow(M, omega2) = MT2^2. Since M is the midpoint of T1T2, MT1 = MT2, so Pow(M, omega1) = Pow(M, omega2). Therefore M lies on the radical axis of omega1 and omega2. The exact same proof applies to the midpoint of every common external or internal tangent segment, so all four midpoints lie on one straight line (the radical axis).',
@@ -184,7 +184,7 @@ export const PRACTICE_PROBLEMS: ReadonlyArray<PracticeProblem> = [
     hints: [
       'Recall the pedal foot H of F onto the tangent at P lies on x = 0.',
       'Compute the distance from the center M = mid(F, P) to the line x = 0 and compare it to the radius FP / 2.',
-      'Using x_P >= 0, we have x_M = (x_P + a) / 2 — compare that directly with FP = x_P + a.',
+      'Using x_P >= 0, we have x_M = (x_P + a) / 2. Compare that directly with FP = x_P + a.',
     ],
     solution:
       'The circle on diameter FP has center M = mid(F, P) = ((x_P + a)/2, y_P/2) and radius r = FP / 2. By the focus-directrix definition with directrix x = -a, the focal radius is FP = x_P + a (since x_P >= 0 for every point on y^2 = 4ax). Therefore the perpendicular distance from M to the vertex tangent x = 0 is |x_M| = (x_P + a)/2 = FP/2 = r. Hence the circle is strictly tangent to x = 0.',
@@ -302,7 +302,7 @@ export const PRACTICE_PROBLEMS: ReadonlyArray<PracticeProblem> = [
       'A convex quadrilateral ABCD is circumscribed about an ellipse with focus F1 (touching sides AB, BC, CD, DA at P, Q, R, S respectively). Prove that angle AF1B + angle CF1D = 180°.',
     hints: [
       'Apply Poncelet\'s Tangent-Pair Theorem at all four vertices A, B, C, D with focus F1.',
-      'At vertex A, line F1A bisects angle SF1P — write down the half-angle labels alpha, beta, gamma, delta around F1.',
+      'At vertex A, line F1A bisects angle SF1P. Write down the half-angle labels alpha, beta, gamma, delta around F1.',
       'Sum all eight half-angles around F1 to 360° and divide by 2.',
     ],
     solution:
@@ -336,7 +336,7 @@ export const PRACTICE_PROBLEMS: ReadonlyArray<PracticeProblem> = [
       'A variable line passes through a fixed first-quadrant point P(p, q) and meets the positive x- and y-axes at A and B. Prove that the minimum area of triangle OAB is 2pq, achieved uniquely when P is the midpoint of AB.',
     hints: [
       'Consider the unique rectangular hyperbola xy = pq passing through P(p, q), with the axes as its asymptotes.',
-      'Draw the tangent line to xy = pq at P — what is the area of the triangle it forms with the axes?',
+      'Draw the tangent line to xy = pq at P. What is the area of the triangle it forms with the axes?',
       'Verify by AM-GM (or intercept form p/a + q/b = 1) that every other line through P gives a strictly larger area.',
     ],
     solution:

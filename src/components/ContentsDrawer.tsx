@@ -54,24 +54,24 @@ export function ContentsDrawer({
       aria-label="Concept index"
     >
       <div
-        className="absolute inset-0 bg-slate-900/25 backdrop-blur-[1px]"
+        className="absolute inset-0 bg-slate-900/20"
         onClick={onClose}
         aria-hidden="true"
       />
-      <aside className="relative flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <aside className="relative flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
           <h2 className="text-lg font-semibold text-slate-900">Contents</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close contents"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="border-b border-slate-100 px-6 py-4">
+        <div className="border-b border-slate-100 px-5 py-3">
           <label htmlFor="concept-search" className="sr-only">
             Filter concepts
           </label>
@@ -85,29 +85,26 @@ export function ContentsDrawer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search concepts or theorems…"
-              className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:bg-white focus:outline-none"
+              placeholder="Search concepts"
+              className="min-h-[40px] w-full rounded-md border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-5 py-4">
           {grouped.length === 0 ? (
             <div className="py-12 text-center">
               <p className="text-sm font-medium text-slate-700">No matching concepts</p>
-              <p className="mt-1 text-xs text-slate-500">
-                Try searching for a curve name, invariant, or theorem.
-              </p>
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="mt-4 cursor-pointer text-xs font-medium text-blue-700 hover:underline"
+                className="mt-3 cursor-pointer text-xs font-medium text-blue-700 hover:underline"
               >
                 Clear search
               </button>
             </div>
           ) : (
-            <div className="space-y-8">
+            <div className="space-y-6">
               {grouped.map(({ section, items }) => (
                 <div key={section.id}>
                   <h3 className="text-sm font-semibold text-slate-900">{section.title}</h3>

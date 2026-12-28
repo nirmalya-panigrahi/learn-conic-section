@@ -84,7 +84,7 @@ export function GeneralPolePolarVisualizer({ showGrid, resetToken, onStateChange
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag P or slide Q along polar(P) — polar(Q) always passes right back through P',
+      hint: 'Drag P or slide Q along polar(P): polar(Q) always passes right back through P',
       equation: 'Q ∈ polar(P) ⇔ P ∈ polar(Q)',
       readouts: [
         { label: 'Q', value: `(${formatNum(Q.x, 1)}, ${formatNum(Q.y, 1)})` },
@@ -130,7 +130,7 @@ export function ChaslesSteinerVisualizer({ showGrid, resetToken, onStateChange }
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag P around the ellipse — the pencil cross-ratio (PA, PB; PC, PD) never changes',
+      hint: 'Drag P around the ellipse: the pencil cross-ratio (PA, PB; PC, PD) never changes',
       equation: '(PA, PB; PC, PD) = const',
       readouts: [
         { label: '(PA, PB; PC, PD)', value: cr !== null ? formatNum(cr, 3) : '∞' },
@@ -192,7 +192,7 @@ export function GeneralPascalVisualizer({ showGrid, resetToken, onStateChange }:
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag any vertex on the ellipse — opposite sides always meet on one Pascal line',
+      hint: 'Drag any vertex on the ellipse: opposite sides always meet on one Pascal line',
       equation: 'X, Y, Z collinear',
       readouts: [{ label: 'Order', value: order.map((i) => String.fromCharCode(65 + i)).join('') }],
       controls: [
@@ -272,7 +272,7 @@ export function CarnotInconicVisualizer({ showGrid, resetToken, onStateChange }:
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag vertices — contact cevians AD, BE, CF always concur (Carnot = +1, degenerate Brianchon)',
+      hint: 'Drag vertices: contact cevians AD, BE, CF always concur (Carnot = +1, degenerate Brianchon)',
       equation: '∏ (BD · BD′)/(CD · CD′) = 1',
       readouts: [{ label: 'Carnot product', value: '1.000' }],
       controls: [],
@@ -372,7 +372,7 @@ export function DesarguesInvolutionVisualizer({ showGrid, resetToken, onStateCha
     ].filter(Boolean).length;
 
     onStateChange?.({
-      hint: 'Drag A, B, C, D, slide transversal l, or vary θ — the pencil conic cuts l in the same involution as the opposite sides',
+      hint: 'Drag A, B, C, D, slide transversal l, or vary θ: the pencil conic cuts l in the same involution as the opposite sides',
       equation: '((X₁, Y₁), (X₂, Y₂), (X₃, Y₃), (P₁, P₂)) ∈ involution',
       readouts: [
         { label: 'Conic type', value: math.conicKind },
@@ -533,7 +533,7 @@ export function ConicPencilsVisualizer({ showGrid, resetToken, onStateChange }: 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Sweep θ through the real pencil cos(θ)S₁ + sin(θ)S₂ = 0 — the exact center O(θ) always rides on the nine-point conic through all 6 midpoints and 3 diagonal points',
+      hint: 'Sweep θ through the real pencil cos(θ)S₁ + sin(θ)S₂ = 0: the exact center O(θ) always rides on the nine-point conic through all 6 midpoints and 3 diagonal points',
       equation: 'cos(θ)·S₁ + sin(θ)·S₂ = 0',
       readouts: [
         { label: 'Pencil conic', value: math.conicKind },
@@ -668,7 +668,7 @@ export function InconicIsogonalVisualizer({ showGrid, resetToken, onStateChange 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Drag focus F₁ inside △ABC — its isogonal conjugate F₂ is the second focus of the inconic',
+      hint: 'Drag focus F₁ inside △ABC: its isogonal conjugate F₂ is the second focus of the inconic',
       equation: '∠BAF₁ = ∠F₂AC',
       readouts: [
         { label: '∠BAF₁', value: `${formatNum(ang1, 1)}°` },
@@ -765,7 +765,7 @@ export function SupportFunctionVisualizer({ showGrid, resetToken, onStateChange 
 
   useEffect(() => {
     onStateChange?.({
-      hint: 'Rotate unit normal (cos φ, sin φ) — the tangent gives the exact maximum of x cos φ + y sin φ',
+      hint: 'Rotate unit normal (cos φ, sin φ): the tangent gives the exact maximum of x cos φ + y sin φ',
       equation: 'h(φ) = √(a²cos²φ + b²sin²φ)',
       readouts: [
         { label: 'h(φ)', value: formatNum(h, 3) },
